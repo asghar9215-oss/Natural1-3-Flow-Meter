@@ -8,93 +8,167 @@
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background: linear-gradient(160deg, #001d3d 0%, #003566 50%, #0077b6 100%);
+    background: linear-gradient(155deg, #001d3d 0%, #003566 45%, #0077b6 100%);
     margin: 0;
-    padding: 12px;
+    padding: 12px 10px 24px 10px;
     min-height: 100vh;
     color: #0f172a;
   }
+
   .container {
     max-width: 520px;
     margin: 0 auto;
-    background: #ffffff;
-    border-radius: 22px;
-    padding: 15px;
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    background: #f8fafc;
+    border-radius: 24px;
+    padding: 14px;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+    border: 2px solid rgba(255, 255, 255, 0.85);
   }
-  .header-bar {
+
+  button {
+    transition: transform 0.1s ease, filter 0.1s ease;
+    font-family: inherit;
+  }
+  button:active {
+    transform: scale(0.97);
+    filter: brightness(0.92);
+  }
+
+  /* پریمیم ہیرو ہیڈر */
+  .hero-header {
+    background: linear-gradient(135deg, #00296b 0%, #00509d 60%, #0077b6 100%);
+    border-radius: 18px;
+    padding: 13px 14px;
+    color: #ffffff;
+    margin-bottom: 11px;
+    box-shadow: 0 8px 20px rgba(0, 41, 107, 0.35);
+    border: 1.5px solid #38bdf8;
+  }
+  .hero-top-row {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background: linear-gradient(135deg, #00296b, #00509d);
-    color: #ffffff;
-    padding: 12px 14px;
-    border-radius: 15px;
-    margin-bottom: 11px;
+    font-size: 11px;
+    font-weight: 800;
+    color: #bae6fd;
+    margin-bottom: 7px;
+    direction: ltr;
   }
-  .header-title {
-    font-size: 18px;
-    font-weight: 900;
-    color: #fde047;
-  }
-  .usb-pill {
-    font-size: 11.5px;
-    font-weight: 900;
-    padding: 5px 10px;
-    border-radius: 999px;
-    background: #dc2626;
-    color: #ffffff;
-    white-space: nowrap;
-  }
-  .usb-pill.connected {
-    background: #16a34a;
-  }
-
-  .usb-connect-box {
-    background: #fffbeb;
-    border: 2px solid #f59e0b;
-    border-radius: 14px;
-    padding: 10px;
-    margin-bottom: 12px;
+  .hero-main-row {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 8px;
   }
+  .hero-title {
+    font-size: 19px;
+    font-weight: 900;
+    color: #fde047;
+    margin: 0;
+  }
+  .hero-sub {
+    font-size: 11.5px;
+    font-weight: 800;
+    color: #e0f2fe;
+    margin-top: 2px;
+  }
+  .usb-pill {
+    font-size: 11.5px;
+    font-weight: 900;
+    padding: 6px 11px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #e11d48, #be123c);
+    color: #ffffff;
+    white-space: nowrap;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+  }
+  .usb-pill.connected {
+    background: linear-gradient(135deg, #16a34a, #15803d);
+  }
+
+  /* USB کنکشن پٹی */
+  .usb-connect-box {
+    background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+    border: 2px solid #f59e0b;
+    border-radius: 15px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 10px rgba(245, 158, 11, 0.15);
+  }
   .btn-usb {
     width: auto;
     padding: 9px 14px;
-    background: linear-gradient(135deg, #f59e0b, #d97706);
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    box-shadow: 0 3px 0 #92400e;
     color: #ffffff;
     border: none;
-    border-radius: 10px;
+    border-radius: 11px;
     font-size: 13px;
     font-weight: 900;
     cursor: pointer;
     white-space: nowrap;
   }
 
-  .sensor-box {
-    background: #f0f9ff;
-    border: 2px solid #38bdf8;
-    border-radius: 16px;
-    padding: 12px 13px;
-    margin-bottom: 11px;
-    box-shadow: 0 4px 12px rgba(0, 119, 182, 0.12);
+  /* تینوں سینسرز کے الگ رنگین کارڈز */
+  .sensor-card {
+    border-radius: 18px;
+    padding: 13px;
+    margin-bottom: 12px;
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+    border: 2px solid transparent;
   }
-  .sensor-top {
+  .card-main {
+    background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+    border-color: #3b82f6;
+  }
+  .card-19l {
+    background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+    border-color: #10b981;
+  }
+  .card-wash {
+    background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%);
+    border-color: #8b5cf6;
+  }
+
+  .sensor-head {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 8px;
-    border-bottom: 1px dashed #7dd3fc;
-    padding-bottom: 5px;
+    margin-bottom: 9px;
+    padding-bottom: 6px;
+    border-bottom: 1px dashed rgba(100, 116, 139, 0.35);
   }
+  .sensor-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .sensor-badge {
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 900;
+    color: #ffffff;
+    flex-shrink: 0;
+  }
+  .badge-main { background: #1d4ed8; }
+  .badge-19l  { background: #047857; }
+  .badge-wash { background: #6d28d9; }
+
   .sensor-name {
     font-size: 15.5px;
     font-weight: 900;
-    color: #003566;
+    color: #0f172a;
   }
+
   .sensor-grid {
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
@@ -103,13 +177,13 @@
   }
   .stat-cell {
     background: #ffffff;
-    border: 1.5px solid #bae6fd;
-    border-radius: 11px;
+    border: 1.5px solid rgba(148, 163, 184, 0.45);
+    border-radius: 12px;
     padding: 8px 4px;
   }
   .stat-cell.rate-cell {
-    background: #fffbeb;
-    border-color: #fcd34d;
+    background: #fefce8;
+    border-color: #facc15;
   }
   .stat-cell.amount-cell {
     background: #dcfce7;
@@ -121,9 +195,9 @@
     color: #475569;
   }
   .stat-val {
-    font-size: 17px;
+    font-size: 16.5px;
     font-weight: 900;
-    color: #003566;
+    color: #0f172a;
     direction: ltr;
     margin-top: 3px;
   }
@@ -134,28 +208,25 @@
     color: #15803d;
   }
 
+  /* ابھی سنک کریں بٹن */
   .btn-sync-full {
     width: 100%;
     padding: 14px;
     border: none;
-    border-radius: 14px;
+    border-radius: 15px;
     font-size: 16px;
     font-weight: 900;
     color: #ffffff;
-    background: linear-gradient(135deg, #0077b6, #00509d);
-    box-shadow: 0 4px 0 #003566, 0 6px 14px rgba(0, 119, 182, 0.35);
+    background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+    box-shadow: 0 4px 0 #0c4a6e, 0 8px 18px rgba(3, 105, 161, 0.35);
     cursor: pointer;
-    font-family: inherit;
-    margin-top: 6px;
-  }
-  .btn-sync-full:active {
-    transform: translateY(2px);
+    margin-top: 4px;
   }
   .msg-line {
     text-align: center;
     font-size: 13px;
     font-weight: 900;
-    margin-top: 8px;
+    margin-top: 9px;
     min-height: 20px;
     color: #15803d;
   }
@@ -164,11 +235,22 @@
 <body>
 
 <div class="container">
-  <div class="header-bar">
-    <div class="header-title">💧 Natural1 Pure Life</div>
-    <div class="usb-pill" id="usbStatusPill">🔌 USB منقطع</div>
+  <!-- پریمیم ہیرو ہیڈر -->
+  <div class="hero-header">
+    <div class="hero-top-row">
+      <span id="liveClock">🕒 --:--:--</span>
+      <span id="liveDate">📅 --/--/----</span>
+    </div>
+    <div class="hero-main-row">
+      <div>
+        <h1 class="hero-title">💧 Natural1 Pure Life</h1>
+        <div class="hero-sub">تھری فلو سینسر لائیو مشین اسکرین</div>
+      </div>
+      <div class="usb-pill" id="usbStatusPill">🔌 USB منقطع</div>
+    </div>
   </div>
 
+  <!-- USB کنکشن پٹی -->
   <div class="usb-connect-box">
     <div style="font-size:12.5px;font-weight:900;color:#78350f;">
       USB OTG کیبل کے ذریعے ماڈول سے جڑیں (فل آف لائن)
@@ -176,10 +258,13 @@
     <button type="button" class="btn-usb" onclick="connectUsbDevice()">🔌 USB جوڑیں</button>
   </div>
 
-  <!-- 1. مین فلو سینسر -->
-  <div class="sensor-box">
-    <div class="sensor-top">
-      <span class="sensor-name">1️⃣ مین فلو سینسر (Main Flow)</span>
+  <!-- 1. مین فلو سینسر کارڈ -->
+  <div class="sensor-card card-main">
+    <div class="sensor-head">
+      <div class="sensor-title-wrap">
+        <span class="sensor-badge badge-main">1</span>
+        <span class="sensor-name">مین فلو سینسر (Main - D2)</span>
+      </div>
     </div>
     <div class="sensor-grid">
       <div class="stat-cell">
@@ -197,10 +282,13 @@
     </div>
   </div>
 
-  <!-- 2. 19 لیٹر فلو سینسر -->
-  <div class="sensor-box">
-    <div class="sensor-top">
-      <span class="sensor-name">2️⃣ 19 لیٹر فلو سینسر (19L Flow)</span>
+  <!-- 2. 19 لیٹر فلو سینسر کارڈ -->
+  <div class="sensor-card card-19l">
+    <div class="sensor-head">
+      <div class="sensor-title-wrap">
+        <span class="sensor-badge badge-19l">2</span>
+        <span class="sensor-name">19 لیٹر فلو سینسر (19L - D5)</span>
+      </div>
     </div>
     <div class="sensor-grid">
       <div class="stat-cell">
@@ -218,10 +306,13 @@
     </div>
   </div>
 
-  <!-- 3. واشنگ فلو سینسر -->
-  <div class="sensor-box">
-    <div class="sensor-top">
-      <span class="sensor-name">3️⃣ واشنگ فلو سینسر (Washing)</span>
+  <!-- 3. واشنگ فلو سینسر کارڈ -->
+  <div class="sensor-card card-wash">
+    <div class="sensor-head">
+      <div class="sensor-title-wrap">
+        <span class="sensor-badge badge-wash">3</span>
+        <span class="sensor-name">واشنگ فلو سینسر (Washing - D6)</span>
+      </div>
     </div>
     <div class="sensor-grid">
       <div class="stat-cell">
@@ -239,7 +330,7 @@
     </div>
   </div>
 
-  <!-- سب سے نیچے صرف ابھی سنک کریں بٹن -->
+  <!-- ابھی سنک کریں بٹن -->
   <button type="button" class="btn-sync-full" onclick="syncDataNow()">☁️ ابھی سنک کریں</button>
   <div class="msg-line" id="liveMsg"></div>
 </div>
@@ -255,6 +346,27 @@
     wL: 0, wP: 0, wPPL: 450,
     rate: 1.5
   };
+
+  function updateHeaderClock() {
+    const now = new Date();
+    const timeStr = now.toLocaleTimeString('en-US', {
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hour12: true,
+      timeZone: 'Asia/Karachi'
+    });
+    const dateStr = now.toLocaleDateString('en-GB', {
+      day: '2-digit',
+      month: '2-digit',
+      year: 'numeric',
+      timeZone: 'Asia/Karachi'
+    });
+    document.getElementById("liveClock").innerText = "🕒 " + timeStr;
+    document.getElementById("liveDate").innerText = "📅 " + dateStr;
+  }
+  setInterval(updateHeaderClock, 1000);
+  updateHeaderClock();
 
   function updateUIWithData(d) {
     if (!d) return;
@@ -346,14 +458,12 @@
     msgEl.style.color = "#0369a1";
     msgEl.innerText = "☁️ ایڈمن کو ڈیٹا بھیجا جا رہا ہے...";
 
-    // 1. ماڈول کو فوری بیک گراؤنڈ سنک کی کمانڈ بھیجیں (یہاں سے کچھ زیرو نہیں ہوگا)
     if (window.AndroidUsb && typeof window.AndroidUsb.send === "function") {
       window.AndroidUsb.send("SYNC_NOW\n");
     } else if (usbWriter) {
       await usbWriter.write("SYNC_NOW\n");
     }
 
-    // 2. اگر موبائل پر انٹرنیٹ آن ہے تو موبائل سے بھی فوری تازہ ڈیٹا فائربیس پر اپلوڈ کر دیں
     try {
       const rate = Number(lastKnownData.rate ?? 1.5);
       const mL   = Number(lastKnownData.mL ?? 0);
@@ -391,7 +501,6 @@
         body: JSON.stringify(livePayload)
       });
 
-      // ایڈمن پینل سے نیا ریٹ بھی چیک کر لیں
       const setRes = await fetch(FIREBASE_DB + "/settings.json");
       const setObj = await setRes.json();
       if (setObj && setObj.ratePerLiter !== undefined) {
