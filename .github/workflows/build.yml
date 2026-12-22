@@ -28,6 +28,12 @@ jobs:
 
           cp index.html app/src/main/assets/index.html
 
+          cat << 'EOF' > gradle.properties
+          org.gradle.jvmargs=-Xmx2048m -Dfile.encoding=UTF-8
+          android.useAndroidX=true
+          android.enableJetifier=true
+          EOF
+
           cat << 'EOF' > settings.gradle
           rootProject.name = "Natural1FlowMeter"
           include ':app'
@@ -78,7 +84,7 @@ jobs:
           }
           dependencies {
               implementation 'androidx.appcompat:appcompat:1.6.1'
-              implementation 'com.github.mik3y:usb-serial-for-android:3.7.0'
+              implementation 'com.github.mik3y:usb-serial-for-android:3.8.0'
           }
           EOF
 
