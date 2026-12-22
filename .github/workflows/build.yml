@@ -20,13 +20,24 @@ jobs:
           distribution: 'temurin'
 
       - name: Install Python Pillow for Logo
-        run: pip install pillow
+        run: pip install pillow requests
 
-      - name: Generate App Logo Icons
+      - name: Download and Generate App Logo Icons from URL
         run: |
           python -c '
-          import os
-          from PIL import Image, ImageDraw, ImageFont
+          import os, io, requests
+          from PIL import Image
+
+          logo_url = "https://i.ibb.co/QFx60MGt/85c170a0-43a4-4e18-ba88-c6c39cdf8e3c-1-all-13867.jpg"
+          resp = requests.get(logo_url, timeout=30)
+          resp.raise_for_status()
+          src_img = Image.open(io.BytesIO(resp.content)).convert("RGBA")
+
+          # تصویر کو مربع (Square) بنائیں تاکہ آئیکن کہیں سے نہ کٹے
+          w, h = src_img.size
+          side = max(w, h)
+          square_img = Image.new("RGBA", (side, side), (255, 255, 255, 255))
+          square_img.paste(src_img, ((side - w) // 2, (side - h) // 2))
 
           sizes = {
               "mipmap-mdpi": 48,
@@ -36,72 +47,13 @@ jobs:
               "mipmap-xxxhdpi": 192
           }
 
-          for name, size in sizes.items():
-              os.makedirs(f"app/src/main/res/{name}", exist_ok=True)
-              pad = int(size * 0.04)
-              r = int(size * 0.18)
-
-              bg = Image.new("RGBA", (size, size), (0, 0, 0, 0))
-              bg_draw = ImageDraw.Draw(bg)
-              bg_draw.rounded_rectangle([pad, pad, size - pad, size - pad], radius=r, fill="#0077b6")
-
-              cx, cy = size // 2, int(size * 0.44)
-              dw, dh = int(size * 0.45), int(size * 0.52)
-              top_y, bot_y = cy - dh // 2, cy + dh // 2
-
-              points = [
-                  (cx, top_y),
-                  (cx + dw // 4, cy - dh // 6),
-                  (cx + dw // 2, cy + dh // 8),
-                  (cx + dw // 3, bot_y),
-                  (cx, bot_y + int(size * 0.04)),
-                  (cx - dw // 3, bot_y),
-                  (cx - dw // 2, cy + dh // 8),
-                  (cx - dw // 4, cy - dh // 6),
-              ]
-              drop = Image.new("RGBA", (size, size), (0, 0, 0, 0))
-              drop_draw = ImageDraw.Draw(drop)
-              drop_draw.polygon(points, fill="#e0f2fe")
-
-              points_in = [
-                  (cx, cy - int(dh * 0.4)),
-                  (cx + int(dw * 0.2), cy - int(dh * 0.1)),
-                  (cx + int(dw * 0.4), cy + int(dh * 0.1)),
-                  (cx + int(dw * 0.25), cy + int(dh * 0.4)),
-                  (cx, cy + int(dh * 0.43)),
-                  (cx - int(dw * 0.25), cy + int(dh * 0.4)),
-                  (cx - int(dw * 0.4), cy + int(dh * 0.1)),
-                  (cx - int(dw * 0.2), cy - int(dh * 0.1)),
-              ]
-              drop_draw.polygon(points_in, fill="#0284c7")
-
-              shine_cx, shine_cy = cx - int(dw * 0.15), cy - int(dh * 0.15)
-              shine_r = int(size * 0.05)
-              drop_draw.ellipse([shine_cx - shine_r, shine_cy - shine_r, shine_cx + shine_r, shine_cy + shine_r], fill="#ffffff")
-
-              font_size = max(8, int(size * 0.11))
-              try:
-                  font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", font_size)
-              except:
-                  font = ImageFont.load_default()
-
-              text = "NATURAL 1"
-              bbox = drop_draw.textbbox((0, 0), text, font=font)
-              tw = bbox[2] - bbox[0]
-              drop_draw.text(((size - tw) // 2, int(size * 0.77)), text, fill="#ffffff", font=font)
-
-              text2 = "PURE LIFE"
-              font_size2 = max(6, int(size * 0.08))
-              try:
-                  font2 = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", font_size2)
-              except:
-                  font2 = ImageFont.load_default()
-              bbox2 = drop_draw.textbbox((0, 0), text2, font=font2)
-              tw2 = bbox2[2] - bbox2[0]
-              drop_draw.text(((size - tw2) // 2, int(size * 0.87)), text2, fill="#fde047", font=font2)
-
-              final_img = Image.alpha_composite(bg, drop)
-              final_img.save(f"app/src/main/res/{name}/ic_launcher.png")
+          for folder, px in sizes.items():
+              out_dir = f"app/src/main/res/{folder}"
+              os.makedirs(out_dir, exist_ok=True)
+              resized = square_img.resize((px, px), Image.Resampling.LANCZOS)
+              resized.save(f"{out_dir}/ic_launcher.png")
+              resized.save(f"{out_dir}/ic_launcher_round.png")
+          print("Custom Natural1 Pure Life logo applied successfully!")
           '
 
       - name: Create Android USB WebView Project
@@ -154,8 +106,8 @@ jobs:
                   applicationId "com.natural1.flowmeter"
                   minSdk 23
                   targetSdk 34
-                  versionCode 1
-                  versionName "1.0"
+                  versionCode 2
+                  versionName "1.1"
               }
               buildTypes {
                   release {
@@ -197,6 +149,7 @@ jobs:
               <application
                   android:label="@string/app_name"
                   android:icon="@mipmap/ic_launcher"
+                  android:roundIcon="@mipmap/ic_launcher_round"
                   android:usesCleartextTraffic="true"
                   android:theme="@style/Theme.AppCompat.Light.NoActionBar">
                   <activity
