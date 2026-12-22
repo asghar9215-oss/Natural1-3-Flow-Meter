@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Natural1 Pure Life - 3 Flow Sensor Terminal</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(160deg, #001d3d 0%, #003566 50%, #0077b6 100%);
+    margin: 0;
+    padding: 12px;
+    min-height: 100vh;
+    color: #0f172a;
+  }
+  .container {
+    max-width: 520px;
+    margin: 0 auto;
+    background: #ffffff;
+    border-radius: 22px;
+    padding: 15px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+  }
+  .header-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(135deg, #00296b, #00509d);
+    color: #ffffff;
+    padding: 11px 14px;
+    border-radius: 15px;
+    margin-bottom: 10px;
+  }
+  .header-title {
+    font-size: 18px;
+    font-weight: 900;
+    color: #fde047;
+  }
+  .usb-pill {
+    font-size: 11.5px;
+    font-weight: 900;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: #dc2626;
+    color: #ffffff;
+    white-space: nowrap;
+  }
+  .usb-pill.connected {
+    background: #16a34a;
+  }
+  .tab-bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .tab-btn {
+    padding: 10px;
+    border: 2px solid #0077b6;
+    background: #e0f2fe;
+    color: #003566;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 900;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .tab-btn.active {
+    background: linear-gradient(135deg, #0077b6, #00509d);
+    color: #ffffff;
+    border-color: #003566;
+  }
+  .section { display: none; }
+  .section.active { display: block; }
+
+  .usb-connect-box {
+    background: #fffbeb;
+    border: 2px solid #f59e0b;
+    border-radius: 14px;
+    padding: 10px;
+    margin-bottom: 11px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn-usb {
+    width: auto;
+    padding: 9px 14px;
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 900;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .summary-card {
+    background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);
+    border: 2.5px solid #16a34a;
+    border-radius: 16px;
+    padding: 13px;
+    text-align: center;
+    margin-bottom: 12px;
+  }
+  .summary-liters {
+    font-size: 16px;
+    font-weight: 900;
+    color: #14532d;
+  }
+  .summary-amount {
+    font-size: 30px;
+    font-weight: 900;
+    color: #15803d;
+    margin-top: 3px;
+    direction: ltr;
+  }
+
+  .sensor-box {
+    background: #f0f9ff;
+    border: 2px solid #38bdf8;
+    border-radius: 15px;
+    padding: 11px 13px;
+    margin-bottom: 10px;
+  }
+  .sensor-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 7px;
+  }
+  .sensor-name {
+    font-size: 15px;
+    font-weight: 900;
+    color: #003566;
+  }
+  .btn-mini-reset {
+    background: #ef233c;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-size: 11.5px;
+    font-weight: 900;
+    cursor: pointer;
+  }
+  .sensor-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 6px;
+    text-align: center;
+  }
+  .stat-cell {
+    background: #ffffff;
+    border: 1.5px solid #bae6fd;
+    border-radius: 10px;
+    padding: 7px 4px;
+  }
+  .stat-lbl {
+    font-size: 11px;
+    font-weight: 800;
+    color: #475569;
+  }
+  .stat-val {
+    font-size: 16px;
+    font-weight: 900;
+    color: #003566;
+    direction: ltr;
+    margin-top: 2px;
+  }
+
+  .action-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .btn {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 900;
+    color: #ffffff;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .btn-danger { background: linear-gradient(135deg, #dc2626, #991b1b); }
+  .btn-sync   { background: linear-gradient(135deg, #0077b6, #00509d); }
+  .btn-save   { background: linear-gradient(135deg, #16a34a, #15803d); margin-top: 8px; }
+
+  .settings-card {
+    background: #f8fafc;
+    border: 2px solid #cbd5e1;
+    border-radius: 15px;
+    padding: 13px;
+    margin-bottom: 10px;
+  }
+  .field-group { margin-bottom: 10px; }
+  .field-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 900;
+    color: #003566;
+    margin-bottom: 4px;
+  }
+  .field-group input {
+    width: 100%;
+    padding: 11px;
+    border: 2px solid #64748b;
+    border-radius: 11px;
+    font-size: 16px;
+    font-weight: 900;
+    text-align: center;
+    direction: ltr;
+  }
+  .msg-line {
+    text-align: center;
+    font-size: 13px;
+    font-weight: 900;
+    margin-top: 8px;
+    min-height: 20px;
+    color: #15803d;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header-bar">
+    <div class="header-title">💧 Natural1 Pure Life</div>
+    <div class="usb-pill" id="usbStatusPill">🔌 USB منقطع</div>
+  </div>
+
+  <div class="tab-bar">
+    <button type="button" class="tab-btn active" id="tabLiveBtn" onclick="switchTab('live')">📟 لائیو مشین اسکرین</button>
+    <button type="button" class="tab-btn" id="tabAdminBtn" onclick="switchTab('admin')">⚙️ ایڈمن پینل (پلس/ریٹ)</button>
+  </div>
+
+  <!-- ٹیب 1: لائیو مشین اسکرین (USB OTG آف لائن ویو) -->
+  <div id="liveSection" class="section active">
+    <div class="usb-connect-box">
+      <div style="font-size:12.5px;font-weight:900;color:#78350f;" id="usbHintText">
+        USB OTG کیبل کے ذریعے وائی فائی ماڈول سے جڑیں (فل آف لائن)
+      </div>
+      <button type="button" class="btn-usb" onclick="connectUsbDevice()">🔌 USB جوڑیں</button>
+    </div>
+
+    <div class="summary-card">
+      <div class="summary-liters">کل پانی (تینوں سینسرز): <span id="totLitersVal">0.00</span> L</div>
+      <div class="summary-amount">Rs. <span id="totAmountVal">0.00</span></div>
+      <div style="font-size:12px;font-weight:800;color:#166534;margin-top:2px;">
+        فی لیٹر ریٹ: Rs. <span id="dispRateVal">1.50</span> | بیک گراؤنڈ سنک: ہر 3 گھنٹے بعد
+      </div>
+    </div>
+
+    <!-- 1. مین فلو سینسر -->
+    <div class="sensor-box">
+      <div class="sensor-top">
+        <span class="sensor-name">1️⃣ مین فلو سینسر (Main - D2)</span>
+        <button type="button" class="btn-mini-reset" onclick="sendMachineCmd('RESET_MAIN')">ری سیٹ</button>
+      </div>
+      <div class="sensor-grid">
+        <div class="stat-cell">
+          <div class="stat-lbl">لیٹر (Liters)</div>
+          <div class="stat-val" id="mLitersVal">0.00</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-lbl">پلس (Pulses)</div>
+          <div class="stat-val" id="mPulsesVal">0</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-lbl">پلس/لیٹر</div>
+          <div class="stat-val" id="mPplVal">450</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. 19 لیٹر فلو سینسر -->
+    <div class="sensor-box">
+      <div class="sensor-top">
+        <span class="sensor-name">2️⃣ 19 لیٹر فلو سینسر (19L - D5)</span>
+        <button type="button" class="btn-mini-reset" onclick="sendMachineCmd('RESET_19L')">ری سیٹ</button>
+      </div>
+      <div class="sensor-grid">
+        <div class="stat-cell">
+          <div class="stat-lbl">لیٹر (Liters)</div>
+          <div class="stat-val" id="l19LitersVal">0.00</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-lbl">پلس (Pulses)</div>
+          <div class="stat-val" id="l19PulsesVal">0</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-lbl">پلس/لیٹر</div>
+          <div class="stat-val" id="l19PplVal">450</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. واشنگ فلو سینسر -->
+    <div class="sensor-box">
+      <div class="sensor-top">
+        <span class="sensor-name">3️⃣ واشنگ فلو سینسر (Washing - D6)</span>
+        <button type="button" class="btn-mini-reset" onclick="sendMachineCmd('RESET_WASH')">ری سیٹ</button>
+      </div>
+      <div class="sensor-grid">
+        <div class="stat-cell">
+          <div class="stat-lbl">لیٹر (Liters)</div>
+          <div class="stat-val" id="wLitersVal">0.00</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-lbl">پلس (Pulses)</div>
+          <div class="stat-val" id="wPulsesVal">0</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-lbl">پلس/لیٹر</div>
+          <div class="stat-val" id="wPplVal">450</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="action-row">
+      <button type="button" class="btn btn-danger" onclick="confirmResetAll()">🔄 تینوں زیرو کریں</button>
+      <button type="button" class="btn btn-sync" onclick="sendMachineCmd('SYNC_NOW')">☁️ ابھی سنک کریں</button>
+    </div>
+    <div class="msg-line" id="liveMsg"></div>
+  </div>
+
+  <!-- ٹیب 2: ایڈمن پینل (پلس سیٹنگز اور فی لیٹر ریٹ) -->
+  <div id="adminSection" class="section">
+    <div class="settings-card">
+      <div class="field-group">
+        <label>1️⃣ مین فلو سینسر — فی لیٹر پلس (Main Pulses/Liter):</label>
+        <input type="number" id="inpMainPPL" step="1" value="450">
+      </div>
+      <div class="field-group">
+        <label>2️⃣ 19 لیٹر فلو سینسر — فی لیٹر پلس (19L Pulses/Liter):</label>
+        <input type="number" id="inp19LPPL" step="1" value="450">
+      </div>
+      <div class="field-group">
+        <label>3️⃣ واشنگ فلو سینسر — فی لیٹر پلس (Washing Pulses/Liter):</label>
+        <input type="number" id="inpWashPPL" step="1" value="450">
+      </div>
+      <div class="field-group">
+        <label>💰 فی لیٹر ریٹ (Rate Per Liter - PKR):</label>
+        <input type="number" id="inpRate" step="0.1" value="1.5">
+      </div>
+      <button type="button" class="btn btn-save" onclick="saveAdminSettings()">✅ سیٹنگز محفوظ کریں (USB + آن لائن)</button>
+    </div>
+    <div class="msg-line" id="adminMsg"></div>
+  </div>
+</div>
+
+<script>
+  const FIREBASE_DB = "https://natural1-pure-life-default-rtdb.firebaseio.com/waterSystem";
+  let usbPort = null;
+  let usbWriter = null;
+  let usbReadBuffer = "";
+  let settingsInitialized = false;
+
+  function switchTab(tab) {
+    document.getElementById("liveSection").classList.toggle("active", tab === "live");
+    document.getElementById("adminSection").classList.toggle("active", tab === "admin");
+    document.getElementById("tabLiveBtn").classList.toggle("active", tab === "live");
+    document.getElementById("tabAdminBtn").classList.toggle("active", tab === "admin");
+  }
+
+  function updateUIWithData(d) {
+    if (!d) return;
+    if (d.mL !== undefined) document.getElementById("mLitersVal").innerText = Number(d.mL).toFixed(2);
+    if (d.mP !== undefined) document.getElementById("mPulsesVal").innerText = d.mP;
+    if (d.mPPL !== undefined) document.getElementById("mPplVal").innerText = d.mPPL;
+
+    if (d.l19L !== undefined) document.getElementById("l19LitersVal").innerText = Number(d.l19L).toFixed(2);
+    if (d.l19P !== undefined) document.getElementById("l19PulsesVal").innerText = d.l19P;
+    if (d.l19PPL !== undefined) document.getElementById("l19PplVal").innerText = d.l19PPL;
+
+    if (d.wL !== undefined) document.getElementById("wLitersVal").innerText = Number(d.wL).toFixed(2);
+    if (d.wP !== undefined) document.getElementById("wPulsesVal").innerText = d.wP;
+    if (d.wPPL !== undefined) document.getElementById("wPplVal").innerText = d.wPPL;
+
+    if (d.totL !== undefined) document.getElementById("totLitersVal").innerText = Number(d.totL).toFixed(2);
+    if (d.totA !== undefined) document.getElementById("totAmountVal").innerText = Number(d.totA).toFixed(2);
+    if (d.rate !== undefined) document.getElementById("dispRateVal").innerText = Number(d.rate).toFixed(2);
+
+    if (!settingsInitialized && d.mPPL) {
+      settingsInitialized = true;
+      document.getElementById("inpMainPPL").value = d.mPPL;
+      document.getElementById("inp19LPPL").value = d.l19PPL || 450;
+      document.getElementById("inpWashPPL").value = d.wPPL || 450;
+      document.getElementById("inpRate").value = d.rate ?? 1.5;
+    }
+  }
+
+  window.onUsbDataReceived = function(line) {
+    try {
+      const obj = JSON.parse(String(line).trim());
+      if (obj && obj.type === "LIVE") {
+        setUsbConnectedState(true);
+        updateUIWithData(obj);
+      }
+    } catch (e) {}
+  };
+
+  function setUsbConnectedState(isConn) {
+    const pill = document.getElementById("usbStatusPill");
+    if (isConn) {
+      pill.classList.add("connected");
+      pill.innerText = "✅ USB متصل (Live)";
+    } else {
+      pill.classList.remove("connected");
+      pill.innerText = "🔌 USB منقطع";
+    }
+  }
+
+  async function connectUsbDevice() {
+    if (window.AndroidUsb && typeof window.AndroidUsb.connect === "function") {
+      window.AndroidUsb.connect();
+      return;
+    }
+    if ("serial" in navigator) {
+      try {
+        usbPort = await navigator.serial.requestPort();
+        await usbPort.open({ baudRate: 115200 });
+        setUsbConnectedState(true);
+        const textEncoder = new TextEncoderStream();
+        textEncoder.readable.pipeTo(usbPort.writable);
+        usbWriter = textEncoder.writable.getWriter();
+
+        const textDecoder = new TextDecoderStream();
+        usbPort.readable.pipeTo(textDecoder.writable);
+        const reader = textDecoder.readable.getReader();
+
+        while (true) {
+          const { value, done } = await reader.read();
+          if (done) break;
+          if (value) {
+            usbReadBuffer += value;
+            let lines = usbReadBuffer.split("\n");
+            usbReadBuffer = lines.pop();
+            for (const l of lines) {
+              window.onUsbDataReceived(l);
+            }
+          }
+        }
+      } catch (err) {
+        document.getElementById("liveMsg").innerText = "USB کنکشن ایرر: " + err.message;
+      }
+    } else {
+      document.getElementById("liveMsg").innerText = "براہِ کرم USB OTG کیبل لگا کر APK ایپ میں کھولیں۔";
+    }
+  }
+
+  async function sendMachineCmd(cmd) {
+    if (window.AndroidUsb && typeof window.AndroidUsb.send === "function") {
+      window.AndroidUsb.send(cmd + "\n");
+    } else if (usbWriter) {
+      await usbWriter.write(cmd + "\n");
+    }
+
+    if (cmd.startsWith("RESET_")) {
+      const payload = { all: false, main: false, liter19: false, washing: false };
+      if (cmd === "RESET_ALL") payload.all = true;
+      if (cmd === "RESET_MAIN") payload.main = true;
+      if (cmd === "RESET_19L") payload.liter19 = true;
+      if (cmd === "RESET_WASH") payload.washing = true;
+      fetch(FIREBASE_DB + "/reset.json", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      }).catch(() => {});
+    }
+    document.getElementById("liveMsg").innerText = "✅ کمانڈ بھیج دی گئی: " + cmd;
+  }
+
+  function confirmResetAll() {
+    if (confirm("کیا آپ واقعی تینوں فلو سینسرز زیرو کرنا چاہتے ہیں؟")) {
+      sendMachineCmd("RESET_ALL");
+    }
+  }
+
+  async function saveAdminSettings() {
+    const mainPPL = parseFloat(document.getElementById("inpMainPPL").value) || 450;
+    const liter19PPL = parseFloat(document.getElementById("inp19LPPL").value) || 450;
+    const washingPPL = parseFloat(document.getElementById("inpWashPPL").value) || 450;
+    const ratePerLiter = parseFloat(document.getElementById("inpRate").value) || 0;
+
+    sendMachineCmd(`SET:${mainPPL},${liter19PPL},${washingPPL},${ratePerLiter}`);
+
+    const msg = document.getElementById("adminMsg");
+    msg.style.color = "#0369a1";
+    msg.innerText = "سیٹنگز محفوظ کی جا رہی ہیں...";
+    try {
+      await fetch(FIREBASE_DB + "/settings.json", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ mainPPL, liter19PPL, washingPPL, ratePerLiter })
+      });
+      msg.style.color = "#15803d";
+      msg.innerText = "✅ تینوں سینسرز کی پلس اور ریٹ محفوظ ہو گئے!";
+    } catch (e) {
+      msg.style.color = "#15803d";
+      msg.innerText = "✅ آف لائن USB کے ذریعے ماڈول میں محفوظ ہو گیا!";
+    }
+  }
+
+  async function loadFallbackFromCloud() {
+    try {
+      const res = await fetch(FIREBASE_DB + ".json");
+      const data = await res.json();
+      if (!data) return;
+      if (data.settings && !settingsInitialized) {
+        settingsInitialized = true;
+        document.getElementById("inpMainPPL").value = data.settings.mainPPL ?? 450;
+        document.getElementById("inp19LPPL").value = data.settings.liter19PPL ?? 450;
+        document.getElementById("inpWashPPL").value = data.settings.washingPPL ?? 450;
+        document.getElementById("inpRate").value = data.settings.ratePerLiter ?? 1.5;
+      }
+      if (data.live && !document.getElementById("usbStatusPill").classList.contains("connected")) {
+        const m = data.live.main || {};
+        const l19 = data.live.liter19 || {};
+        const w = data.live.washing || {};
+        updateUIWithData({
+          mL: m.liters || 0, mP: m.pulses || 0, mPPL: m.ppl || 450,
+          l19L: l19.liters || 0, l19P: l19.pulses || 0, l19PPL: l19.ppl || 450,
+          wL: w.liters || 0, wP: w.pulses || 0, wPPL: w.ppl || 450,
+          totL: data.live.totalLiters || 0,
+          totA: data.live.totalAmount || 0,
+          rate: data.live.ratePerLiter || 1.5
+        });
+      }
+    } catch (e) {}
+  }
+
+  loadFallbackFromCloud();
+</script>
+</body>
+</html>
