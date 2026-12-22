@@ -16,13 +16,14 @@
   }
 
   .container {
-    max-width: 520px;
+    max-width: 540px;
     margin: 0 auto;
     background: #f8fafc;
     border-radius: 24px;
     padding: 14px;
     box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
     border: 2px solid rgba(255, 255, 255, 0.85);
+    transition: max-width 0.2s ease;
   }
 
   button {
@@ -30,7 +31,7 @@
     font-family: inherit;
   }
   button:active {
-    transform: scale(0.97);
+    transform: scale(0.96);
     filter: brightness(0.92);
   }
 
@@ -38,9 +39,9 @@
   .hero-header {
     background: linear-gradient(135deg, #00296b 0%, #00509d 60%, #0077b6 100%);
     border-radius: 18px;
-    padding: 13px 14px;
+    padding: 12px 14px;
     color: #ffffff;
-    margin-bottom: 11px;
+    margin-bottom: 10px;
     box-shadow: 0 8px 20px rgba(0, 41, 107, 0.35);
     border: 1.5px solid #38bdf8;
   }
@@ -61,7 +62,7 @@
     gap: 8px;
   }
   .hero-title {
-    font-size: 19px;
+    font-size: 18.5px;
     font-weight: 900;
     color: #fde047;
     margin: 0;
@@ -72,10 +73,34 @@
     color: #e0f2fe;
     margin-top: 2px;
   }
-  .usb-pill {
-    font-size: 11.5px;
+  .header-controls {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  /* یوٹیوب جیسا چوکور اسکرین روٹیٹ بٹن */
+  .btn-rotate-box {
+    width: 38px;
+    height: 36px;
+    border-radius: 10px;
+    border: 2px solid #fde047;
+    background: rgba(255, 255, 255, 0.16);
+    color: #fde047;
+    font-size: 20px;
     font-weight: 900;
-    padding: 6px 11px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+    flex-shrink: 0;
+  }
+
+  .usb-pill {
+    font-size: 11px;
+    font-weight: 900;
+    padding: 6px 10px;
     border-radius: 999px;
     background: linear-gradient(135deg, #e11d48, #be123c);
     color: #ffffff;
@@ -91,8 +116,8 @@
     background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
     border: 2px solid #f59e0b;
     border-radius: 15px;
-    padding: 10px 12px;
-    margin-bottom: 12px;
+    padding: 9px 12px;
+    margin-bottom: 11px;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -101,7 +126,7 @@
   }
   .btn-usb {
     width: auto;
-    padding: 9px 14px;
+    padding: 8px 14px;
     background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
     box-shadow: 0 3px 0 #92400e;
     color: #ffffff;
@@ -113,11 +138,17 @@
     white-space: nowrap;
   }
 
+  .sensors-wrapper {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 11px;
+    margin-bottom: 11px;
+  }
+
   /* تینوں سینسرز کے الگ رنگین کارڈز */
   .sensor-card {
     border-radius: 18px;
-    padding: 13px;
-    margin-bottom: 12px;
+    padding: 12px 13px;
     box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
     border: 2px solid transparent;
   }
@@ -138,8 +169,8 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 9px;
-    padding-bottom: 6px;
+    margin-bottom: 8px;
+    padding-bottom: 5px;
     border-bottom: 1px dashed rgba(100, 116, 139, 0.35);
   }
   .sensor-title-wrap {
@@ -148,8 +179,8 @@
     gap: 8px;
   }
   .sensor-badge {
-    width: 26px;
-    height: 26px;
+    width: 25px;
+    height: 25px;
     border-radius: 8px;
     display: inline-flex;
     align-items: center;
@@ -164,7 +195,7 @@
   .badge-wash { background: #6d28d9; }
 
   .sensor-name {
-    font-size: 15.5px;
+    font-size: 15px;
     font-weight: 900;
     color: #0f172a;
   }
@@ -172,7 +203,7 @@
   .sensor-grid {
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
-    gap: 7px;
+    gap: 6px;
     text-align: center;
   }
   .stat-cell {
@@ -195,7 +226,7 @@
     color: #475569;
   }
   .stat-val {
-    font-size: 16.5px;
+    font-size: 16px;
     font-weight: 900;
     color: #0f172a;
     direction: ltr;
@@ -211,7 +242,7 @@
   /* ابھی سنک کریں بٹن */
   .btn-sync-full {
     width: 100%;
-    padding: 14px;
+    padding: 13px;
     border: none;
     border-radius: 15px;
     font-size: 16px;
@@ -220,15 +251,64 @@
     background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
     box-shadow: 0 4px 0 #0c4a6e, 0 8px 18px rgba(3, 105, 161, 0.35);
     cursor: pointer;
-    margin-top: 4px;
   }
   .msg-line {
     text-align: center;
     font-size: 13px;
     font-weight: 900;
-    margin-top: 9px;
-    min-height: 20px;
+    margin-top: 8px;
+    min-height: 18px;
     color: #15803d;
+  }
+
+  /* جب موبائل ٹیڑھا (Landscape) ہو جائے تو تینوں کارڈ ایک ساتھ بڑے ہو کر نظر آئیں */
+  @media (orientation: landscape) {
+    body {
+      padding: 8px 12px;
+    }
+    .container {
+      max-width: 100%;
+      padding: 11px 14px;
+      border-radius: 18px;
+    }
+    .hero-header {
+      padding: 8px 14px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .hero-top-row {
+      margin-bottom: 0;
+      gap: 12px;
+      order: 2;
+    }
+    .hero-main-row {
+      order: 1;
+      gap: 14px;
+    }
+    .usb-connect-box {
+      padding: 7px 12px;
+      margin-bottom: 9px;
+    }
+    .sensors-wrapper {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 9px;
+    }
+    .sensor-card {
+      padding: 10px;
+    }
+    .sensor-name {
+      font-size: 13.5px;
+    }
+    .stat-val {
+      font-size: 15px;
+    }
+    .btn-sync-full {
+      padding: 10px;
+      font-size: 15px;
+    }
   }
 </style>
 </head>
@@ -246,7 +326,11 @@
         <h1 class="hero-title">💧 Natural1 Pure Life</h1>
         <div class="hero-sub">تھری فلو سینسر لائیو مشین اسکرین</div>
       </div>
-      <div class="usb-pill" id="usbStatusPill">🔌 USB منقطع</div>
+      <div class="header-controls">
+        <div class="usb-pill" id="usbStatusPill">🔌 USB منقطع</div>
+        <!-- یوٹیوب جیسا چوکور اسکرین روٹیٹ بٹن -->
+        <button type="button" class="btn-rotate-box" title="اسکرین گھمائیں" onclick="rotateScreenNow()">⛶</button>
+      </div>
     </div>
   </div>
 
@@ -258,74 +342,77 @@
     <button type="button" class="btn-usb" onclick="connectUsbDevice()">🔌 USB جوڑیں</button>
   </div>
 
-  <!-- 1. مین فلو سینسر کارڈ -->
-  <div class="sensor-card card-main">
-    <div class="sensor-head">
-      <div class="sensor-title-wrap">
-        <span class="sensor-badge badge-main">1</span>
-        <span class="sensor-name">مین فلو سینسر (Main - D2)</span>
+  <!-- تینوں سینسرز کے کارڈز -->
+  <div class="sensors-wrapper">
+    <!-- 1. مین فلو سینسر کارڈ -->
+    <div class="sensor-card card-main">
+      <div class="sensor-head">
+        <div class="sensor-title-wrap">
+          <span class="sensor-badge badge-main">1</span>
+          <span class="sensor-name">مین فلو سینسر (Main - D2)</span>
+        </div>
+      </div>
+      <div class="sensor-grid">
+        <div class="stat-cell">
+          <div class="stat-lbl">لیٹر (Liters)</div>
+          <div class="stat-val" id="mLitersVal">0.00 L</div>
+        </div>
+        <div class="stat-cell rate-cell">
+          <div class="stat-lbl">فی لیٹر ریٹ</div>
+          <div class="stat-val" id="mRateVal">Rs. 1.50</div>
+        </div>
+        <div class="stat-cell amount-cell">
+          <div class="stat-lbl">رقم (Amount)</div>
+          <div class="stat-val" id="mAmountVal">Rs. 0.00</div>
+        </div>
       </div>
     </div>
-    <div class="sensor-grid">
-      <div class="stat-cell">
-        <div class="stat-lbl">لیٹر (Liters)</div>
-        <div class="stat-val" id="mLitersVal">0.00 L</div>
-      </div>
-      <div class="stat-cell rate-cell">
-        <div class="stat-lbl">فی لیٹر ریٹ</div>
-        <div class="stat-val" id="mRateVal">Rs. 1.50</div>
-      </div>
-      <div class="stat-cell amount-cell">
-        <div class="stat-lbl">رقم (Amount)</div>
-        <div class="stat-val" id="mAmountVal">Rs. 0.00</div>
-      </div>
-    </div>
-  </div>
 
-  <!-- 2. 19 لیٹر فلو سینسر کارڈ -->
-  <div class="sensor-card card-19l">
-    <div class="sensor-head">
-      <div class="sensor-title-wrap">
-        <span class="sensor-badge badge-19l">2</span>
-        <span class="sensor-name">19 لیٹر فلو سینسر (19L - D5)</span>
+    <!-- 2. 19 لیٹر فلو سینسر کارڈ -->
+    <div class="sensor-card card-19l">
+      <div class="sensor-head">
+        <div class="sensor-title-wrap">
+          <span class="sensor-badge badge-19l">2</span>
+          <span class="sensor-name">19 لیٹر فلو سینسر (19L - D5)</span>
+        </div>
+      </div>
+      <div class="sensor-grid">
+        <div class="stat-cell">
+          <div class="stat-lbl">لیٹر (Liters)</div>
+          <div class="stat-val" id="l19LitersVal">0.00 L</div>
+        </div>
+        <div class="stat-cell rate-cell">
+          <div class="stat-lbl">فی لیٹر ریٹ</div>
+          <div class="stat-val" id="l19RateVal">Rs. 1.50</div>
+        </div>
+        <div class="stat-cell amount-cell">
+          <div class="stat-lbl">رقم (Amount)</div>
+          <div class="stat-val" id="l19AmountVal">Rs. 0.00</div>
+        </div>
       </div>
     </div>
-    <div class="sensor-grid">
-      <div class="stat-cell">
-        <div class="stat-lbl">لیٹر (Liters)</div>
-        <div class="stat-val" id="l19LitersVal">0.00 L</div>
-      </div>
-      <div class="stat-cell rate-cell">
-        <div class="stat-lbl">فی لیٹر ریٹ</div>
-        <div class="stat-val" id="l19RateVal">Rs. 1.50</div>
-      </div>
-      <div class="stat-cell amount-cell">
-        <div class="stat-lbl">رقم (Amount)</div>
-        <div class="stat-val" id="l19AmountVal">Rs. 0.00</div>
-      </div>
-    </div>
-  </div>
 
-  <!-- 3. واشنگ فلو سینسر کارڈ -->
-  <div class="sensor-card card-wash">
-    <div class="sensor-head">
-      <div class="sensor-title-wrap">
-        <span class="sensor-badge badge-wash">3</span>
-        <span class="sensor-name">واشنگ فلو سینسر (Washing - D6)</span>
+    <!-- 3. واشنگ فلو سینسر کارڈ -->
+    <div class="sensor-card card-wash">
+      <div class="sensor-head">
+        <div class="sensor-title-wrap">
+          <span class="sensor-badge badge-wash">3</span>
+          <span class="sensor-name">واشنگ فلو سینسر (Washing - D6)</span>
+        </div>
       </div>
-    </div>
-    <div class="sensor-grid">
-      <div class="stat-cell">
-        <div class="stat-lbl">لیٹر (Liters)</div>
-        <div class="stat-val" id="wLitersVal">0.00 L</div>
-      </div>
-      <div class="stat-cell rate-cell">
-        <div class="stat-lbl">فی لیٹر ریٹ</div>
-        <div class="stat-val" id="wRateVal">Rs. 1.50</div>
-      </div>
-      <div class="stat-cell amount-cell">
-        <div class="stat-lbl">رقم (Amount)</div>
-        <div class="stat-val" id="wAmountVal">Rs. 0.00</div>
+      <div class="sensor-grid">
+        <div class="stat-cell">
+          <div class="stat-lbl">لیٹر (Liters)</div>
+          <div class="stat-val" id="wLitersVal">0.00 L</div>
+        </div>
+        <div class="stat-cell rate-cell">
+          <div class="stat-lbl">فی لیٹر ریٹ</div>
+          <div class="stat-val" id="wRateVal">Rs. 1.50</div>
+        </div>
+        <div class="stat-cell amount-cell">
+          <div class="stat-lbl">رقم (Amount)</div>
+          <div class="stat-val" id="wAmountVal">Rs. 0.00</div>
+        </div>
       </div>
     </div>
   </div>
@@ -346,6 +433,17 @@
     wL: 0, wP: 0, wPPL: 450,
     rate: 1.5
   };
+
+  function rotateScreenNow() {
+    if (window.AndroidUsb && typeof window.AndroidUsb.toggleOrientation === "function") {
+      window.AndroidUsb.toggleOrientation();
+      return;
+    }
+    if (screen.orientation && screen.orientation.lock) {
+      const next = screen.orientation.type.startsWith("portrait") ? "landscape" : "portrait";
+      screen.orientation.lock(next).catch(() => {});
+    }
+  }
 
   function updateHeaderClock() {
     const now = new Date();
