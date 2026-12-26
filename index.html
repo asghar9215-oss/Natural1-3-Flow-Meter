@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-<title>Natural1 Pure Life - 3 Flow Sensor & 12 Nozzle Water</title>
+<title>Natural1 Pure Life - 3 Flow Sensor</title>
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body {
@@ -13,10 +13,6 @@
     padding: 8px 8px 28px 8px;
     min-height: 100vh;
     color: #0f172a;
-  }
-  body.babar-bg {
-    background: #e2e8f0;
-    padding: 6px 6px 24px 6px;
   }
 
   button {
@@ -106,7 +102,7 @@
 
   #appWrapper { display: none; }
 
-  /* ==================== ایپ 1: 3 فلو سینسر ٹرمینل ==================== */
+  /* ==================== 3 فلو سینسر ٹرمینل ==================== */
   .container {
     max-width: 560px;
     margin: 0 auto;
@@ -332,174 +328,6 @@
     font-weight: 700; background: #f8fafc; border-radius: 9px; border: 1px dashed #cbd5e1;
   }
 
-  /* ==================== ایپ 2: مینیجر بابر ایپ 12 نوزل واٹر ==================== */
-  #babarAppContainer {
-    display: none;
-    max-width: 780px;
-    margin: auto;
-  }
-  .top-brand-bar {
-    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
-    padding: 6px 8px 7px 8px;
-    border-radius: 11px;
-    margin-bottom: 7px;
-    box-shadow: 0 2px 6px rgba(15,23,42,0.07);
-    border-bottom: 2.5px solid #16a34a;
-  }
-  .app-top-title-wrap {
-    display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; gap: 5px;
-  }
-  .back-3sensor-mini-btn {
-    background: linear-gradient(135deg, #f59e0b, #d97706); color: #ffffff;
-    border: 1px solid #fde047; padding: 4px 9px; border-radius: 14px;
-    font-size: 11px; font-weight: 900; cursor: pointer; white-space: nowrap;
-  }
-  .app-top-title {
-    flex: 1; text-align: center; background: linear-gradient(135deg, #0f172a, #1e3a8a);
-    color: #ffffff; padding: 4px 8px; border-radius: 16px; font-size: 12px;
-    font-weight: 900; border: 1px solid #38bdf8;
-  }
-  .lock-mini-btn {
-    background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5;
-    padding: 4px 9px; border-radius: 14px; font-size: 11px; font-weight: 900; cursor: pointer; white-space: nowrap;
-  }
-  .top-logos-row { display: flex; justify-content: space-between; align-items: center; }
-  .dt-box {
-    font-size: 10px; font-weight: 800; color: #0f172a; background: #e2e8f0;
-    padding: 3px 6px; border-radius: 6px; direction: ltr; text-align: center;
-    min-width: 74px; border: 1px solid #cbd5e1;
-  }
-  .logos-center { display: flex; align-items: center; justify-content: center; gap: 6px; }
-  .logo-small { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; border: 1.5px solid #94a3b8; background: #fff; }
-  .logo-main { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; border: 2px solid #0284c7; background: #fff; }
-
-  .status-badge {
-    padding: 2px 7px; border-radius: 14px; font-weight: 800; font-size: 10px;
-    display: inline-flex; align-items: center; gap: 3px;
-  }
-  .online { background: #ffffff; color: #15803d; }
-  .offline { background: #fef3c7; color: #92400e; }
-  .dot { height: 6px; width: 6px; border-radius: 50%; display: inline-block; }
-  .online .dot { background: #16a34a; }
-  .offline .dot { background: #d97706; }
-
-  .section-bar {
-    width: 100%; background: linear-gradient(135deg, #15803d, #16a34a); color: #ffffff;
-    padding: 9px 12px; border-radius: 9px; font-size: 13px; font-weight: 800;
-    margin-bottom: 5px; display: flex; justify-content: space-between; align-items: center;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.12);
-  }
-  .section-bar.blue-bar { background: linear-gradient(135deg, #0369a1, #0284c7); }
-  .section-bar.purple-bar { background: linear-gradient(135deg, #4338ca, #6d28d9); }
-  .section-bar.orange-bar { background: linear-gradient(135deg, #c2410c, #ea580c); }
-  .bar-right-group { display: flex; align-items: center; gap: 6px; }
-
-  .cards-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 7px; }
-  .stat-card { padding: 6px 6px; border-radius: 9px; text-align: center; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
-  .stat-card.green-card { background: linear-gradient(145deg, #dcfce7 0%, #bbf7d0 100%); border: 1.5px solid #22c55e; }
-  .green-card .stat-title { color: #14532d; }
-  .green-card .stat-value { color: #15803d; }
-  .green-card .sub-pulse { color: #166534; background: rgba(255,255,255,0.75); }
-
-  .stat-card.blue-card { background: linear-gradient(145deg, #e0f2fe 0%, #bae6fd 100%); border: 1.5px solid #0ea5e9; }
-  .blue-card .stat-title { color: #0c4a6e; }
-  .blue-card .stat-value { color: #0369a1; }
-  .blue-card .sub-pulse { color: #075985; background: rgba(255,255,255,0.75); }
-
-  .stat-card.purple-card { background: linear-gradient(145deg, #ede9fe 0%, #ddd6fe 100%); border: 1.5px solid #8b5cf6; }
-  .purple-card .stat-title { color: #3b0764; }
-  .purple-card .stat-value { color: #5b21b6; }
-  .purple-card .sub-pulse { color: #4c1d95; background: rgba(255,255,255,0.75); }
-
-  .stat-card.orange-card { background: linear-gradient(145deg, #ffedd5 0%, #fed7aa 100%); border: 1.5px solid #f97316; }
-  .orange-card .stat-title { color: #7c2d12; }
-  .orange-card .stat-value { color: #c2410c; }
-  .orange-card .sub-pulse { color: #9a3412; background: rgba(255,255,255,0.78); }
-
-  .stat-title { font-size: 10.5px; margin-bottom: 1px; font-weight: 900; }
-  .stat-value { font-size: 19px; font-weight: 900; direction: ltr; line-height: 1.05; }
-  .sub-pulse { display: inline-block; padding: 1px 6px; border-radius: 8px; font-size: 9.5px; margin-top: 2px; font-weight: 800; }
-
-  .timer-strip-box {
-    background: #f3e8ff; border: 1px solid #c084fc; border-radius: 8px; padding: 3px 6px;
-    margin-bottom: 5px; display: grid; grid-template-columns: 1fr 1fr; gap: 5px;
-  }
-  .timer-pill {
-    background: #ffffff; border: 1px solid #d8b4fe; padding: 2px 5px; border-radius: 6px;
-    text-align: center; font-size: 9.5px; font-weight: 800; color: #581c87;
-    display: flex; justify-content: center; align-items: center; gap: 5px;
-  }
-  .timer-pill span { font-size: 11px; font-weight: 900; color: #4c1d95; direction: ltr; }
-
-  .req-open-btn {
-    width: 100%; background: linear-gradient(135deg, #dc2626, #b91c1c); color: white; border: none;
-    padding: 10px 12px; font-size: 13px; font-weight: 800; border-radius: 9px; cursor: pointer;
-    box-shadow: 0 2px 6px rgba(220,38,38,0.22); margin-bottom: 6px;
-    display: flex; justify-content: center; align-items: center; gap: 6px;
-  }
-
-  .history-accordion-wrap { width: 100%; margin-bottom: 8px; }
-  .history-toggle-btn {
-    width: 100%; background: linear-gradient(135deg, #1e293b, #334155); color: #ffffff; border: none;
-    padding: 10px 12px; border-radius: 9px; font-size: 13px; font-weight: 800; cursor: pointer;
-    display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 6px rgba(15,23,42,0.18);
-  }
-  .history-toggle-btn.open { border-bottom-left-radius: 0; border-bottom-right-radius: 0; background: linear-gradient(135deg, #312e81, #4338ca); }
-  .toggle-badge-pill {
-    background: rgba(255,255,255,0.2); padding: 1px 8px; border-radius: 10px;
-    font-size: 11px; font-weight: 800; display: inline-flex; align-items: center; gap: 4px;
-  }
-  .history-collapsible-body {
-    display: none; background: #ffffff; border: 1.5px solid #cbd5e1; border-top: none;
-    border-bottom-left-radius: 10px; border-bottom-right-radius: 10px; padding: 8px;
-  }
-  .history-collapsible-body.open { display: block; }
-  .search-box-wrap { display: flex; gap: 5px; margin-bottom: 6px; }
-  .search-input {
-    flex: 1; padding: 6px 8px; border: 1.5px solid #cbd5e1; border-radius: 8px;
-    font-size: 11.5px; font-weight: 700; background: #f8fafc; outline: none;
-  }
-  .clear-search-btn {
-    background: #e2e8f0; color: #334155; border: none; padding: 0 8px;
-    border-radius: 8px; font-weight: 800; font-size: 11px; cursor: pointer;
-  }
-  .history-list { display: flex; flex-direction: column; gap: 5px; max-height: 200px; overflow-y: auto; }
-  .history-strip {
-    background: #f8fafc; border: 1px solid #cbd5e1; border-right: 4px solid #4f46e5;
-    border-radius: 8px; padding: 6px 8px; cursor: pointer;
-    display: flex; justify-content: space-between; align-items: center; gap: 6px;
-  }
-  .strip-counts { font-size: 11.5px; font-weight: 800; color: #0f172a; }
-  .strip-dt { font-size: 10px; font-weight: 700; color: #64748b; direction: ltr; text-align: right; }
-  .strip-left { text-align: center; background: #e0e7ff; padding: 3px 7px; border-radius: 6px; min-width: 66px; }
-  .strip-liters { font-size: 12px; font-weight: 900; color: #3730a3; direction: ltr; display: block; }
-  .strip-tap-hint { font-size: 9px; font-weight: 800; color: #4338ca; display: block; }
-  .empty-history { text-align: center; padding: 8px; color: #64748b; font-size: 11px; font-weight: 700; }
-
-  .live-pulse-dot {
-    height: 7px; width: 7px; border-radius: 50%; background: #fef08a; display: inline-block;
-    box-shadow: 0 0 6px #fef08a; animation: blinkLive 1.2s infinite;
-  }
-  @keyframes blinkLive { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
-
-  .babar-page { display: none; }
-  .babar-page.active { display: block; }
-
-  .req-header-bar { display: flex; justify-content: space-between; align-items: center; background: #1e293b; color: white; padding: 10px 12px; border-radius: 10px; margin-bottom: 10px; }
-  .req-header-bar h3 { margin: 0; font-size: 14px; }
-  .back-btn { background: #475569; color: white; border: none; padding: 5px 10px; border-radius: 7px; font-size: 11.5px; font-weight: bold; cursor: pointer; }
-  .summary-box { background: white; border-radius: 12px; padding: 12px; margin-bottom: 10px; border-right: 4px solid #16a34a; }
-  .summary-box h4 { margin: 0 0 8px 0; font-size: 13px; border-bottom: 1px solid #e2e8f0; padding-bottom: 5px; }
-  .sum-line { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px dashed #e2e8f0; font-size: 12.5px; font-weight: 700; }
-  .highlight-val { font-size: 15px; font-weight: 900; color: #0284c7; direction: ltr; }
-  .highlight-money { font-size: 16px; font-weight: 900; color: #16a34a; direction: ltr; }
-  .total-liter-row { background: #f0fdf4; padding: 8px; border-radius: 7px; margin-top: 6px; display: flex; justify-content: space-between; font-weight: 900; font-size: 13px; color: #15803d; }
-  .send-req-btn { width: 100%; background: #16a34a; color: white; border: none; padding: 12px; font-size: 14px; font-weight: 800; border-radius: 10px; cursor: pointer; transition: background 0.2s; }
-  .send-req-btn:disabled { background: #94a3b8; cursor: not-allowed; }
-  .req-status-alert { margin-top: 8px; margin-bottom: 6px; padding: 8px; border-radius: 8px; font-size: 12px; font-weight: bold; text-align: center; display: none; }
-  .req-pending { background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; display: block; }
-  .req-success { background: #dcfce7; color: #15803d; border: 1px solid #22c55e; display: block; }
-
   .modal-overlay {
     display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
     background: rgba(15, 23, 42, 0.78); z-index: 9999;
@@ -570,10 +398,8 @@
   </div>
 </div>
 
-<!-- ==================== 2. دونوں ایپس کا مین کنٹینر ==================== -->
+<!-- ==================== 2. 3 فلو سینسر مین کنٹینر ==================== -->
 <div id="appWrapper">
-
-  <!-- ==================== ایپ نمبر 1: 3 فلو سینسر ٹرمینل ==================== -->
   <div id="sensor3AppContainer" class="container">
     <div>
       <div class="hero-header">
@@ -815,178 +641,9 @@
       <div class="msg-line" id="liveMsg"></div>
     </div>
   </div>
-
-  <!-- ==================== ایپ نمبر 2: مینیجر بابر ایپ 12 نوزل واٹر ==================== -->
-  <div id="babarAppContainer">
-    <div class="top-brand-bar">
-      <div class="app-top-title-wrap">
-        <button type="button" class="back-3sensor-mini-btn" onclick="switchTo3SensorApp()">⬅ 3 سینسر</button>
-        <div class="app-top-title">💧 مینیجر بابر ایپ 12 نوزل واٹر</div>
-        <button type="button" class="lock-mini-btn" onclick="lockAppScreen()">🔒 لاک</button>
-      </div>
-      <div class="top-logos-row">
-        <div class="dt-box" id="babarLiveTime">--:--:--</div>
-        <div class="logos-center">
-          <img src="https://i.ibb.co/0RNnDYdB/85c170a0-43a4-4e18-ba88-c6c39cdf8e3c-1-all-13501.jpg" alt="Logo" class="logo-small" onerror="this.style.display='none'">
-          <img src="https://i.ibb.co/NdCZgBjM/85c170a0-43a4-4e18-ba88-c6c39cdf8e3c-1-all-13867.jpg" alt="Main Logo" class="logo-main" onerror="this.style.display='none'">
-          <img src="https://i.ibb.co/Qj77DTbD/136711.jpg" alt="Logo" class="logo-small" onerror="this.style.display='none'">
-        </div>
-        <div class="dt-box" id="babarLiveDate">--/--/----</div>
-      </div>
-    </div>
-
-    <div id="babarMainDashboardPage" class="babar-page active">
-      <div class="section-bar">
-        <div class="bar-right-group">
-          <span>📊 کل جمع شدہ ریکارڈ</span>
-          <div id="babarStatusBadge" class="status-badge offline">
-            <span class="dot"></span>
-            <span id="babarStatusText">محفوظ شدہ</span>
-          </div>
-        </div>
-        <span style="direction:ltr;">کل: <span id="grandTotalLiters">0 L</span></span>
-      </div>
-      <div class="cards-grid">
-        <div class="stat-card green-card">
-          <div class="stat-title">کل 500 ml بوتل</div>
-          <div class="stat-value" id="cumTot500">0</div>
-          <div class="sub-pulse">لیٹر: <span id="cumLit500">0 L</span></div>
-        </div>
-        <div class="stat-card green-card">
-          <div class="stat-title">کل 1500 ml بوتل</div>
-          <div class="stat-value" id="cumTot1500">0</div>
-          <div class="sub-pulse">لیٹر: <span id="cumLit1500">0 L</span></div>
-        </div>
-      </div>
-
-      <div class="section-bar blue-bar">
-        <span>🧴 موجودہ بیلنس (کلوزنگ)</span>
-        <span style="direction:ltr;">ریٹ: <span id="topBottleRate">0</span> Rs/L</span>
-      </div>
-      <div class="cards-grid">
-        <div class="stat-card blue-card">
-          <div class="stat-title">بیلنس 500 ml</div>
-          <div class="stat-value" id="tot500">0</div>
-          <div class="sub-pulse">لیٹر: <span id="lit500">0 L</span></div>
-        </div>
-        <div class="stat-card blue-card">
-          <div class="stat-title">بیلنس 1500 ml</div>
-          <div class="stat-value" id="tot1500">0</div>
-          <div class="sub-pulse">لیٹر: <span id="lit1500">0 L</span></div>
-        </div>
-      </div>
-
-      <div class="section-bar purple-bar">
-        <span>⏱️ آج کی 24 گھنٹے پروڈکشن</span>
-        <span id="currentDayLabel" style="direction:ltr;">--/--/----</span>
-      </div>
-
-      <div class="timer-strip-box">
-        <div class="timer-pill">
-          <span>⏳ کلوز ہوئے وقت:</span>
-          <span id="elapsedSinceClose">00:00:00</span>
-        </div>
-        <div class="timer-pill">
-          <span>🕛 رات 12 تک باقی:</span>
-          <span id="remainingToMidnight">00:00:00</span>
-        </div>
-      </div>
-
-      <div class="cards-grid">
-        <div class="stat-card purple-card">
-          <div class="stat-title">آج 500 ml</div>
-          <div class="stat-value" id="shift500">0</div>
-          <div class="sub-pulse">لیٹر: <span id="shiftLit500">0 L</span></div>
-        </div>
-        <div class="stat-card purple-card">
-          <div class="stat-title">آج 1500 ml</div>
-          <div class="stat-value" id="shift1500">0</div>
-          <div class="sub-pulse">لیٹر: <span id="shiftLit1500">0 L</span></div>
-        </div>
-      </div>
-
-      <div class="section-bar orange-bar">
-        <div class="bar-right-group">
-          <span class="live-pulse-dot"></span>
-          <span>📡 لائیو بوتل (تازہ بیچ)</span>
-        </div>
-        <span id="liveLastSyncTime" style="font-size:11px; direction:ltr;">تازہ بیچ</span>
-      </div>
-      <div class="cards-grid">
-        <div class="stat-card orange-card">
-          <div class="stat-title">لائیو 500 ml</div>
-          <div class="stat-value" id="liveBatch500">0</div>
-          <div class="sub-pulse">لیٹر: <span id="liveBatchLit500">0 L</span></div>
-        </div>
-        <div class="stat-card orange-card">
-          <div class="stat-title">لائیو 1500 ml</div>
-          <div class="stat-value" id="liveBatch1500">0</div>
-          <div class="sub-pulse">لیٹر: <span id="liveBatchLit1500">0 L</span></div>
-        </div>
-      </div>
-
-      <button type="button" class="req-open-btn" onclick="openBabarCloseRequestPage()">🔒 ڈیٹا کلوز ریکویسٹ</button>
-      <div id="mainPendingNotice" class="req-status-alert"></div>
-
-      <div class="history-accordion-wrap">
-        <button type="button" id="historyToggleBtn" class="history-toggle-btn" onclick="toggleBabarHistoryPanel()">
-          <span>📜 24 گھنٹے ہسٹری (رسید کے لیے کلک کریں)</span>
-          <span class="toggle-badge-pill">
-            <span id="historyCountBadge">0</span>
-            <span id="historyArrowIcon">▼</span>
-          </span>
-        </button>
-
-        <div id="historyCollapsibleBody" class="history-collapsible-body">
-          <div class="search-box-wrap">
-            <input type="text" id="historySearchInput" class="search-input" placeholder="🔍 تاریخ لکھیں (مثلاً: 26/12/2026)" oninput="renderBabarHistoryList()">
-            <button type="button" class="clear-search-btn" onclick="clearBabarHistorySearch()">صاف کریں</button>
-          </div>
-          <div id="historyListContainer" class="history-list">
-            <div class="empty-history">لوڈ ہو رہا ہے...</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div id="babarCloseRequestPage" class="babar-page">
-      <div class="req-header-bar">
-        <h3>📋 کلوزنگ ریکویسٹ</h3>
-        <button type="button" class="back-btn" onclick="backToBabarMainDashboard()">⬅ واپس</button>
-      </div>
-
-      <div class="summary-box">
-        <h4>🧴 موجودہ بیلنس تفصیل</h4>
-        <div class="sum-line">
-          <span>500 ml (<span id="reqCount500">0</span> × 0.5 L):</span>
-          <span class="highlight-val" id="reqLiters500">0.0 L</span>
-        </div>
-        <div class="sum-line">
-          <span>1500 ml (<span id="reqCount1500">0</span> × 1.5 L):</span>
-          <span class="highlight-val" id="reqLiters1500">0.0 L</span>
-        </div>
-        <div class="sum-line">
-          <span>کل لیٹر:</span>
-          <span class="highlight-val" id="reqTotalBottleLiters">0.0 L</span>
-        </div>
-        <div class="sum-line">
-          <span>فی لیٹر ریٹ:</span>
-          <span class="highlight-val" id="reqBottleRate">0 Rs</span>
-        </div>
-        <div class="total-liter-row">
-          <span>کل رقم (PKR):</span>
-          <span class="highlight-money" id="reqBottleAmount">0.00 Rs</span>
-        </div>
-      </div>
-
-      <button type="button" id="sendReqBtn" class="send-req-btn" onclick="submitBabarCloseRequest()">📤 ایڈمن کو ریکویسٹ بھیجیں</button>
-      <div id="reqPageAlert" class="req-status-alert"></div>
-    </div>
-  </div>
-
 </div>
 
-<!-- ==================== مشترکہ رسید پوپ اپ ==================== -->
+<!-- ==================== رسید پوپ اپ ==================== -->
 <div id="receiptModal" class="modal-overlay" onclick="closeReceiptModal(event)">
   <div class="receipt-card" onclick="event.stopPropagation()">
     <div class="receipt-header">
@@ -1001,11 +658,7 @@
   </div>
 </div>
 
-<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
-<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
-
 <script>
-  // ==================== تہرا آف لائن اسٹوریج سسٹم (Android Native + IndexedDB + localStorage) ====================
   const OfflineVault = {
     dbName: "Natural1OfflineVaultDB",
     storeName: "kv_store",
@@ -1088,7 +741,6 @@
     }
   };
 
-  // ==================== 1. پاسورڈ لاک سسٹم (PIN: 3122) ====================
   const CORRECT_PIN = '3122';
   const SESSION_UNLOCK_KEY = 'natural1_app_unlocked';
   let enteredPin = '';
@@ -1176,24 +828,11 @@
     }
   });
 
-  // ==================== 2. دونوں ایپس کے درمیان سوئچنگ ====================
+  // سیدھا نئی 12 نوزل فائل کھولیں
   function switchToBabar12NozzleApp() {
-    document.getElementById('sensor3AppContainer').style.display = 'none';
-    document.getElementById('babarAppContainer').style.display = 'block';
-    document.body.classList.add('babar-bg');
-    updateBabarAllDisplays();
-    renderBabarHistoryList();
-    window.scrollTo(0, 0);
+    window.location.href = 'nozzle12.html';
   }
 
-  function switchTo3SensorApp() {
-    document.getElementById('babarAppContainer').style.display = 'none';
-    document.getElementById('sensor3AppContainer').style.display = 'flex';
-    document.body.classList.remove('babar-bg');
-    window.scrollTo(0, 0);
-  }
-
-  // ==================== 3. ایپ 1: 3 فلو سینسر لاجک ====================
   function openSensorPage(pageId) {
     document.getElementById('homeMenuPage').style.display = 'none';
     document.getElementById('homeBottomButtons').style.display = 'none';
@@ -1305,13 +944,6 @@
     document.getElementById("cd19").innerText = remTxt;
     document.getElementById("cdMain").innerText = remTxt;
     document.getElementById("cdWash").innerText = remTxt;
-
-    document.getElementById("babarLiveTime").innerText = timeStr;
-    document.getElementById("babarLiveDate").innerText = dayInfo.dateStr;
-    document.getElementById("currentDayLabel").innerText = dayInfo.dateStr;
-    const lastCloseMs = (babarState.dailyState && babarState.dailyState.lastClosedAtMs) ? babarState.dailyState.lastClosedAtMs : dayInfo.startMs;
-    document.getElementById("elapsedSinceClose").innerText = formatDuration(Math.max(0, now.getTime() - lastCloseMs));
-    document.getElementById("remainingToMidnight").innerText = remTxt;
 
     check24hDayRollover(dayInfo);
 
@@ -1830,481 +1462,6 @@
     }
   }
 
-  // ==================== 4. ایپ 2: مینیجر بابر ایپ 12 نوزل واٹر ====================
-  const BABAR_STORAGE_KEY = "babar_12nozzle_offline_cache_v2";
-  const BOTTLE_PATH = '/afuma_water/machine_01/bottles_48h_log';
-  const BOTTLE_RATE_PATH = '/afuma_water/settings/ratePerLiter';
-  const CLOSE_REQ_PATH = '/waterSystem/closeRequest';
-  const CLOSE_REQ_PATH_ALT = '/afuma_water/closeRequest';
-  const CUMULATIVE_PATH = '/afuma_water/machine_01/cumulative_24h_totals';
-  const DAILY_TRACKER_PATH = '/afuma_water/machine_01/current_24h_tracker';
-  const HISTORY_24H_PATH = '/afuma_water/machine_01/history_24h';
-
-  let babarState = {
-    savedBottleRate: 0,
-    t500: 0,
-    t1500: 0,
-    liveBatch500: 0,
-    liveBatch1500: 0,
-    cumState: null,
-    dailyState: null,
-    historyItems: [],
-    lastBatchTimeStr: "تازہ بیچ"
-  };
-
-  function saveBabarCacheToLocal() {
-    OfflineVault.save(BABAR_STORAGE_KEY, babarState);
-  }
-
-  let db = null;
-  let dbConnected = false;
-  let isProcessingRollover = false;
-
-  function applyCloseRequestStatusToUI(req) {
-    const mainNotice = document.getElementById('mainPendingNotice');
-    const pageAlert = document.getElementById('reqPageAlert');
-    const sendBtn = document.getElementById('sendReqBtn');
-
-    if (req && req.status === 'pending') {
-      const msg = `⏳ کلوزنگ ریکویسٹ بھیجی جا چکی ہے (${req.requestedAt})`;
-      mainNotice.className = 'req-status-alert req-pending';
-      mainNotice.innerText = msg;
-      pageAlert.className = 'req-status-alert req-pending';
-      pageAlert.innerText = msg;
-      sendBtn.disabled = true;
-      sendBtn.style.background = '#94a3b8';
-      sendBtn.innerText = '⏳ ریکویسٹ بھیجی جا چکی ہے';
-    } else if (sendBtn.dataset.confirmed !== "yes") {
-      mainNotice.style.display = 'none';
-      pageAlert.style.display = 'none';
-      sendBtn.disabled = false;
-      sendBtn.style.background = '#16a34a';
-      sendBtn.innerText = '📤 ایڈمن کو ریکویسٹ بھیجیں';
-    }
-  }
-
-  async function fetchBabarFromRestBackup() {
-    if (!navigator.onLine) return;
-    try {
-      const [afumaRes, wsReqRes] = await Promise.all([
-        fetch(FIREBASE_BASE + "/afuma_water.json?t=" + Date.now()),
-        fetch(FIREBASE_BASE + CLOSE_REQ_PATH + ".json?t=" + Date.now())
-      ]);
-      const afuma = await afumaRes.json();
-      const wsReq = await wsReqRes.json();
-
-      if (afuma) {
-        if (afuma.settings && afuma.settings.ratePerLiter !== undefined) {
-          babarState.savedBottleRate = parseFloat(afuma.settings.ratePerLiter) || 0;
-        }
-        const m01 = afuma.machine_01 || {};
-        if (m01.bottles_48h_log) {
-          const bLog = m01.bottles_48h_log;
-          babarState.t500 = bLog.total_500ml ? Number(bLog.total_500ml) : 0;
-          babarState.t1500 = bLog.total_1500ml ? Number(bLog.total_1500ml) : 0;
-          babarState.liveBatch500 = bLog.transferred_500ml !== undefined ? Number(bLog.transferred_500ml) : 0;
-          babarState.liveBatch1500 = bLog.transferred_1500ml !== undefined ? Number(bLog.transferred_1500ml) : 0;
-        }
-        if (m01.cumulative_24h_totals) {
-          babarState.cumState = m01.cumulative_24h_totals;
-        }
-        if (m01.current_24h_tracker) {
-          babarState.dailyState = m01.current_24h_tracker;
-        }
-        if (m01.history_24h) {
-          const hObj = m01.history_24h;
-          const arr = Object.keys(hObj).map(k => ({ id: k, ...hObj[k] }));
-          arr.sort((a, b) => (b.closedTimestamp || 0) - (a.closedTimestamp || 0));
-          babarState.historyItems = arr;
-        }
-        applyCloseRequestStatusToUI(wsReq || afuma.closeRequest || null);
-      } else {
-        applyCloseRequestStatusToUI(wsReq || null);
-      }
-
-      saveBabarCacheToLocal();
-      updateBabarAllDisplays();
-      renderBabarHistoryList();
-    } catch (e) {}
-  }
-
-  try {
-    if (typeof firebase !== "undefined") {
-      const firebaseConfig = {
-        apiKey: "AIzaSyBGRG9bq50l7iJScFE4GDJY_YLIiqrl9-s",
-        authDomain: "natural1-pure-life.firebaseapp.com",
-        databaseURL: "https://natural1-pure-life-default-rtdb.firebaseio.com",
-        projectId: "natural1-pure-life",
-        storageBucket: "natural1-pure-life.firebasestorage.app",
-        messagingSenderId: "854703482351",
-        appId: "1:854703482351:web:911cee6fee2d59e34e421a"
-      };
-      if (!firebase.apps.length) {
-        firebase.initializeApp(firebaseConfig);
-      }
-      db = firebase.database();
-
-      db.ref('.info/connected').on('value', (snap) => {
-        dbConnected = snap.val() === true;
-        updateBabarConnectionBadge();
-      });
-
-      db.ref(BOTTLE_PATH).on('value', (snap) => {
-        const data = snap.val();
-        if (!data) return;
-        babarState.t500 = data.total_500ml ? Number(data.total_500ml) : 0;
-        babarState.t1500 = data.total_1500ml ? Number(data.total_1500ml) : 0;
-        babarState.liveBatch500 = data.transferred_500ml !== undefined ? Number(data.transferred_500ml) : 0;
-        babarState.liveBatch1500 = data.transferred_1500ml !== undefined ? Number(data.transferred_1500ml) : 0;
-
-        if (babarState.liveBatch500 > 0 || babarState.liveBatch1500 > 0) {
-          const nowTime = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
-          babarState.lastBatchTimeStr = `اپڈیٹ: ${nowTime}`;
-        }
-        saveBabarCacheToLocal();
-        updateBabarAllDisplays();
-        syncCumulativeAnd24hDay();
-      });
-
-      db.ref(CUMULATIVE_PATH).on('value', (snap) => {
-        if (snap.val()) {
-          babarState.cumState = snap.val();
-          saveBabarCacheToLocal();
-          updateBabarAllDisplays();
-          syncCumulativeAnd24hDay();
-        }
-      });
-
-      db.ref(DAILY_TRACKER_PATH).on('value', (snap) => {
-        if (snap.val()) {
-          babarState.dailyState = snap.val();
-          saveBabarCacheToLocal();
-          updateBabarAllDisplays();
-          syncCumulativeAnd24hDay();
-        }
-      });
-
-      db.ref(HISTORY_24H_PATH).on('value', (snap) => {
-        const val = snap.val();
-        if (val) {
-          babarState.historyItems = Object.keys(val).map(key => ({ id: key, ...val[key] }));
-          babarState.historyItems.sort((a, b) => (b.closedTimestamp || 0) - (a.closedTimestamp || 0));
-          saveBabarCacheToLocal();
-          document.getElementById('historyCountBadge').innerText = babarState.historyItems.length;
-          renderBabarHistoryList();
-        }
-      });
-
-      db.ref(BOTTLE_RATE_PATH).on('value', (snap) => {
-        const val = snap.val();
-        if (val !== null) {
-          babarState.savedBottleRate = parseFloat(val);
-          saveBabarCacheToLocal();
-          updateBabarAllDisplays();
-        }
-      });
-
-      db.ref(CLOSE_REQ_PATH).on('value', (snap) => {
-        applyCloseRequestStatusToUI(snap.val());
-      });
-    }
-  } catch (e) {}
-
-  function updateBabarConnectionBadge() {
-    const badge = document.getElementById('babarStatusBadge');
-    const text = document.getElementById('babarStatusText');
-    if (navigator.onLine && dbConnected) {
-      badge.className = 'status-badge online';
-      text.innerText = 'آن لائن';
-    } else {
-      badge.className = 'status-badge offline';
-      text.innerText = 'آف لائن محفوظ';
-    }
-  }
-  setInterval(updateBabarConnectionBadge, 2000);
-
-  function toggleBabarHistoryPanel() {
-    const btn = document.getElementById('historyToggleBtn');
-    const body = document.getElementById('historyCollapsibleBody');
-    const arrow = document.getElementById('historyArrowIcon');
-    const isOpen = body.classList.toggle('open');
-    btn.classList.toggle('open', isOpen);
-    arrow.innerText = isOpen ? '▲' : '▼';
-    if (isOpen) {
-      setTimeout(() => { body.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, 60);
-    }
-  }
-
-  async function syncCumulativeAnd24hDay() {
-    if (!db || !dbConnected || isProcessingRollover) return;
-    const now = new Date();
-    const dayInfo = getDayInfo(now);
-    const { cumState, dailyState, t500, t1500, savedBottleRate } = babarState;
-
-    if (!cumState) {
-      await db.ref(CUMULATIVE_PATH).set({ total500: 0, total1500: 0, lastRaw500: t500, lastRaw1500: t1500 });
-      return;
-    }
-
-    if (!dailyState || !dailyState.dayId) {
-      await db.ref(DAILY_TRACKER_PATH).set({
-        dayId: dayInfo.dayId, dateStr: dayInfo.dateStr, lastClosedAtMs: dayInfo.startMs, count500: 0, count1500: 0
-      });
-      return;
-    }
-
-    const prevRaw500 = Number(cumState.lastRaw500 || 0);
-    const prevRaw1500 = Number(cumState.lastRaw1500 || 0);
-    const delta500 = t500 >= prevRaw500 ? (t500 - prevRaw500) : t500;
-    const delta1500 = t1500 >= prevRaw1500 ? (t1500 - prevRaw1500) : t1500;
-
-    if (dailyState.dayId !== dayInfo.dayId) {
-      isProcessingRollover = true;
-      try {
-        const d500 = Number(dailyState.count500 || 0);
-        const d1500 = Number(dailyState.count1500 || 0);
-        const lit500 = d500 * 0.5;
-        const lit1500 = d1500 * 1.5;
-        const totLit = lit500 + lit1500;
-        const amt = totLit * savedBottleRate;
-
-        await db.ref(`${HISTORY_24H_PATH}/${dailyState.dayId}`).set({
-          dayId: dailyState.dayId, dateStr: dailyState.dateStr || dayInfo.dateStr,
-          timeStr: '12:00 AM', durationLabel: '24 گھنٹے',
-          count500: d500, count1500: d1500,
-          liters500: Number(lit500.toFixed(2)), liters1500: Number(lit1500.toFixed(2)),
-          totalLiters: Number(totLit.toFixed(2)), ratePerLiter: savedBottleRate,
-          totalAmount: Number(amt.toFixed(2)), closedTimestamp: Date.now()
-        });
-
-        await db.ref(CUMULATIVE_PATH).set({
-          total500: Number(cumState.total500 || 0) + d500,
-          total1500: Number(cumState.total1500 || 0) + d1500,
-          lastRaw500: t500, lastRaw1500: t1500
-        });
-
-        await db.ref(DAILY_TRACKER_PATH).set({
-          dayId: dayInfo.dayId, dateStr: dayInfo.dateStr, lastClosedAtMs: dayInfo.startMs,
-          count500: delta500, count1500: delta1500
-        });
-      } finally {
-        isProcessingRollover = false;
-      }
-      return;
-    }
-
-    if (delta500 > 0 || delta1500 > 0 || t500 !== prevRaw500 || t1500 !== prevRaw1500) {
-      await db.ref(CUMULATIVE_PATH).update({ lastRaw500: t500, lastRaw1500: t1500 });
-      await db.ref(DAILY_TRACKER_PATH).update({
-        count500: Number(dailyState.count500 || 0) + delta500,
-        count1500: Number(dailyState.count1500 || 0) + delta1500
-      });
-    }
-  }
-
-  function fmtL(val) {
-    return Number.isInteger(val) ? `${val} L` : `${val.toFixed(2)} L`;
-  }
-
-  function updateBabarAllDisplays() {
-    const { cumState, dailyState, t500, t1500, liveBatch500, liveBatch1500, savedBottleRate, historyItems, lastBatchTimeStr } = babarState;
-
-    const c500 = cumState ? Number(cumState.total500 || 0) : 0;
-    const c1500 = cumState ? Number(cumState.total1500 || 0) : 0;
-    const cLit500 = c500 * 0.5;
-    const cLit1500 = c1500 * 1.5;
-    document.getElementById('cumTot500').innerText = c500;
-    document.getElementById('cumTot1500').innerText = c1500;
-    document.getElementById('cumLit500').innerText = fmtL(cLit500);
-    document.getElementById('cumLit1500').innerText = fmtL(cLit1500);
-    document.getElementById('grandTotalLiters').innerText = fmtL(cLit500 + cLit1500);
-
-    const liters500 = t500 * 0.5;
-    const liters1500 = t1500 * 1.5;
-    const totalBottleLiters = liters500 + liters1500;
-    const bottleAmount = totalBottleLiters * savedBottleRate;
-
-    document.getElementById('tot500').innerText = t500;
-    document.getElementById('tot1500').innerText = t1500;
-    document.getElementById('lit500').innerText = fmtL(liters500);
-    document.getElementById('lit1500').innerText = fmtL(liters1500);
-    document.getElementById('topBottleRate').innerText = savedBottleRate;
-
-    const d500 = dailyState ? Number(dailyState.count500 || 0) : 0;
-    const d1500 = dailyState ? Number(dailyState.count1500 || 0) : 0;
-    document.getElementById('shift500').innerText = d500;
-    document.getElementById('shift1500').innerText = d1500;
-    document.getElementById('shiftLit500').innerText = fmtL(d500 * 0.5);
-    document.getElementById('shiftLit1500').innerText = fmtL(d1500 * 1.5);
-
-    document.getElementById('liveBatch500').innerText = liveBatch500;
-    document.getElementById('liveBatch1500').innerText = liveBatch1500;
-    document.getElementById('liveBatchLit500').innerText = fmtL(liveBatch500 * 0.5);
-    document.getElementById('liveBatchLit1500').innerText = fmtL(liveBatch1500 * 1.5);
-    document.getElementById('liveLastSyncTime').innerText = lastBatchTimeStr || "تازہ بیچ";
-
-    document.getElementById('reqCount500').innerText = t500;
-    document.getElementById('reqLiters500').innerText = fmtL(liters500);
-    document.getElementById('reqCount1500').innerText = t1500;
-    document.getElementById('reqLiters1500').innerText = fmtL(liters1500);
-    document.getElementById('reqTotalBottleLiters').innerText = fmtL(totalBottleLiters);
-    document.getElementById('reqBottleRate').innerText = `${savedBottleRate} Rs`;
-    document.getElementById('reqBottleAmount').innerText = `${bottleAmount.toFixed(2)} Rs`;
-    document.getElementById('historyCountBadge').innerText = (historyItems || []).length;
-  }
-
-  function renderBabarHistoryList() {
-    const container = document.getElementById('historyListContainer');
-    const query = document.getElementById('historySearchInput').value.trim().toLowerCase();
-    const list = babarState.historyItems || [];
-
-    const filtered = query
-      ? list.filter(item => (item.dateStr && item.dateStr.toLowerCase().includes(query)))
-      : list;
-
-    if (filtered.length === 0) {
-      container.innerHTML = `<div class="empty-history">${query ? 'اس تاریخ کا ریکارڈ نہیں ملا۔' : 'ابھی کوئی مکمل دن محفوظ نہیں ہوا۔'}</div>`;
-      return;
-    }
-
-    container.innerHTML = filtered.map((item) => `
-      <div class="history-strip" onclick="openBabarReceiptById('${item.id}')">
-        <div>
-          <div class="strip-counts">500ml: <b>${item.count500}</b> &nbsp;|&nbsp; 1500ml: <b>${item.count1500}</b></div>
-          <div class="strip-dt">📅 ${item.dateStr} &nbsp; 🕛 ${item.timeStr}</div>
-        </div>
-        <div class="strip-left">
-          <span class="strip-liters">${fmtL(Number(item.totalLiters || 0))}</span>
-          <span class="strip-tap-hint">رسید دیکھیں</span>
-        </div>
-      </div>
-    `).join('');
-  }
-
-  function clearBabarHistorySearch() {
-    document.getElementById('historySearchInput').value = '';
-    renderBabarHistoryList();
-  }
-
-  function openBabarReceiptById(id) {
-    const item = (babarState.historyItems || []).find(x => x.id === id);
-    if (!item) return;
-
-    const rate = item.ratePerLiter !== undefined ? item.ratePerLiter : babarState.savedBottleRate;
-    const totalAmt = item.totalAmount !== undefined ? Number(item.totalAmount) : (Number(item.totalLiters || 0) * rate);
-
-    document.getElementById('recTitle').innerText = "🧾 24 گھنٹے پروڈکشن رسید";
-    document.getElementById('recSubTitle').innerText = "مینیجر بابر ایپ 12 نوزل واٹر";
-    document.getElementById('receiptBody').innerHTML = `
-      <div class="rec-row"><span>تاریخ:</span><span class="rec-val">${item.dateStr}</span></div>
-      <div class="rec-row"><span>کلوز وقت:</span><span class="rec-val">${item.timeStr}</span></div>
-      <div class="rec-row"><span>500 ml بوتل:</span><span class="rec-val">${item.count500} (${fmtL(Number(item.liters500 || 0))})</span></div>
-      <div class="rec-row"><span>1500 ml بوتل:</span><span class="rec-val">${item.count1500} (${fmtL(Number(item.liters1500 || 0))})</span></div>
-      <div class="rec-row"><span>کل لیٹر:</span><span class="rec-val">${fmtL(Number(item.totalLiters || 0))}</span></div>
-      <div class="rec-row"><span>فی لیٹر ریٹ:</span><span class="rec-val">${rate} Rs</span></div>
-      <div class="rec-total-box">
-        <span>کل رقم:</span>
-        <span style="direction:ltr;">${totalAmt.toFixed(2)} Rs</span>
-      </div>
-    `;
-    document.getElementById('receiptModal').classList.add('open');
-  }
-
-  function openBabarCloseRequestPage() {
-    updateBabarAllDisplays();
-    document.getElementById('babarMainDashboardPage').classList.remove('active');
-    document.getElementById('babarCloseRequestPage').classList.add('active');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
-
-  function backToBabarMainDashboard() {
-    document.getElementById('babarCloseRequestPage').classList.remove('active');
-    document.getElementById('babarMainDashboardPage').classList.add('active');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
-
-  function submitBabarCloseRequest() {
-    const pageAlert = document.getElementById('reqPageAlert');
-    const mainNotice = document.getElementById('mainPendingNotice');
-    const sendBtn = document.getElementById('sendReqBtn');
-
-    if (!navigator.onLine) {
-      pageAlert.className = 'req-status-alert req-pending';
-      pageAlert.innerText = "⚠️ انٹرنیٹ بند ہے! ریکویسٹ بھیجنے کے لیے انٹرنیٹ آن کریں۔";
-      return;
-    }
-
-    const { t500, t1500, savedBottleRate } = babarState;
-    const liters500 = t500 * 0.5;
-    const liters1500 = t1500 * 1.5;
-    const totalBottleLiters = liters500 + liters1500;
-    const bottleAmount = totalBottleLiters * savedBottleRate;
-
-    if (totalBottleLiters <= 0) {
-      pageAlert.className = 'req-status-alert req-pending';
-      pageAlert.innerText = "⚠️ ابھی کوئی بوتل ڈیٹا موجود نہیں ہے!";
-      return;
-    }
-
-    // Android WebView میں confirm() بلاک ہونے سے بچنے کے لیے دو کلک کنفرمیشن
-    if (sendBtn.dataset.confirmed !== "yes") {
-      sendBtn.dataset.confirmed = "yes";
-      sendBtn.style.background = "#ea580c";
-      sendBtn.innerText = "⚠️ تصدیق کے لیے دوبارہ دبائیں (Confirm Send)";
-      setTimeout(() => {
-        if (sendBtn.dataset.confirmed === "yes") {
-          sendBtn.dataset.confirmed = "no";
-          sendBtn.style.background = "#16a34a";
-          sendBtn.innerText = "📤 ایڈمن کو ریکویسٹ بھیجیں";
-        }
-      }, 4500);
-      return;
-    }
-
-    sendBtn.dataset.confirmed = "no";
-    sendBtn.disabled = true;
-    sendBtn.style.background = "#94a3b8";
-    sendBtn.innerText = "⏳ ریکویسٹ بھیجی جا رہی ہے...";
-
-    const now = new Date();
-    const timeStr = now.toLocaleDateString('en-GB') + ' ' + now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-
-    const reqPayload = {
-      status: 'pending',
-      requestedAt: timeStr,
-      timestamp: Date.now(),
-      count500: t500,
-      liters500: liters500.toFixed(2),
-      count1500: t1500,
-      liters1500: liters1500.toFixed(2),
-      totalBottleLiters: totalBottleLiters.toFixed(2),
-      bottleRate: savedBottleRate,
-      bottleAmount: bottleAmount.toFixed(2)
-    };
-
-    const url1 = `${FIREBASE_BASE}${CLOSE_REQ_PATH}.json`;
-    const url2 = `${FIREBASE_BASE}${CLOSE_REQ_PATH_ALT}.json`;
-
-    Promise.all([
-      fetch(url1, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(reqPayload) }),
-      fetch(url2, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(reqPayload) })
-    ]).then(() => {
-      const msg = `✅ کلوزنگ ریکویسٹ ایڈمن کو بھیج دی گئی ہے! (${timeStr})`;
-      pageAlert.className = 'req-status-alert req-success';
-      pageAlert.innerText = msg;
-      mainNotice.className = 'req-status-alert req-pending';
-      mainNotice.innerText = `⏳ کلوزنگ ریکویسٹ بھیجی جا چکی ہے (${timeStr})`;
-      sendBtn.innerText = "⏳ ریکویسٹ بھیجی جا چکی ہے";
-    }).catch(() => {
-      sendBtn.disabled = false;
-      sendBtn.style.background = "#16a34a";
-      sendBtn.innerText = "📤 ایڈمن کو ریکویسٹ بھیجیں";
-      pageAlert.className = 'req-status-alert req-pending';
-      pageAlert.innerText = "❌ نیٹ ورک ایرر! انٹرنیٹ چیک کر کے دوبارہ کوشش کریں۔";
-    });
-  }
-
-  // ==================== 5. ایپ شروع ہوتے ہی آف لائن میموری سے تمام پچھلا ڈیٹا لوڈ کریں ====================
   (async function bootstrapOfflineAndOnlineData() {
     const savedApp1 = await OfflineVault.load(STORAGE_KEY);
     if (savedApp1) {
@@ -2318,26 +1475,14 @@
       };
     }
 
-    const savedApp2 = await OfflineVault.load(BABAR_STORAGE_KEY);
-    if (savedApp2) {
-      babarState = { ...babarState, ...savedApp2 };
-    }
-
     recoverUnfinishedPowerCutBatch();
     updateUIWithData(appState.lastKnown);
     renderAllLists();
-    updateBabarAllDisplays();
-    renderBabarHistoryList();
     updateClockAndTimers();
     updateModeBadge(isUsbConnected, navigator.onLine);
-    updateBabarConnectionBadge();
 
     fetchLiveFromCloud(false);
-    fetchBabarFromRestBackup();
-    setInterval(() => {
-      fetchLiveFromCloud(false);
-      fetchBabarFromRestBackup();
-    }, 5000);
+    setInterval(() => fetchLiveFromCloud(false), 5000);
     setInterval(() => syncDataNow(true), 600000);
   })();
 </script>
