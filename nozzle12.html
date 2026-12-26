@@ -2,29 +2,14 @@
 <html lang="ur" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-<title>Natural1 Pure Life - 12 Nozzle Water System (Manager Babar)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مینیجر بابر ایپ 12 نوزل واٹر</title>
 <style>
-  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background: linear-gradient(155deg, #022c22 0%, #064e3b 45%, #047857 100%);
-    margin: 0;
-    padding: 8px 8px 24px 8px;
-    min-height: 100vh;
-    color: #0f172a;
-  }
+  * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+  body { background: #e2e8f0; margin: 0; padding: 6px; color: #0f172a; }
+  .container { max-width: 780px; margin: auto; }
 
-  button {
-    transition: transform 0.1s ease, filter 0.1s ease;
-    font-family: inherit;
-  }
-  button:active {
-    transform: scale(0.97);
-    filter: brightness(0.93);
-  }
-
-  /* ==================== 1. پاسورڈ لاک اسکرین (PIN: 3122) ==================== */
+  /* ==================== پاسورڈ / پن لاک اسکرین ==================== */
   .pin-lock-screen {
     min-height: 94vh;
     display: flex;
@@ -34,50 +19,151 @@
     padding: 12px;
   }
   .pin-card {
-    background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
     width: 100%;
     max-width: 370px;
-    border-radius: 22px;
+    border-radius: 20px;
     padding: 20px 18px;
     text-align: center;
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
-    border-top: 5px solid #059669;
+    box-shadow: 0 12px 30px rgba(15,23,42,0.14);
+    border-top: 5px solid #16a34a;
     border-bottom: 4px solid #0284c7;
   }
   .pin-title-badge {
     display: inline-block;
-    background: linear-gradient(135deg, #064e3b, #047857);
-    color: #fde047;
+    background: linear-gradient(135deg, #0f172a, #1e3a8a);
+    color: #ffffff;
     padding: 5px 15px;
     border-radius: 18px;
     font-size: 13px;
     font-weight: 900;
-    border: 1.5px solid #34d399;
+    border: 1px solid #38bdf8;
     margin-bottom: 12px;
   }
-  .pin-heading { margin: 0 0 4px 0; font-size: 16px; font-weight: 900; color: #0f172a; }
-  .pin-sub { margin: 0 0 14px 0; font-size: 12px; font-weight: 700; color: #475569; }
-  .pin-dots-row { display: flex; justify-content: center; gap: 12px; margin-bottom: 10px; direction: ltr; }
+  .pin-logos {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .pin-logo-sm {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #94a3b8;
+  }
+  .pin-logo-lg {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2.5px solid #0284c7;
+    box-shadow: 0 3px 10px rgba(2,132,199,0.25);
+  }
+  .pin-heading {
+    margin: 0 0 4px 0;
+    font-size: 16px;
+    font-weight: 900;
+    color: #0f172a;
+  }
+  .pin-sub {
+    margin: 0 0 14px 0;
+    font-size: 12px;
+    font-weight: 700;
+    color: #64748b;
+  }
+
+  .pin-dots-row {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 10px;
+    direction: ltr;
+  }
   .pin-dot-box {
-    width: 44px; height: 48px; border-radius: 12px; border: 2px solid #cbd5e1;
-    background: #e2e8f0; display: flex; justify-content: center; align-items: center;
-    font-size: 24px; font-weight: 900; color: #047857; transition: 0.15s;
+    width: 44px;
+    height: 48px;
+    border-radius: 12px;
+    border: 2px solid #cbd5e1;
+    background: #f1f5f9;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 24px;
+    font-weight: 900;
+    color: #0369a1;
+    transition: 0.15s;
   }
-  .pin-dot-box.filled { border-color: #059669; background: #a7f3d0; transform: scale(1.04); }
-  .pin-dot-box.error { border-color: #dc2626; background: #fee2e2; color: #dc2626; }
-  .pin-error-msg { min-height: 18px; font-size: 12px; font-weight: 800; color: #dc2626; margin-bottom: 8px; }
-  .pin-keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; direction: ltr; margin-bottom: 10px; }
+  .pin-dot-box.filled {
+    border-color: #0284c7;
+    background: #e0f2fe;
+    transform: scale(1.04);
+  }
+  .pin-dot-box.error {
+    border-color: #dc2626;
+    background: #fee2e2;
+    color: #dc2626;
+  }
+
+  .pin-error-msg {
+    min-height: 18px;
+    font-size: 12px;
+    font-weight: 800;
+    color: #dc2626;
+    margin-bottom: 8px;
+  }
+
+  .pin-keypad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    direction: ltr;
+    margin-bottom: 10px;
+  }
   .key-btn {
-    background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 12px 0;
-    font-size: 20px; font-weight: 900; color: #0f172a; cursor: pointer;
+    background: #f8fafc;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 12px 0;
+    font-size: 20px;
+    font-weight: 900;
+    color: #0f172a;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    transition: 0.12s;
   }
-  .key-btn:active { background: #a7f3d0; border-color: #059669; }
-  .key-btn.clear-key { background: #fee2e2; border-color: #fca5a5; color: #b91c1c; font-size: 14px; }
-  .key-btn.back-key { background: #fef3c7; border-color: #fcd34d; color: #92400e; font-size: 16px; }
+  .key-btn:active {
+    background: #bae6fd;
+    border-color: #0284c7;
+    transform: scale(0.96);
+  }
+  .key-btn.clear-key {
+    background: #fee2e2;
+    border-color: #fca5a5;
+    color: #b91c1c;
+    font-size: 14px;
+  }
+  .key-btn.back-key {
+    background: #fef3c7;
+    border-color: #fcd34d;
+    color: #92400e;
+    font-size: 16px;
+  }
   .pin-unlock-btn {
-    width: 100%; background: linear-gradient(135deg, #059669, #047857); color: #ffffff;
-    border: none; padding: 12px; border-radius: 12px; font-size: 14px; font-weight: 900; cursor: pointer;
+    width: 100%;
+    background: linear-gradient(135deg, #15803d, #16a34a);
+    color: #ffffff;
+    border: none;
+    padding: 11px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(22,163,74,0.25);
   }
+
   @keyframes shakeCard {
     0%, 100% { transform: translateX(0); }
     20%, 60% { transform: translateX(-8px); }
@@ -85,235 +171,559 @@
   }
   .shake { animation: shakeCard 0.35s; }
 
-  /* ==================== 2. مین کنٹینر ==================== */
+  /* ==================== مین ایپ کنٹینر ==================== */
   #appWrapper { display: none; }
 
-  .container {
-    max-width: 640px;
-    margin: 0 auto;
-    background: #f8fafc;
-    border-radius: 22px;
-    padding: 10px;
-    min-height: 94vh;
-    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
-    border: 2px solid rgba(255, 255, 255, 0.9);
+  /* سب سے اوپر برانڈنگ کارڈ */
+  .top-brand-bar {
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    padding: 5px 8px 6px 8px;
+    border-radius: 11px;
+    margin-bottom: 6px;
+    box-shadow: 0 2px 6px rgba(15,23,42,0.07);
+    border-bottom: 2.5px solid #16a34a;
   }
-
-  /* واپس 3 سینسر ایپ پر جانے کی پٹی */
-  .top-switch-bar {
+  .app-top-title-wrap {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 8px;
-    margin-bottom: 8px;
+    margin-bottom: 4px;
+    gap: 5px;
   }
-  .btn-back-3sensor {
-    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  .back-3sensor-mini-btn {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
     color: #ffffff;
-    border: 1.5px solid #fef08a;
-    padding: 8px 13px;
-    border-radius: 11px;
-    font-size: 12.5px;
+    border: 1px solid #fde047;
+    padding: 3px 8px;
+    border-radius: 14px;
+    font-size: 10.5px;
     font-weight: 900;
     cursor: pointer;
-    box-shadow: 0 3px 0 #92400e;
+    white-space: nowrap;
+  }
+  .app-top-title {
+    flex: 1;
+    text-align: center;
+    background: linear-gradient(135deg, #0f172a, #1e3a8a);
+    color: #ffffff;
+    padding: 3px 8px;
+    border-radius: 16px;
+    font-size: 11.5px;
+    font-weight: 900;
+    border: 1px solid #38bdf8;
+  }
+  .lock-mini-btn {
+    background: #fee2e2;
+    color: #b91c1c;
+    border: 1px solid #fca5a5;
+    padding: 3px 8px;
+    border-radius: 14px;
+    font-size: 10.5px;
+    font-weight: 900;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .top-logos-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .dt-box {
+    font-size: 10px;
+    font-weight: 800;
+    color: #0f172a;
+    background: #e2e8f0;
+    padding: 3px 6px;
+    border-radius: 6px;
+    direction: ltr;
+    text-align: center;
+    min-width: 74px;
+    border: 1px solid #cbd5e1;
+  }
+  .logos-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .logo-small {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1.5px solid #94a3b8;
+    background: #fff;
+  }
+  .logo-main {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #0284c7;
+    background: #fff;
+  }
+
+  /* آن لائن / آف لائن بیج */
+  .status-badge {
+    padding: 2px 7px;
+    border-radius: 14px;
+    font-weight: 800;
+    font-size: 10px;
     display: inline-flex;
+    align-items: center;
+    gap: 3px;
+  }
+  .online { background: #ffffff; color: #15803d; }
+  .offline { background: #fee2e2; color: #b91c1c; }
+  .dot { height: 6px; width: 6px; border-radius: 50%; display: inline-block; }
+  .online .dot { background: #16a34a; }
+  .offline .dot { background: #dc2626; }
+
+  /* تمام پٹیوں کا ایک جیسا سائز */
+  .section-bar {
+    width: 100%;
+    background: linear-gradient(135deg, #15803d, #16a34a);
+    color: #ffffff;
+    padding: 9px 12px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 800;
+    margin-bottom: 5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+  }
+  .section-bar.blue-bar { background: linear-gradient(135deg, #0369a1, #0284c7); }
+  .section-bar.purple-bar { background: linear-gradient(135deg, #4338ca, #6d28d9); }
+  .section-bar.orange-bar { background: linear-gradient(135deg, #c2410c, #ea580c); }
+  .bar-right-group {
+    display: flex;
     align-items: center;
     gap: 6px;
   }
-  .manager-tag-pill {
-    background: #0f172a;
-    color: #fde047;
-    padding: 7px 11px;
+
+  /* کارڈز گرڈ */
+  .cards-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 6px; }
+  .stat-card {
+    padding: 5px 6px;
+    border-radius: 9px;
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+  }
+
+  .stat-card.green-card {
+    background: linear-gradient(145deg, #dcfce7 0%, #bbf7d0 100%);
+    border: 1.5px solid #22c55e;
+  }
+  .green-card .stat-title { color: #14532d; }
+  .green-card .stat-value { color: #15803d; }
+  .green-card .sub-pulse { color: #166534; background: rgba(255,255,255,0.75); }
+
+  .stat-card.blue-card {
+    background: linear-gradient(145deg, #e0f2fe 0%, #bae6fd 100%);
+    border: 1.5px solid #0ea5e9;
+  }
+  .blue-card .stat-title { color: #0c4a6e; }
+  .blue-card .stat-value { color: #0369a1; }
+  .blue-card .sub-pulse { color: #075985; background: rgba(255,255,255,0.75); }
+
+  .stat-card.purple-card {
+    background: linear-gradient(145deg, #ede9fe 0%, #ddd6fe 100%);
+    border: 1.5px solid #8b5cf6;
+  }
+  .purple-card .stat-title { color: #3b0764; }
+  .purple-card .stat-value { color: #5b21b6; }
+  .purple-card .sub-pulse { color: #4c1d95; background: rgba(255,255,255,0.75); }
+
+  .stat-card.orange-card {
+    background: linear-gradient(145deg, #ffedd5 0%, #fed7aa 100%);
+    border: 1.5px solid #f97316;
+  }
+  .orange-card .stat-title { color: #7c2d12; }
+  .orange-card .stat-value { color: #c2410c; }
+  .orange-card .sub-pulse { color: #9a3412; background: rgba(255,255,255,0.78); }
+
+  .stat-title { font-size: 10.5px; margin-bottom: 1px; font-weight: 900; }
+  .stat-value { font-size: 19px; font-weight: 900; direction: ltr; line-height: 1.05; }
+  .sub-pulse {
+    display: inline-block;
+    padding: 1px 6px;
+    border-radius: 8px;
+    font-size: 9.5px;
+    margin-top: 2px;
+    font-weight: 800;
+  }
+
+  /* 24 گھنٹے ٹائمر پٹی */
+  .timer-strip-box {
+    background: #f3e8ff;
+    border: 1px solid #c084fc;
+    border-radius: 8px;
+    padding: 3px 6px;
+    margin-bottom: 5px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+  }
+  .timer-pill {
+    background: #ffffff;
+    border: 1px solid #d8b4fe;
+    padding: 2px 5px;
+    border-radius: 6px;
+    text-align: center;
+    font-size: 9.5px;
+    font-weight: 800;
+    color: #581c87;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+  }
+  .timer-pill span {
+    font-size: 11px;
+    font-weight: 900;
+    color: #4c1d95;
+    direction: ltr;
+  }
+
+  /* کلوز ریکویسٹ بٹن پٹی */
+  .req-open-btn {
+    width: 100%;
+    background: linear-gradient(135deg, #dc2626, #b91c1c);
+    color: white;
+    border: none;
+    padding: 9px 12px;
+    font-size: 13px;
+    font-weight: 800;
+    border-radius: 9px;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(220,38,38,0.22);
+    margin-bottom: 6px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* ہسٹری کلک بٹن پٹی */
+  .history-accordion-wrap {
+    width: 100%;
+    margin-bottom: 6px;
+  }
+  .history-toggle-btn {
+    width: 100%;
+    background: linear-gradient(135deg, #1e293b, #334155);
+    color: #ffffff;
+    border: none;
+    padding: 9px 12px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 6px rgba(15,23,42,0.18);
+  }
+  .history-toggle-btn.open {
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    background: linear-gradient(135deg, #312e81, #4338ca);
+  }
+  .toggle-badge-pill {
+    background: rgba(255,255,255,0.2);
+    padding: 1px 8px;
     border-radius: 10px;
     font-size: 11px;
-    font-weight: 900;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
   }
 
-  /* ہیرو ہیڈر */
-  .hero-header {
-    background: linear-gradient(135deg, #064e3b 0%, #047857 60%, #059669 100%);
-    border-radius: 15px;
-    padding: 10px 12px;
-    color: #ffffff;
-    margin-bottom: 9px;
-    border: 1.5px solid #34d399;
-  }
-  .hero-top-row {
-    display: flex; justify-content: space-between; align-items: center;
-    font-size: 10.5px; font-weight: 800; color: #a7f3d0; margin-bottom: 5px; direction: ltr;
-  }
-  .hero-main-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
-  .hero-title { font-size: 16px; font-weight: 900; color: #fde047; margin: 0; }
-  .hero-sub { font-size: 10.5px; font-weight: 800; color: #ecfdf5; margin-top: 2px; }
-  .header-controls { display: flex; align-items: center; gap: 5px; }
-  .btn-lock-box {
-    height: 30px; padding: 0 8px; border-radius: 8px; border: 1.5px solid #fca5a5;
-    background: #fee2e2; color: #b91c1c; font-size: 10.5px; font-weight: 900; cursor: pointer;
-  }
-  .btn-rotate-box {
-    width: 32px; height: 30px; border-radius: 8px; border: 1.5px solid #fde047;
-    background: rgba(255, 255, 255, 0.16); color: #fde047; font-size: 17px; font-weight: 900;
-    display: inline-flex; align-items: center; justify-content: center; cursor: pointer; padding: 0;
-  }
-  .status-pill {
-    font-size: 10px; font-weight: 900; padding: 4px 8px; border-radius: 999px;
-    background: linear-gradient(135deg, #e11d48, #be123c); color: #ffffff; white-space: nowrap;
-  }
-  .status-pill.live { background: linear-gradient(135deg, #0284c7, #0369a1); border: 1px solid #7dd3fc; }
-
-  /* 24 گھنٹے ٹائمر + کل خلاصہ */
-  .summary-strip-box {
-    background: #0f172a;
-    color: #ffffff;
-    border-radius: 13px;
-    padding: 9px 11px;
-    margin-bottom: 10px;
-    border: 1.5px solid #38bdf8;
-  }
-  .summary-top {
-    display: flex; justify-content: space-between; font-size: 11px; font-weight: 800;
-    color: #bae6fd; margin-bottom: 6px; border-bottom: 1px dashed #334155; padding-bottom: 5px;
-  }
-  .summary-grid {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; text-align: center;
-  }
-  .sum-cell {
-    background: rgba(255, 255, 255, 0.08);
-    border-radius: 9px;
-    padding: 6px 4px;
-  }
-  .sum-lbl { font-size: 10px; color: #cbd5e1; font-weight: 800; }
-  .sum-val { font-size: 14px; font-weight: 900; color: #fde047; direction: ltr; margin-top: 2px; }
-
-  /* 12 نوزلز کا گرڈ */
-  .nozzles-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 8px;
-    margin-bottom: 11px;
-  }
-  @media (min-width: 520px) {
-    .nozzles-grid { grid-template-columns: repeat(3, 1fr); }
-  }
-
-  .nozzle-card {
-    background: #ffffff;
-    border-radius: 14px;
-    padding: 8px 9px;
-    border: 2px solid #cbd5e1;
-    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
-    cursor: pointer;
-    transition: transform 0.1s ease, border-color 0.15s;
-  }
-  .nozzle-card:active { transform: scale(0.97); }
-  .nozzle-card.active-flow {
-    border-color: #16a34a;
-    background: linear-gradient(180deg, #f0fdf4 0%, #dcfce7 100%);
-  }
-
-  .nz-head {
-    display: flex; justify-content: space-between; align-items: center;
-    margin-bottom: 5px;
-  }
-  .nz-badge {
-    background: linear-gradient(135deg, #047857, #059669);
-    color: #ffffff;
-    font-size: 11px;
-    font-weight: 900;
-    padding: 2px 8px;
-    border-radius: 7px;
-  }
-  .nz-status-dot {
-    font-size: 9.5px;
-    font-weight: 900;
-    color: #64748b;
-  }
-  .nozzle-card.active-flow .nz-status-dot { color: #15803d; }
-
-  .nz-liters {
-    font-size: 15.5px;
-    font-weight: 900;
-    color: #0369a1;
-    direction: ltr;
-    text-align: center;
-    margin: 3px 0;
-  }
-  .nz-sub-row {
-    display: flex; justify-content: space-between; font-size: 10px; font-weight: 800;
-    color: #334155; background: #f1f5f9; padding: 3px 6px; border-radius: 6px; direction: ltr;
-  }
-  .nz-today-line {
-    margin-top: 4px; font-size: 10px; font-weight: 900; color: #047857;
-    text-align: center; background: #ecfdf5; border-radius: 6px; padding: 2px 4px;
-  }
-
-  /* 24 گھنٹے روزانہ ہسٹری سیکشن */
-  .history-section-box {
+  .history-collapsible-body {
+    display: none;
     background: #ffffff;
     border: 1.5px solid #cbd5e1;
-    border-radius: 14px;
-    padding: 9px 10px;
-    margin-bottom: 10px;
+    border-top: none;
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+    padding: 8px;
   }
-  .sec-title {
-    font-size: 12.5px; font-weight: 900; color: #0f172a; margin-bottom: 7px;
-    display: flex; justify-content: space-between; align-items: center;
+  .history-collapsible-body.open {
+    display: block;
   }
-  .strips-list {
-    display: flex; flex-direction: column; gap: 6px; max-height: 200px; overflow-y: auto;
-  }
-  .record-strip {
-    background: #f8fafc; border: 1.5px solid #cbd5e1; border-right: 4px solid #059669;
-    border-radius: 9px; padding: 7px 9px; cursor: pointer;
-    display: flex; justify-content: space-between; align-items: center; gap: 6px;
-  }
-  .strip-main { flex: 1; }
-  .strip-top { font-size: 12px; font-weight: 900; color: #0f172a; }
-  .strip-dt { font-size: 10px; font-weight: 800; color: #475569; direction: ltr; text-align: right; }
-  .strip-right {
-    background: #dcfce7; border: 1px solid #86efac; padding: 4px 8px;
-    border-radius: 8px; text-align: center; min-width: 82px;
-  }
-  .strip-money { font-size: 12px; font-weight: 900; color: #15803d; direction: ltr; display: block; }
-  .strip-hint { font-size: 9px; font-weight: 800; color: #047857; display: block; }
-  .empty-msg { text-align: center; font-size: 11px; color: #64748b; padding: 8px; font-weight: 700; }
 
-  /* ایکشن بٹنز */
-  .btn-sync-full {
-    width: 100%; padding: 12px; border: none; border-radius: 14px; font-size: 14.5px;
-    font-weight: 900; color: #ffffff; background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
-    box-shadow: 0 4px 0 #0c4a6e; cursor: pointer;
+  .search-box-wrap { display: flex; gap: 5px; margin-bottom: 6px; }
+  .search-input {
+    flex: 1;
+    padding: 6px 8px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 11.5px;
+    font-weight: 700;
+    background: #f8fafc;
+    outline: none;
   }
-  .msg-line { text-align: center; font-size: 12px; font-weight: 900; margin-top: 7px; min-height: 16px; color: #15803d; }
+  .clear-search-btn {
+    background: #e2e8f0;
+    color: #334155;
+    border: none;
+    padding: 0 8px;
+    border-radius: 8px;
+    font-weight: 800;
+    font-size: 11px;
+    cursor: pointer;
+  }
+
+  .history-list { display: flex; flex-direction: column; gap: 5px; max-height: 200px; overflow-y: auto; }
+  .history-strip {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-right: 4px solid #4f46e5;
+    border-radius: 8px;
+    padding: 6px 8px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+  }
+  .strip-counts { font-size: 11.5px; font-weight: 800; color: #0f172a; }
+  .strip-dt { font-size: 10px; font-weight: 700; color: #64748b; direction: ltr; text-align: right; }
+  .strip-left {
+    text-align: center;
+    background: #e0e7ff;
+    padding: 3px 7px;
+    border-radius: 6px;
+    min-width: 66px;
+  }
+  .strip-liters { font-size: 12px; font-weight: 900; color: #3730a3; direction: ltr; display: block; }
+  .strip-tap-hint { font-size: 9px; font-weight: 800; color: #4338ca; display: block; }
+  .empty-history { text-align: center; padding: 8px; color: #64748b; font-size: 11px; font-weight: 700; }
+
+  /* ==================== نیا فیچر: سب سے نیچے 12 نوزلز پٹی (دائیں 6، بائیں 6 + 500ml / 1500ml بٹن) ==================== */
+  .nozzle12-accordion-wrap {
+    width: 100%;
+    margin-bottom: 14px;
+  }
+  .nozzle12-toggle-btn {
+    width: 100%;
+    background: linear-gradient(135deg, #0369a1, #0284c7);
+    color: #ffffff;
+    border: none;
+    padding: 10px 12px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 900;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 3px 8px rgba(2,132,199,0.28);
+  }
+  .nozzle12-toggle-btn.open {
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    background: linear-gradient(135deg, #0f172a, #0369a1);
+  }
+  .nozzle12-collapsible-body {
+    display: none;
+    background: #ffffff;
+    border: 2px solid #0284c7;
+    border-top: none;
+    border-bottom-left-radius: 12px;
+    border-bottom-right-radius: 12px;
+    padding: 9px;
+  }
+  .nozzle12-collapsible-body.open {
+    display: block;
+  }
+
+  /* اوپر دو بٹن: 500 ml اور 1500 ml */
+  .nz-mode-buttons-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 9px;
+  }
+  .nz-mode-btn {
+    padding: 9px 6px;
+    border-radius: 9px;
+    border: 2px solid #cbd5e1;
+    background: #f1f5f9;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 900;
+    cursor: pointer;
+    transition: 0.15s;
+    text-align: center;
+  }
+  .nz-mode-btn.active-500 {
+    background: linear-gradient(135deg, #15803d, #16a34a);
+    color: #ffffff;
+    border-color: #14532d;
+    box-shadow: 0 3px 8px rgba(22,163,74,0.3);
+  }
+  .nz-mode-btn.active-1500 {
+    background: linear-gradient(135deg, #0369a1, #0284c7);
+    color: #ffffff;
+    border-color: #0c4a6e;
+    box-shadow: 0 3px 8px rgba(2,132,199,0.3);
+  }
+
+  /* دائیں طرف 6 نوزل (1-6) اور بائیں طرف 6 نوزل (7-12) */
+  .nz-two-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .nz-col-box {
+    background: #f8fafc;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .nz-col-header {
+    text-align: center;
+    font-size: 11px;
+    font-weight: 900;
+    color: #0f172a;
+    background: #e2e8f0;
+    padding: 3px;
+    border-radius: 6px;
+  }
+  .nz-item-row {
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 6px 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: 0.15s;
+  }
+  .nz-item-row.live-active {
+    border-color: #16a34a;
+    background: #f0fdf4;
+  }
+  .nz-num-label {
+    font-size: 12px;
+    font-weight: 900;
+    color: #0f172a;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .nz-num-pill {
+    background: #0f172a;
+    color: #fde047;
+    width: 21px;
+    height: 21px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 900;
+  }
+  .nz-val-box {
+    text-align: left;
+    direction: ltr;
+  }
+  .nz-bottle-count {
+    font-size: 14px;
+    font-weight: 900;
+    color: #0369a1;
+    display: block;
+    line-height: 1.1;
+  }
+  .nz-item-row.mode-500 .nz-bottle-count { color: #15803d; }
+  .nz-liter-sub {
+    font-size: 10px;
+    font-weight: 800;
+    color: #64748b;
+    display: block;
+  }
+
+  /* لائیو پلس ڈاٹ */
+  .live-pulse-dot {
+    height: 7px;
+    width: 7px;
+    border-radius: 50%;
+    background: #fef08a;
+    display: inline-block;
+    box-shadow: 0 0 6px #fef08a;
+    animation: blinkLive 1.2s infinite;
+  }
+  @keyframes blinkLive {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+  }
 
   /* رسید پوپ اپ */
   .modal-overlay {
-    display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
-    background: rgba(15, 23, 42, 0.78); z-index: 9999;
-    justify-content: center; align-items: center; padding: 14px;
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(15, 23, 42, 0.72);
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+    padding: 14px;
   }
   .modal-overlay.open { display: flex; }
   .receipt-card {
-    background: #ffffff; width: 100%; max-width: 390px; border-radius: 18px;
-    padding: 18px; box-shadow: 0 15px 35px rgba(0,0,0,0.35); border-top: 6px solid #059669;
+    background: #ffffff;
+    width: 100%;
+    max-width: 400px;
+    border-radius: 16px;
+    padding: 18px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+    border-top: 6px solid #16a34a;
   }
   .receipt-header { text-align: center; border-bottom: 2px dashed #cbd5e1; padding-bottom: 10px; margin-bottom: 10px; }
-  .receipt-header h3 { margin: 0 0 3px 0; font-size: 17px; color: #0f172a; }
-  .receipt-header p { margin: 0; font-size: 11px; color: #64748b; font-weight: 800; }
-  .rec-row {
-    display: flex; justify-content: space-between; padding: 6px 0;
-    border-bottom: 1px dashed #e2e8f0; font-size: 13px; font-weight: 700;
-  }
-  .rec-val { font-weight: 900; direction: ltr; color: #0f172a; }
+  .receipt-header h3 { margin: 0 0 3px 0; font-size: 17px; }
+  .receipt-header p { margin: 0; font-size: 11px; color: #64748b; font-weight: 700; }
+  .rec-row { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px dashed #e2e8f0; font-size: 13px; font-weight: 700; }
+  .rec-val { font-weight: 800; direction: ltr; }
   .rec-total-box {
-    background: #f0fdf4; border: 1.5px solid #86efac; border-radius: 10px;
-    padding: 10px; margin-top: 10px; display: flex; justify-content: space-between;
-    font-weight: 900; color: #15803d; font-size: 15px;
+    background: #f0fdf4;
+    border: 1.5px solid #86efac;
+    border-radius: 10px;
+    padding: 10px;
+    margin-top: 10px;
+    display: flex;
+    justify-content: space-between;
+    font-weight: 900;
+    color: #15803d;
+    font-size: 15px;
   }
   .rec-actions { display: flex; gap: 8px; margin-top: 12px; }
   .rec-close-btn { flex: 1; background: #0f172a; color: white; border: none; padding: 11px; border-radius: 10px; font-weight: 800; cursor: pointer; }
   .rec-print-btn { background: #0284c7; color: white; border: none; padding: 11px 16px; border-radius: 10px; font-weight: 800; cursor: pointer; }
+
+  /* پیج سوئچنگ */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  .req-header-bar { display: flex; justify-content: space-between; align-items: center; background: #1e293b; color: white; padding: 10px 12px; border-radius: 10px; margin-bottom: 10px; }
+  .req-header-bar h3 { margin: 0; font-size: 14px; }
+  .back-btn { background: #475569; color: white; border: none; padding: 5px 10px; border-radius: 7px; font-size: 11.5px; font-weight: bold; cursor: pointer; }
+  .summary-box { background: white; border-radius: 12px; padding: 12px; margin-bottom: 10px; border-right: 4px solid #16a34a; }
+  .summary-box h4 { margin: 0 0 8px 0; font-size: 13px; border-bottom: 1px solid #e2e8f0; padding-bottom: 5px; }
+  .sum-line { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px dashed #e2e8f0; font-size: 12.5px; font-weight: 700; }
+  .highlight-val { font-size: 15px; font-weight: 900; color: #0284c7; direction: ltr; }
+  .highlight-money { font-size: 16px; font-weight: 900; color: #16a34a; direction: ltr; }
+  .total-liter-row { background: #f0fdf4; padding: 8px; border-radius: 7px; margin-top: 6px; display: flex; justify-content: space-between; font-weight: 900; font-size: 13px; color: #15803d; }
+  .send-req-btn { width: 100%; background: #16a34a; color: white; border: none; padding: 12px; font-size: 14px; font-weight: 800; border-radius: 10px; cursor: pointer; }
+  .send-req-btn:disabled { background: #94a3b8; cursor: not-allowed; }
+  .req-status-alert { margin-bottom: 6px; padding: 6px; border-radius: 8px; font-size: 11.5px; font-weight: bold; text-align: center; display: none; }
+  .req-pending { background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; display: block; }
 </style>
 </head>
 <body>
@@ -321,9 +731,14 @@
 <!-- ==================== 1. پاسورڈ لاک اسکرین (PIN: 3122) ==================== -->
 <div id="pinLockScreen" class="pin-lock-screen">
   <div id="pinCardBox" class="pin-card">
-    <div class="pin-title-badge">💧 Natural1 Pure Life - 12 Nozzle System</div>
+    <div class="pin-title-badge">💧 مینیجر بابر ایپ 12 نوزل واٹر</div>
+    <div class="pin-logos">
+      <img src="https://i.ibb.co/0RNnDYdB/85c170a0-43a4-4e18-ba88-c6c39cdf8e3c-1-all-13501.jpg" alt="Logo" class="pin-logo-sm">
+      <img src="https://i.ibb.co/NdCZgBjM/85c170a0-43a4-4e18-ba88-c6c39cdf8e3c-1-all-13867.jpg" alt="Main Logo" class="pin-logo-lg">
+      <img src="https://i.ibb.co/Qj77DTbD/136711.jpg" alt="Logo" class="pin-logo-sm">
+    </div>
     <h3 class="pin-heading">🔐 سیکیورٹی پاسورڈ</h3>
-    <p class="pin-sub">12 نوزل واٹر ایپ کھولنے کے لیے 4 ہندسوں کا پن درج کریں</p>
+    <p class="pin-sub">ایپ کھولنے کے لیے 4 ہندسوں کا پن درج کریں</p>
 
     <div class="pin-dots-row">
       <div class="pin-dot-box" id="pinSlot0"></div>
@@ -353,74 +768,223 @@
   </div>
 </div>
 
-<!-- ==================== 2. مین ایپ (12 نوزل واٹر سسٹم) ==================== -->
-<div id="appWrapper">
-  <div class="container">
+<!-- ==================== 2. مین ایپ ==================== -->
+<div id="appWrapper" class="container">
+  <!-- سب سے اوپر: واپس 3 سینسر بٹن + ٹائٹل + لاک بٹن -->
+  <div class="top-brand-bar">
+    <div class="app-top-title-wrap">
+      <button type="button" class="back-3sensor-mini-btn" onclick="goBackTo3SensorApp()">⬅ 3 سینسر</button>
+      <div class="app-top-title">💧 مینیجر بابر ایپ 12 نوزل واٹر</div>
+      <button type="button" class="lock-mini-btn" onclick="lockAppScreen()">🔒 لاک</button>
+    </div>
+    <div class="top-logos-row">
+      <div class="dt-box" id="liveTime">--:--:--</div>
+      <div class="logos-center">
+        <img src="https://i.ibb.co/0RNnDYdB/85c170a0-43a4-4e18-ba88-c6c39cdf8e3c-1-all-13501.jpg" alt="Logo" class="logo-small">
+        <img src="https://i.ibb.co/NdCZgBjM/85c170a0-43a4-4e18-ba88-c6c39cdf8e3c-1-all-13867.jpg" alt="Main Logo" class="logo-main">
+        <img src="https://i.ibb.co/Qj77DTbD/136711.jpg" alt="Logo" class="logo-small">
+      </div>
+      <div class="dt-box" id="liveDate">--/--/----</div>
+    </div>
+  </div>
 
-    <!-- واپس 3 فلو سینسر ایپ پر جانے والا ٹاپ بار -->
-    <div class="top-switch-bar">
-      <button type="button" class="btn-back-3sensor" onclick="goBackTo3SensorApp()">
-        <span>⬅ واپس 3 فلو سینسر ایپ</span>
+  <!-- ==================== پیج 1: مین ڈیش بورڈ ==================== -->
+  <div id="mainDashboardPage" class="page active">
+
+    <!-- 1. سبز پٹی + سبز رنگ کے دونوں خانے -->
+    <div class="section-bar">
+      <div class="bar-right-group">
+        <span>📊 کل جمع شدہ ریکارڈ</span>
+        <div id="statusBadge" class="status-badge offline">
+          <span class="dot"></span>
+          <span id="statusText">آف لائن</span>
+        </div>
+      </div>
+      <span style="direction:ltr;">کل: <span id="grandTotalLiters">0 L</span></span>
+    </div>
+    <div class="cards-grid">
+      <div class="stat-card green-card">
+        <div class="stat-title">کل 500 ml بوتل</div>
+        <div class="stat-value" id="cumTot500">0</div>
+        <div class="sub-pulse">لیٹر: <span id="cumLit500">0 L</span></div>
+      </div>
+      <div class="stat-card green-card">
+        <div class="stat-title">کل 1500 ml بوتل</div>
+        <div class="stat-value" id="cumTot1500">0</div>
+        <div class="sub-pulse">لیٹر: <span id="cumLit1500">0 L</span></div>
+      </div>
+    </div>
+
+    <!-- 2. نیلی پٹی + نیلے رنگ کے دونوں خانے -->
+    <div class="section-bar blue-bar">
+      <span>🧴 موجودہ بیلنس (کلوزنگ)</span>
+      <span style="direction:ltr;">ریٹ: <span id="topBottleRate">0</span> Rs/L</span>
+    </div>
+    <div class="cards-grid">
+      <div class="stat-card blue-card">
+        <div class="stat-title">بیلنس 500 ml</div>
+        <div class="stat-value" id="tot500">0</div>
+        <div class="sub-pulse">لیٹر: <span id="lit500">0 L</span></div>
+      </div>
+      <div class="stat-card blue-card">
+        <div class="stat-title">بیلنس 1500 ml</div>
+        <div class="stat-value" id="tot1500">0</div>
+        <div class="sub-pulse">لیٹر: <span id="lit1500">0 L</span></div>
+      </div>
+    </div>
+
+    <!-- 3. جامنی پٹی + جامنی رنگ کے دونوں خانے -->
+    <div class="section-bar purple-bar">
+      <span>⏱️ آج کی 24 گھنٹے پروڈکشن</span>
+      <span id="currentDayLabel" style="direction:ltr;">--/--/----</span>
+    </div>
+
+    <div class="timer-strip-box">
+      <div class="timer-pill">
+        <span>⏳ کلوز ہوئے وقت:</span>
+        <span id="elapsedSinceClose">00:00:00</span>
+      </div>
+      <div class="timer-pill">
+        <span>🕛 رات 12 تک باقی:</span>
+        <span id="remainingToMidnight">00:00:00</span>
+      </div>
+    </div>
+
+    <div class="cards-grid">
+      <div class="stat-card purple-card">
+        <div class="stat-title">آج 500 ml</div>
+        <div class="stat-value" id="shift500">0</div>
+        <div class="sub-pulse">لیٹر: <span id="shiftLit500">0 L</span></div>
+      </div>
+      <div class="stat-card purple-card">
+        <div class="stat-title">آج 1500 ml</div>
+        <div class="stat-value" id="shift1500">0</div>
+        <div class="sub-pulse">لیٹر: <span id="shiftLit1500">0 L</span></div>
+      </div>
+    </div>
+
+    <!-- 4. لائیو بوتل پٹی (نارنجی کلر تھیم) -->
+    <div class="section-bar orange-bar">
+      <div class="bar-right-group">
+        <span class="live-pulse-dot"></span>
+        <span>📡 لائیو بوتل (تازہ بیچ)</span>
+      </div>
+      <span id="liveLastSyncTime" style="font-size:11px; direction:ltr;">تازہ بیچ</span>
+    </div>
+    <div class="cards-grid">
+      <div class="stat-card orange-card">
+        <div class="stat-title">لائیو 500 ml</div>
+        <div class="stat-value" id="liveBatch500">0</div>
+        <div class="sub-pulse">لیٹر: <span id="liveBatchLit500">0 L</span></div>
+      </div>
+      <div class="stat-card orange-card">
+        <div class="stat-title">لائیو 1500 ml</div>
+        <div class="stat-value" id="liveBatch1500">0</div>
+        <div class="sub-pulse">لیٹر: <span id="liveBatchLit1500">0 L</span></div>
+      </div>
+    </div>
+
+    <!-- 5. کلوز ریکویسٹ بٹن پٹی -->
+    <button class="req-open-btn" onclick="openCloseRequestPage()">🔒 ڈیٹا کلوز ریکویسٹ</button>
+    <div id="mainPendingNotice" class="req-status-alert"></div>
+
+    <!-- 6. 24 گھنٹے ہسٹری کالی پٹی -->
+    <div class="history-accordion-wrap">
+      <button type="button" id="historyToggleBtn" class="history-toggle-btn" onclick="toggleHistoryPanel()">
+        <span>📜 24 گھنٹے ہسٹری (رسید کے لیے کلک کریں)</span>
+        <span class="toggle-badge-pill">
+          <span id="historyCountBadge">0</span>
+          <span id="historyArrowIcon">▼</span>
+        </span>
       </button>
-      <div class="manager-tag-pill">👤 مینیجر بابر ایپ (12 نوزل)</div>
-    </div>
 
-    <!-- ہیرو ہیڈر -->
-    <div class="hero-header">
-      <div class="hero-top-row">
-        <span id="liveClock">🕒 --:--:--</span>
-        <span id="liveDate">📅 --/--/----</span>
-      </div>
-      <div class="hero-main-row">
-        <div>
-          <h1 class="hero-title">💧 12 نوزل واٹر سسٹم</h1>
-          <div class="hero-sub">Natural1 Pure Life • لائیو نوزل مانیٹر اور 24 گھنٹے ہسٹری</div>
+      <div id="historyCollapsibleBody" class="history-collapsible-body">
+        <div class="search-box-wrap">
+          <input type="text" id="historySearchInput" class="search-input" placeholder="🔍 تاریخ لکھیں (مثلاً: 26/12/2026)" oninput="renderHistoryList()">
+          <button type="button" class="clear-search-btn" onclick="clearHistorySearch()">صاف کریں</button>
         </div>
-        <div class="header-controls">
-          <div class="status-pill" id="connStatusPill">⏳ لوڈنگ</div>
-          <button type="button" class="btn-lock-box" onclick="lockAppScreen()">🔒 لاک</button>
-          <button type="button" class="btn-rotate-box" title="اسکرین گھمائیں" onclick="rotateScreenNow()">⛶</button>
+        <div id="historyListContainer" class="history-list">
+          <div class="empty-history">لوڈ ہو رہا ہے...</div>
         </div>
       </div>
     </div>
 
-    <!-- 24 گھنٹے ٹائمر اور کل خلاصہ -->
-    <div class="summary-strip-box">
-      <div class="summary-top">
-        <span>🕛 رات 12 کلوزنگ باقی: <b id="midnightCountdown" style="color:#fde047;direction:ltr;">00:00:00</b></span>
-        <span id="lastUpdateText">آخری اپڈیٹ: --:--</span>
-      </div>
-      <div class="summary-grid">
-        <div class="sum-cell">
-          <div class="sum-lbl">کل 12 نوزل لیٹر</div>
-          <div class="sum-val" id="totAllLiters">0.00 L</div>
+    <!-- 7. سب سے نیچے: کلک ایبل پٹی -> 12 نوزلز لائیو (دائیں 6 نوزل، بائیں 6 نوزل + 500ml / 1500ml بٹن) -->
+    <div class="nozzle12-accordion-wrap">
+      <button type="button" id="nozzle12ToggleBtn" class="nozzle12-toggle-btn" onclick="toggleNozzle12Panel()">
+        <span style="display:flex;align-items:center;gap:6px;">
+          <span class="live-pulse-dot"></span>
+          <span>🚰 لائیو 12 نوزلز دیکھیں (کلک کریں)</span>
+        </span>
+        <span class="toggle-badge-pill">
+          <span>12 نوزلز</span>
+          <span id="nozzle12ArrowIcon">▼</span>
+        </span>
+      </button>
+
+      <div id="nozzle12CollapsibleBody" class="nozzle12-collapsible-body">
+        <!-- اوپر دو بٹن: 500 ml اور 1500 ml -->
+        <div class="nz-mode-buttons-row">
+          <button type="button" id="btnMode500" class="nz-mode-btn active-500" onclick="selectNozzleBottleMode('500')">
+            🍼 500 ml (12 نوزل)
+          </button>
+          <button type="button" id="btnMode1500" class="nz-mode-btn" onclick="selectNozzleBottleMode('1500')">
+            🍾 1500 ml (12 نوزل)
+          </button>
         </div>
-        <div class="sum-cell">
-          <div class="sum-lbl">آج 24 گھنٹے لیٹر</div>
-          <div class="sum-val" id="totTodayLiters">0.00 L</div>
-        </div>
-        <div class="sum-cell">
-          <div class="sum-lbl">آج کل رقم</div>
-          <div class="sum-val" id="totTodayAmount">Rs. 0.00</div>
+
+        <!-- دائیں طرف 6 نوزل (1-6) اور بائیں طرف 6 نوزل (7-12) -->
+        <div class="nz-two-columns">
+          <!-- دائیں کالم: نوزل 1 سے 6 -->
+          <div class="nz-col-box">
+            <div class="nz-col-header">➡️ دائیں 6 نوزل (1 تا 6)</div>
+            <div id="right6NozzlesList"></div>
+          </div>
+
+          <!-- بائیں کالم: نوزل 7 سے 12 -->
+          <div class="nz-col-box">
+            <div class="nz-col-header">⬅️ بائیں 6 نوزل (7 تا 12)</div>
+            <div id="left6NozzlesList"></div>
+          </div>
         </div>
       </div>
     </div>
 
-    <!-- 12 نوزلز کا گرڈ (1 سے 12 تک) -->
-    <div id="nozzlesGrid" class="nozzles-grid"></div>
+  </div>
 
-    <!-- 24 گھنٹے روزانہ ہسٹری پٹیاں -->
-    <div class="history-section-box">
-      <div class="sec-title">
-        <span>📅 12 نوزل 24 گھنٹے روزانہ کلوزنگ ہسٹری</span>
-        <span id="histCountBadge" style="background:#0f172a;color:#fde047;padding:2px 8px;border-radius:10px;font-size:11px;">0</span>
-      </div>
-      <div id="dailyHistoryList" class="strips-list"></div>
+  <!-- ==================== پیج 2: کلوز ریکویسٹ خلاصہ ==================== -->
+  <div id="closeRequestPage" class="page">
+    <div class="req-header-bar">
+      <h3>📋 کلوزنگ ریکویسٹ</h3>
+      <button class="back-btn" onclick="backToMainDashboard()">⬅ واپس</button>
     </div>
 
-    <!-- سنک بٹن -->
-    <button type="button" class="btn-sync-full" onclick="fetchNozzle12Data(true)">🔄 ابھی تازہ ترین ڈیٹا لوڈ کریں</button>
-    <div class="msg-line" id="statusMsg"></div>
+    <div class="summary-box">
+      <h4>🧴 موجودہ بیلنس تفصیل</h4>
+      <div class="sum-line">
+        <span>500 ml (<span id="reqCount500">0</span> × 0.5 L):</span>
+        <span class="highlight-val" id="reqLiters500">0.0 L</span>
+      </div>
+      <div class="sum-line">
+        <span>1500 ml (<span id="reqCount1500">0</span> × 1.5 L):</span>
+        <span class="highlight-val" id="reqLiters1500">0.0 L</span>
+      </div>
+      <div class="sum-line">
+        <span>کل لیٹر:</span>
+        <span class="highlight-val" id="reqTotalBottleLiters">0.0 L</span>
+      </div>
+      <div class="sum-line">
+        <span>فی لیٹر ریٹ:</span>
+        <span class="highlight-val" id="reqBottleRate">0 Rs</span>
+      </div>
+      <div class="total-liter-row">
+        <span>کل رقم (PKR):</span>
+        <span class="highlight-money" id="reqBottleAmount">0.00 Rs</span>
+      </div>
+    </div>
+
+    <button id="sendReqBtn" class="send-req-btn" onclick="submitCloseRequestToAdmin()">📤 ایڈمن کو ریکویسٹ بھیجیں</button>
+    <div id="reqPageAlert" class="req-status-alert"></div>
   </div>
 </div>
 
@@ -428,19 +992,23 @@
 <div id="receiptModal" class="modal-overlay" onclick="closeReceiptModal(event)">
   <div class="receipt-card" onclick="event.stopPropagation()">
     <div class="receipt-header">
-      <h3 id="recTitle">🧾 نوزل تفصیل و رسید</h3>
-      <p>Natural1 Pure Life - 12 Nozzle Water System</p>
+      <h3>🧾 24 گھنٹے پروڈکشن رسید</h3>
+      <p>مینیجر بابر ایپ 12 نوزل واٹر</p>
     </div>
     <div id="receiptBody"></div>
     <div class="rec-actions">
-      <button type="button" class="rec-print-btn" onclick="window.print()">🖨️ پرنٹ</button>
-      <button type="button" class="rec-close-btn" onclick="forceCloseReceipt()">بند کریں</button>
+      <button class="rec-print-btn" onclick="window.print()">🖨️ پرنٹ</button>
+      <button class="rec-close-btn" onclick="forceCloseReceipt()">بند کریں</button>
     </div>
   </div>
 </div>
 
+<!-- Firebase SDKs -->
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+
 <script>
-  // ==================== 1. پاسورڈ لاک (PIN: 3122 - شیئرڈ سیشن) ====================
+  // ==================== پاسورڈ / پن لاک سسٹم (PIN: 3122 - شیئرڈ سیشن) ====================
   const CORRECT_PIN = '3122';
   const SESSION_UNLOCK_KEY = 'natural1_app_unlocked';
   let enteredPin = '';
@@ -475,7 +1043,9 @@
     document.getElementById('pinErrorMsg').innerText = '';
     enteredPin += digit;
     renderPinDots(false);
-    if (enteredPin.length === 4) setTimeout(verifyPinCode, 150);
+    if (enteredPin.length === 4) {
+      setTimeout(verifyPinCode, 150);
+    }
   }
 
   function backspacePin() {
@@ -520,323 +1090,559 @@
     document.getElementById('pinLockScreen').style.display = 'flex';
   }
 
-  // واپس 3 فلو سینسر ایپ پر جانے والا فنکشن
   function goBackTo3SensorApp() {
     window.location.href = 'index.html';
   }
 
-  function rotateScreenNow() {
-    if (window.AndroidUsb && typeof window.AndroidUsb.toggleOrientation === "function") {
-      window.AndroidUsb.toggleOrientation();
-      return;
+  document.addEventListener('keydown', (e) => {
+    if (document.getElementById('pinLockScreen').style.display !== 'none') {
+      if (e.key >= '0' && e.key <= '9') {
+        pressPinDigit(e.key);
+      } else if (e.key === 'Backspace') {
+        backspacePin();
+      } else if (e.key === 'Enter') {
+        verifyPinCode();
+      }
     }
-    if (screen.orientation && screen.orientation.lock) {
-      const next = screen.orientation.type.startsWith("portrait") ? "landscape" : "portrait";
-      screen.orientation.lock(next).catch(() => {});
-    }
-  }
+  });
 
-  // ==================== 2. 12 نوزلز اسٹیٹ اور Firebase کنکشن ====================
-  const FIREBASE_ROOT = "https://natural1-pure-life-default-rtdb.firebaseio.com";
-  const STORAGE_KEY_12 = "natural1_12nozzle_state_v1";
+  // ==================== Firebase اور ڈیش بورڈ لاجک ====================
+  const BOTTLE_PATH = '/afuma_water/machine_01/bottles_48h_log';
+  const NOZZLES_LIVE_PATH = '/afuma_water/machine_01/nozzles_live';
+  const BOTTLE_RATE_PATH = '/afuma_water/settings/ratePerLiter';
+  const CLOSE_REQ_PATH = '/waterSystem/closeRequest';
+  const CUMULATIVE_PATH = '/afuma_water/machine_01/cumulative_24h_totals';
+  const DAILY_TRACKER_PATH = '/afuma_water/machine_01/current_24h_tracker';
+  const HISTORY_24H_PATH = '/afuma_water/machine_01/history_24h';
 
-  let state12 = {
-    rate: 1.5,
-    nozzles: Array.from({ length: 12 }, (_, i) => ({
-      id: i + 1,
-      name: `نوزل ${i + 1}`,
-      liters: 0,
-      pulses: 0,
-      rate: 1.5,
-      active: false
-    })),
-    daily24h: {
-      dayId: "",
-      dateStr: "",
-      baseLiters: Array(12).fill(null),
-      todayLiters: Array(12).fill(0)
-    },
-    history24h: []
+  const firebaseConfig = {
+    apiKey: "AIzaSyBGRG9bq50l7iJScFE4GDJY_YLIiqrl9-s",
+    authDomain: "natural1-pure-life.firebaseapp.com",
+    databaseURL: "https://natural1-pure-life-default-rtdb.firebaseio.com",
+    projectId: "natural1-pure-life",
+    storageBucket: "natural1-pure-life.firebasestorage.app",
+    messagingSenderId: "854703482351",
+    appId: "1:854703482351:web:911cee6fee2d59e34e421a"
   };
 
-  try {
-    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY_12));
-    if (saved) {
-      state12 = {
-        ...state12,
-        ...saved,
-        nozzles: Array.isArray(saved.nozzles) && saved.nozzles.length === 12 ? saved.nozzles : state12.nozzles,
-        daily24h: { ...state12.daily24h, ...(saved.daily24h || {}) },
-        history24h: Array.isArray(saved.history24h) ? saved.history24h : []
-      };
-    }
-  } catch (e) {}
+  firebase.initializeApp(firebaseConfig);
+  const db = firebase.database();
 
-  function saveLocal12() {
-    try {
-      localStorage.setItem(STORAGE_KEY_12, JSON.stringify(state12));
-    } catch (e) {}
+  let savedBottleRate = 0;
+  let t500 = 0;
+  let t1500 = 0;
+  let liveBatch500 = 0;
+  let liveBatch1500 = 0;
+  let dbConnected = false;
+  let rawBottleLogData = {};
+  let rawNozzlesNodeData = {};
+
+  let cumState = null;
+  let dailyState = null;
+  let historyItems = [];
+  let isProcessingRollover = false;
+
+  // 12 نوزل پینل اسٹیٹ (500 یا 1500)
+  let selectedNozzleMode = '500';
+
+  function toggleHistoryPanel() {
+    const btn = document.getElementById('historyToggleBtn');
+    const body = document.getElementById('historyCollapsibleBody');
+    const arrow = document.getElementById('historyArrowIcon');
+    const isOpen = body.classList.toggle('open');
+    btn.classList.toggle('open', isOpen);
+    arrow.innerText = isOpen ? '▲' : '▼';
+    if (isOpen) {
+      setTimeout(() => {
+        body.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }, 60);
+    }
   }
 
-  function getDayInfo(now = new Date()) {
-    const y = now.getFullYear();
-    const m = String(now.getMonth() + 1).padStart(2, '0');
-    const d = String(now.getDate()).padStart(2, '0');
-    const nextMid = new Date(y, now.getMonth(), now.getDate() + 1, 0, 0, 0, 0);
+  function toggleNozzle12Panel() {
+    const btn = document.getElementById('nozzle12ToggleBtn');
+    const body = document.getElementById('nozzle12CollapsibleBody');
+    const arrow = document.getElementById('nozzle12ArrowIcon');
+    const isOpen = body.classList.toggle('open');
+    btn.classList.toggle('open', isOpen);
+    arrow.innerText = isOpen ? '▲' : '▼';
+    render12NozzlesColumns();
+    if (isOpen) {
+      setTimeout(() => {
+        body.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }, 60);
+    }
+  }
+
+  function selectNozzleBottleMode(mode) {
+    selectedNozzleMode = mode;
+    const btn500 = document.getElementById('btnMode500');
+    const btn1500 = document.getElementById('btnMode1500');
+    btn500.classList.remove('active-500');
+    btn1500.classList.remove('active-1500');
+    if (mode === '500') {
+      btn500.classList.add('active-500');
+    } else {
+      btn1500.classList.add('active-1500');
+    }
+    render12NozzlesColumns();
+  }
+
+  function getNozzleLiveCount(nozzleNum, mode) {
+    // 1. پہلے الگ nozzles_live نوڈ چیک کریں (مثلاً nozzle_1 / n1 / 1)
+    const nObj = rawNozzlesNodeData[`nozzle_${nozzleNum}`] || rawNozzlesNodeData[`n${nozzleNum}`] || rawNozzlesNodeData[nozzleNum] || null;
+    if (nObj !== null && typeof nObj === 'object') {
+      if (mode === '500' && nObj.count_500ml !== undefined) return Number(nObj.count_500ml);
+      if (mode === '1500' && nObj.count_1500ml !== undefined) return Number(nObj.count_1500ml);
+      if (mode === '500' && nObj.c500 !== undefined) return Number(nObj.c500);
+      if (mode === '1500' && nObj.c1500 !== undefined) return Number(nObj.c1500);
+    }
+
+    // 2. پھر bottles_48h_log کے اندر انفرادی نوزل فیلڈ چیک کریں
+    const keyA = `nozzle_${nozzleNum}_${mode}ml`;
+    const keyB = `n${nozzleNum}_${mode}`;
+    const keyC = `nozzle${nozzleNum}_${mode}ml`;
+    if (rawBottleLogData[keyA] !== undefined) return Number(rawBottleLogData[keyA]);
+    if (rawBottleLogData[keyB] !== undefined) return Number(rawBottleLogData[keyB]);
+    if (rawBottleLogData[keyC] !== undefined) return Number(rawBottleLogData[keyC]);
+
+    // 3. اگر فی الحال کل 500ml یا 1500ml کی گنتی آ رہی ہو تو 12 نوزلز پر برابر/لائیو حساب دکھائیں
+    const totalForMode = mode === '500' ? t500 : t1500;
+    const basePerNz = Math.floor(totalForMode / 12);
+    const rem = totalForMode % 12;
+    return basePerNz + (nozzleNum <= rem ? 1 : 0);
+  }
+
+  function buildNozzleRowHtml(nozzleNum) {
+    const count = getNozzleLiveCount(nozzleNum, selectedNozzleMode);
+    const literFactor = selectedNozzleMode === '500' ? 0.5 : 1.5;
+    const liters = count * literFactor;
+    const modeClass = selectedNozzleMode === '500' ? 'mode-500' : 'mode-1500';
+    const activeClass = count > 0 ? 'live-active' : '';
+
+    return `
+      <div class="nz-item-row ${modeClass} ${activeClass}">
+        <div class="nz-num-label">
+          <span class="nz-num-pill">${nozzleNum}</span>
+          <span>نوزل ${nozzleNum}</span>
+        </div>
+        <div class="nz-val-box">
+          <span class="nz-bottle-count">${count}</span>
+          <span class="nz-liter-sub">${fmtL(liters)}</span>
+        </div>
+      </div>
+    `;
+  }
+
+  function render12NozzlesColumns() {
+    const rightContainer = document.getElementById('right6NozzlesList');
+    const leftContainer = document.getElementById('left6NozzlesList');
+    if (!rightContainer || !leftContainer) return;
+
+    let rightHtml = '';
+    for (let i = 1; i <= 6; i++) {
+      rightHtml += buildNozzleRowHtml(i);
+    }
+    rightContainer.innerHTML = rightHtml;
+
+    let leftHtml = '';
+    for (let i = 7; i <= 12; i++) {
+      leftHtml += buildNozzleRowHtml(i);
+    }
+    leftContainer.innerHTML = leftHtml;
+  }
+
+  function getCurrent24hDay(now = new Date()) {
+    const year = now.getFullYear();
+    const month = String(now.getMonth() + 1).padStart(2, '0');
+    const day = String(now.getDate()).padStart(2, '0');
+    const dateStr = `${day}/${month}/${year}`;
+    const dayId = `${year}-${month}-${day}`;
+
+    const startOfDay = new Date(year, now.getMonth(), now.getDate(), 0, 0, 0, 0);
+    const nextMidnight = new Date(year, now.getMonth(), now.getDate() + 1, 0, 0, 0, 0);
+
     return {
-      dayId: `${y}-${m}-${d}`,
-      dateStr: `${d}/${m}/${y}`,
-      remMs: Math.max(0, nextMid.getTime() - now.getTime())
+      dayId,
+      dateStr,
+      startMs: startOfDay.getTime(),
+      endMs: nextMidnight.getTime()
     };
   }
 
   function formatDuration(ms) {
-    const sec = Math.max(0, Math.floor(ms / 1000));
-    const h = String(Math.floor(sec / 3600)).padStart(2, '0');
-    const m = String(Math.floor((sec % 3600) / 60)).padStart(2, '0');
-    const s = String(sec % 60).padStart(2, '0');
-    return `${h}:${m}:${s}`;
+    const totalSec = Math.max(0, Math.floor(ms / 1000));
+    const hrs = String(Math.floor(totalSec / 3600)).padStart(2, '0');
+    const mins = String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0');
+    const secs = String(totalSec % 60).padStart(2, '0');
+    return `${hrs}:${mins}:${secs}`;
   }
 
-  function updateClock12() {
+  function updateClock() {
     const now = new Date();
-    const timeStr = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true });
-    const dayInfo = getDayInfo(now);
+    document.getElementById('liveTime').innerText = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    document.getElementById('liveDate').innerText = now.toLocaleDateString('en-GB');
 
-    document.getElementById("liveClock").innerText = "🕒 " + timeStr;
-    document.getElementById("liveDate").innerText = "📅 " + dayInfo.dateStr;
-    document.getElementById("midnightCountdown").innerText = formatDuration(dayInfo.remMs);
+    const dayInfo = getCurrent24hDay(now);
+    document.getElementById('currentDayLabel').innerText = dayInfo.dateStr;
 
-    check24hRollover12(dayInfo);
+    const lastCloseMs = (dailyState && dailyState.lastClosedAtMs) ? dailyState.lastClosedAtMs : dayInfo.startMs;
+    const elapsedMs = Math.max(0, now.getTime() - lastCloseMs);
+    document.getElementById('elapsedSinceClose').innerText = formatDuration(elapsedMs);
+
+    const remMs = Math.max(0, dayInfo.endMs - now.getTime());
+    document.getElementById('remainingToMidnight').innerText = formatDuration(remMs);
+
+    if (dailyState && dailyState.dayId && dailyState.dayId !== dayInfo.dayId && !isProcessingRollover) {
+      syncCumulativeAnd24hDay();
+    }
   }
-  setInterval(updateClock12, 1000);
+  setInterval(updateClock, 1000);
+  updateClock();
 
-  function check24hRollover12(dayInfo) {
-    const d24 = state12.daily24h;
-    if (!d24.dayId) {
-      d24.dayId = dayInfo.dayId;
-      d24.dateStr = dayInfo.dateStr;
-      d24.baseLiters = state12.nozzles.map(n => Number(n.liters || 0));
-      d24.todayLiters = Array(12).fill(0);
-      saveLocal12();
+  db.ref('.info/connected').on('value', (snap) => {
+    dbConnected = snap.val() === true;
+    updateConnectionBadge();
+  });
+
+  function updateConnectionBadge() {
+    const badge = document.getElementById('statusBadge');
+    const text = document.getElementById('statusText');
+    if (navigator.onLine && dbConnected) {
+      badge.className = 'status-badge online';
+      text.innerText = 'آن لائن';
+    } else {
+      badge.className = 'status-badge offline';
+      text.innerText = 'آف لائن';
+    }
+  }
+  setInterval(updateConnectionBadge, 2000);
+
+  db.ref(BOTTLE_PATH).on('value', (snap) => {
+    const data = snap.val() || {};
+    rawBottleLogData = data;
+    t500 = data.total_500ml ? Number(data.total_500ml) : 0;
+    t1500 = data.total_1500ml ? Number(data.total_1500ml) : 0;
+
+    liveBatch500 = data.transferred_500ml !== undefined ? Number(data.transferred_500ml) : 0;
+    liveBatch1500 = data.transferred_1500ml !== undefined ? Number(data.transferred_1500ml) : 0;
+
+    if (liveBatch500 > 0 || liveBatch1500 > 0) {
+      const nowTime = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+      document.getElementById('liveLastSyncTime').innerText = `اپڈیٹ: ${nowTime}`;
+    }
+
+    updateAllDisplays();
+    render12NozzlesColumns();
+    syncCumulativeAnd24hDay();
+  });
+
+  db.ref(NOZZLES_LIVE_PATH).on('value', (snap) => {
+    rawNozzlesNodeData = snap.val() || {};
+    render12NozzlesColumns();
+  });
+
+  db.ref(CUMULATIVE_PATH).on('value', (snap) => {
+    cumState = snap.val() || null;
+    updateAllDisplays();
+    syncCumulativeAnd24hDay();
+  });
+
+  db.ref(DAILY_TRACKER_PATH).on('value', (snap) => {
+    dailyState = snap.val() || null;
+    updateAllDisplays();
+    syncCumulativeAnd24hDay();
+  });
+
+  db.ref(HISTORY_24H_PATH).on('value', (snap) => {
+    const val = snap.val();
+    historyItems = [];
+    if (val) {
+      Object.keys(val).forEach((key) => {
+        historyItems.push({ id: key, ...val[key] });
+      });
+      historyItems.sort((a, b) => (b.closedTimestamp || 0) - (a.closedTimestamp || 0));
+    }
+    document.getElementById('historyCountBadge').innerText = historyItems.length;
+    renderHistoryList();
+  });
+
+  db.ref(BOTTLE_RATE_PATH).on('value', (snap) => {
+    const val = snap.val();
+    savedBottleRate = val !== null ? parseFloat(val) : 0;
+    updateAllDisplays();
+  });
+
+  db.ref(CLOSE_REQ_PATH).on('value', (snap) => {
+    const req = snap.val();
+    const mainNotice = document.getElementById('mainPendingNotice');
+    const pageAlert = document.getElementById('reqPageAlert');
+    const sendBtn = document.getElementById('sendReqBtn');
+
+    if (req && req.status === 'pending') {
+      const msg = `⏳ کلوزنگ ریکویسٹ بھیجی جا چکی ہے (${req.requestedAt})`;
+      mainNotice.className = 'req-status-alert req-pending';
+      mainNotice.innerText = msg;
+      pageAlert.className = 'req-status-alert req-pending';
+      pageAlert.innerText = msg;
+      sendBtn.disabled = true;
+      sendBtn.innerText = '⏳ ریکویسٹ بھیجی جا چکی ہے';
+    } else {
+      mainNotice.style.display = 'none';
+      pageAlert.style.display = 'none';
+      sendBtn.disabled = false;
+      sendBtn.innerText = '📤 ایڈمن کو ریکویسٹ بھیجیں';
+    }
+  });
+
+  async function syncCumulativeAnd24hDay() {
+    if (!dbConnected || isProcessingRollover) return;
+    const now = new Date();
+    const dayInfo = getCurrent24hDay(now);
+
+    if (!cumState) {
+      await db.ref(CUMULATIVE_PATH).set({
+        total500: 0,
+        total1500: 0,
+        lastRaw500: t500,
+        lastRaw1500: t1500
+      });
       return;
     }
 
-    if (d24.dayId !== dayInfo.dayId) {
-      const closedDate = d24.dateStr || dayInfo.dateStr;
-      let sumLit = 0;
-      let sumAmt = 0;
-      const breakdown = state12.nozzles.map((n, idx) => {
-        const lit = Number(d24.todayLiters[idx] || 0);
-        const rt = Number(n.rate || state12.rate || 1.5);
-        const amt = lit * rt;
-        sumLit += lit;
-        sumAmt += amt;
-        return { id: n.id, name: n.name, liters: Number(lit.toFixed(2)), amount: Number(amt.toFixed(2)) };
+    if (!dailyState || !dailyState.dayId) {
+      await db.ref(DAILY_TRACKER_PATH).set({
+        dayId: dayInfo.dayId,
+        dateStr: dayInfo.dateStr,
+        lastClosedAtMs: dayInfo.startMs,
+        count500: 0,
+        count1500: 0
       });
-
-      state12.history24h.unshift({
-        id: "nz12_" + Date.now(),
-        dateStr: closedDate,
-        timeStr: "12:00 AM",
-        totalLiters: Number(sumLit.toFixed(2)),
-        totalAmount: Number(sumAmt.toFixed(2)),
-        breakdown: breakdown
-      });
-
-      d24.dayId = dayInfo.dayId;
-      d24.dateStr = dayInfo.dateStr;
-      d24.baseLiters = state12.nozzles.map(n => Number(n.liters || 0));
-      d24.todayLiters = Array(12).fill(0);
-      saveLocal12();
-      renderNozzle12UI();
+      return;
     }
-  }
 
-  function renderNozzle12UI() {
-    const grid = document.getElementById("nozzlesGrid");
-    let totAllLiters = 0;
-    let totTodayLiters = 0;
-    let totTodayAmount = 0;
+    const prevRaw500 = Number(cumState.lastRaw500 || 0);
+    const prevRaw1500 = Number(cumState.lastRaw1500 || 0);
+    const delta500 = t500 >= prevRaw500 ? (t500 - prevRaw500) : t500;
+    const delta1500 = t1500 >= prevRaw1500 ? (t1500 - prevRaw1500) : t1500;
 
-    grid.innerHTML = state12.nozzles.map((nz, idx) => {
-      const lit = Number(nz.liters || 0);
-      const rt = Number(nz.rate || state12.rate || 1.5);
-      const amt = lit * rt;
+    if (dailyState.dayId !== dayInfo.dayId) {
+      isProcessingRollover = true;
+      try {
+        const d500 = Number(dailyState.count500 || 0);
+        const d1500 = Number(dailyState.count1500 || 0);
+        const lit500 = d500 * 0.5;
+        const lit1500 = d1500 * 1.5;
+        const totLit = lit500 + lit1500;
+        const amt = totLit * savedBottleRate;
 
-      if (state12.daily24h.baseLiters[idx] === null || lit < state12.daily24h.baseLiters[idx]) {
-        state12.daily24h.baseLiters[idx] = lit;
+        await db.ref(`${HISTORY_24H_PATH}/${dailyState.dayId}`).set({
+          dayId: dailyState.dayId,
+          dateStr: dailyState.dateStr || dayInfo.dateStr,
+          timeStr: '12:00 AM',
+          durationLabel: '24 گھنٹے',
+          count500: d500,
+          count1500: d1500,
+          liters500: Number(lit500.toFixed(2)),
+          liters1500: Number(lit1500.toFixed(2)),
+          totalLiters: Number(totLit.toFixed(2)),
+          ratePerLiter: savedBottleRate,
+          totalAmount: Number(amt.toFixed(2)),
+          closedTimestamp: Date.now()
+        });
+
+        await db.ref(CUMULATIVE_PATH).set({
+          total500: Number(cumState.total500 || 0) + d500,
+          total1500: Number(cumState.total1500 || 0) + d1500,
+          lastRaw500: t500,
+          lastRaw1500: t1500
+        });
+
+        await db.ref(DAILY_TRACKER_PATH).set({
+          dayId: dayInfo.dayId,
+          dateStr: dayInfo.dateStr,
+          lastClosedAtMs: dayInfo.startMs,
+          count500: delta500,
+          count1500: delta1500
+        });
+      } finally {
+        isProcessingRollover = false;
       }
-      const todayLit = Math.max(0, lit - state12.daily24h.baseLiters[idx]);
-      state12.daily24h.todayLiters[idx] = todayLit;
-      const todayAmt = todayLit * rt;
-
-      totAllLiters += lit;
-      totTodayLiters += todayLit;
-      totTodayAmount += todayAmt;
-
-      return `
-        <div class="nozzle-card ${nz.active ? 'active-flow' : ''}" onclick="openNozzleDetailReceipt(${idx})">
-          <div class="nz-head">
-            <span class="nz-badge">نوزل #${nz.id}</span>
-            <span class="nz-status-dot">${nz.active ? '🟢 جاری' : '⚪ تیار'}</span>
-          </div>
-          <div class="nz-liters">${lit.toFixed(2)} L</div>
-          <div class="nz-sub-row">
-            <span>Rs.${rt.toFixed(2)}</span>
-            <span>Rs.${amt.toFixed(2)}</span>
-          </div>
-          <div class="nz-today-line">آج 24h: <b style="direction:ltr;">${todayLit.toFixed(2)} L</b> (Rs.${todayAmt.toFixed(0)})</div>
-        </div>
-      `;
-    }).join('');
-
-    document.getElementById("totAllLiters").innerText = totAllLiters.toFixed(2) + " L";
-    document.getElementById("totTodayLiters").innerText = totTodayLiters.toFixed(2) + " L";
-    document.getElementById("totTodayAmount").innerText = "Rs. " + totTodayAmount.toFixed(2);
-
-    // 24 گھنٹے روزانہ ہسٹری پٹیاں
-    const histList = document.getElementById("dailyHistoryList");
-    document.getElementById("histCountBadge").innerText = state12.history24h.length;
-    if (state12.history24h.length === 0) {
-      histList.innerHTML = `<div class="empty-msg">ابھی کوئی 24 گھنٹے کا مکمل دن محفوظ نہیں ہوا۔ رات 12 بجے خودکار محفوظ ہوگا۔</div>`;
-    } else {
-      histList.innerHTML = state12.history24h.map((item, idx) => `
-        <div class="record-strip" onclick="openDaily12Receipt(${idx})">
-          <div class="strip-main">
-            <div class="strip-top">💧 کل 12 نوزل: <b>${Number(item.totalLiters).toFixed(2)} L</b></div>
-            <div class="strip-dt">📅 ${item.dateStr} &nbsp; 🕛 ${item.timeStr}</div>
-          </div>
-          <div class="strip-right">
-            <span class="strip-money">Rs. ${Number(item.totalAmount).toFixed(2)}</span>
-            <span class="strip-hint">🧾 رسید دیکھیں</span>
-          </div>
-        </div>
-      `).join('');
+      return;
     }
 
-    saveLocal12();
+    if (delta500 > 0 || delta1500 > 0 || t500 !== prevRaw500 || t1500 !== prevRaw1500) {
+      await db.ref(CUMULATIVE_PATH).update({
+        lastRaw500: t500,
+        lastRaw1500: t1500
+      });
+
+      await db.ref(DAILY_TRACKER_PATH).update({
+        count500: Number(dailyState.count500 || 0) + delta500,
+        count1500: Number(dailyState.count1500 || 0) + delta1500
+      });
+    }
   }
 
-  function openNozzleDetailReceipt(idx) {
-    const nz = state12.nozzles[idx];
-    if (!nz) return;
-    const lit = Number(nz.liters || 0);
-    const rt = Number(nz.rate || state12.rate || 1.5);
-    const todayLit = Number(state12.daily24h.todayLiters[idx] || 0);
+  function fmtL(val) {
+    return Number.isInteger(val) ? `${val} L` : `${val.toFixed(2)} L`;
+  }
 
-    document.getElementById("recTitle").innerText = `🧾 نوزل نمبر ${nz.id} تفصیلی رسید`;
-    document.getElementById("receiptBody").innerHTML = `
-      <div class="rec-row"><span>نوزل نمبر:</span><span class="rec-val">Nozzle #${nz.id}</span></div>
-      <div class="rec-row"><span>کل لیٹر (Total):</span><span class="rec-val">${lit.toFixed(2)} L</span></div>
-      <div class="rec-row"><span>کل پلسز (Pulses):</span><span class="rec-val">${nz.pulses || 0}</span></div>
-      <div class="rec-row"><span>فی لیٹر ریٹ:</span><span class="rec-val">Rs. ${rt.toFixed(2)}</span></div>
-      <div class="rec-row"><span>آج 24 گھنٹے لیٹر:</span><span class="rec-val">${todayLit.toFixed(2)} L</span></div>
-      <div class="rec-row"><span>آج 24 گھنٹے رقم:</span><span class="rec-val">Rs. ${(todayLit * rt).toFixed(2)}</span></div>
-      <div class="rec-total-box">
-        <span>کل رقم (Total Amount):</span>
-        <span style="direction:ltr;">Rs. ${(lit * rt).toFixed(2)}</span>
+  function updateAllDisplays() {
+    const c500 = cumState ? Number(cumState.total500 || 0) : 0;
+    const c1500 = cumState ? Number(cumState.total1500 || 0) : 0;
+    const cLit500 = c500 * 0.5;
+    const cLit1500 = c1500 * 1.5;
+    document.getElementById('cumTot500').innerText = c500;
+    document.getElementById('cumTot1500').innerText = c1500;
+    document.getElementById('cumLit500').innerText = fmtL(cLit500);
+    document.getElementById('cumLit1500').innerText = fmtL(cLit1500);
+    document.getElementById('grandTotalLiters').innerText = fmtL(cLit500 + cLit1500);
+
+    const liters500 = t500 * 0.5;
+    const liters1500 = t1500 * 1.5;
+    const totalBottleLiters = liters500 + liters1500;
+    const bottleAmount = totalBottleLiters * savedBottleRate;
+
+    document.getElementById('tot500').innerText = t500;
+    document.getElementById('tot1500').innerText = t1500;
+    document.getElementById('lit500').innerText = fmtL(liters500);
+    document.getElementById('lit1500').innerText = fmtL(liters1500);
+    document.getElementById('topBottleRate').innerText = savedBottleRate;
+
+    const d500 = dailyState ? Number(dailyState.count500 || 0) : 0;
+    const d1500 = dailyState ? Number(dailyState.count1500 || 0) : 0;
+    document.getElementById('shift500').innerText = d500;
+    document.getElementById('shift1500').innerText = d1500;
+    document.getElementById('shiftLit500').innerText = fmtL(d500 * 0.5);
+    document.getElementById('shiftLit1500').innerText = fmtL(d1500 * 1.5);
+
+    document.getElementById('liveBatch500').innerText = liveBatch500;
+    document.getElementById('liveBatch1500').innerText = liveBatch1500;
+    document.getElementById('liveBatchLit500').innerText = fmtL(liveBatch500 * 0.5);
+    document.getElementById('liveBatchLit1500').innerText = fmtL(liveBatch1500 * 1.5);
+
+    document.getElementById('reqCount500').innerText = t500;
+    document.getElementById('reqLiters500').innerText = fmtL(liters500);
+    document.getElementById('reqCount1500').innerText = t1500;
+    document.getElementById('reqLiters1500').innerText = fmtL(liters1500);
+    document.getElementById('reqTotalBottleLiters').innerText = fmtL(totalBottleLiters);
+    document.getElementById('reqBottleRate').innerText = `${savedBottleRate} Rs`;
+    document.getElementById('reqBottleAmount').innerText = `${bottleAmount.toFixed(2)} Rs`;
+  }
+
+  function renderHistoryList() {
+    const container = document.getElementById('historyListContainer');
+    const query = document.getElementById('historySearchInput').value.trim().toLowerCase();
+
+    const filtered = query
+      ? historyItems.filter(item => (item.dateStr && item.dateStr.toLowerCase().includes(query)))
+      : historyItems;
+
+    if (filtered.length === 0) {
+      container.innerHTML = `<div class="empty-history">${query ? 'اس تاریخ کا ریکارڈ نہیں ملا۔' : 'ابھی کوئی مکمل دن محفوظ نہیں ہوا۔'}</div>`;
+      return;
+    }
+
+    container.innerHTML = filtered.map((item) => `
+      <div class="history-strip" onclick="openReceiptById('${item.id}')">
+        <div>
+          <div class="strip-counts">500ml: <b>${item.count500}</b> &nbsp;|&nbsp; 1500ml: <b>${item.count1500}</b></div>
+          <div class="strip-dt">📅 ${item.dateStr} &nbsp; 🕛 ${item.timeStr}</div>
+        </div>
+        <div class="strip-left">
+          <span class="strip-liters">${fmtL(Number(item.totalLiters || 0))}</span>
+          <span class="strip-tap-hint">رسید دیکھیں</span>
+        </div>
       </div>
-    `;
-    document.getElementById("receiptModal").classList.add("open");
+    `).join('');
   }
 
-  function openDaily12Receipt(idx) {
-    const item = state12.history24h[idx];
+  function clearHistorySearch() {
+    document.getElementById('historySearchInput').value = '';
+    renderHistoryList();
+  }
+
+  function openReceiptById(id) {
+    const item = historyItems.find(x => x.id === id);
     if (!item) return;
 
-    const rowsHtml = (item.breakdown || []).map(b => `
-      <div class="rec-row"><span>نوزل #${b.id}:</span><span class="rec-val">${b.liters.toFixed(2)} L (Rs. ${b.amount.toFixed(2)})</span></div>
-    `).join('');
+    const rate = item.ratePerLiter !== undefined ? item.ratePerLiter : savedBottleRate;
+    const totalAmt = item.totalAmount !== undefined ? Number(item.totalAmount) : (Number(item.totalLiters || 0) * rate);
 
-    document.getElementById("recTitle").innerText = "🧾 12 نوزل 24 گھنٹے کلوزنگ رسید";
-    document.getElementById("receiptBody").innerHTML = `
+    document.getElementById('receiptBody').innerHTML = `
       <div class="rec-row"><span>تاریخ:</span><span class="rec-val">${item.dateStr}</span></div>
-      <div class="rec-row"><span>کلوزنگ وقت:</span><span class="rec-val">${item.timeStr}</span></div>
-      ${rowsHtml}
+      <div class="rec-row"><span>کلوز وقت:</span><span class="rec-val">${item.timeStr}</span></div>
+      <div class="rec-row"><span>500 ml بوتل:</span><span class="rec-val">${item.count500} (${fmtL(Number(item.liters500 || 0))})</span></div>
+      <div class="rec-row"><span>1500 ml بوتل:</span><span class="rec-val">${item.count1500} (${fmtL(Number(item.liters1500 || 0))})</span></div>
+      <div class="rec-row"><span>کل لیٹر:</span><span class="rec-val">${fmtL(Number(item.totalLiters || 0))}</span></div>
+      <div class="rec-row"><span>فی لیٹر ریٹ:</span><span class="rec-val">${rate} Rs</span></div>
       <div class="rec-total-box">
-        <span>کل 12 نوزل رقم:</span>
-        <span style="direction:ltr;">Rs. ${Number(item.totalAmount).toFixed(2)}</span>
+        <span>کل رقم:</span>
+        <span style="direction:ltr;">${totalAmt.toFixed(2)} Rs</span>
       </div>
     `;
-    document.getElementById("receiptModal").classList.add("open");
+    document.getElementById('receiptModal').classList.add('open');
   }
 
   function closeReceiptModal(e) {
     if (e.target.id === 'receiptModal') forceCloseReceipt();
   }
+
   function forceCloseReceipt() {
-    document.getElementById("receiptModal").classList.remove("open");
+    document.getElementById('receiptModal').classList.remove('open');
   }
 
-  // Firebase سے 12 نوزلز کا ڈیٹا لوڈ کرنا
-  async function fetchNozzle12Data(isManual = false) {
-    const pill = document.getElementById("connStatusPill");
-    const msgEl = document.getElementById("statusMsg");
+  function openCloseRequestPage() {
+    updateAllDisplays();
+    document.getElementById('mainDashboardPage').classList.remove('active');
+    document.getElementById('closeRequestPage').classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
 
-    if (!navigator.onLine) {
-      pill.classList.remove("live");
-      pill.innerText = "📴 آف لائن";
+  function backToMainDashboard() {
+    document.getElementById('closeRequestPage').classList.remove('active');
+    document.getElementById('mainDashboardPage').classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function submitCloseRequestToAdmin() {
+    const liters500 = t500 * 0.5;
+    const liters1500 = t1500 * 1.5;
+    const totalBottleLiters = liters500 + liters1500;
+    const bottleAmount = totalBottleLiters * savedBottleRate;
+
+    if (totalBottleLiters <= 0) {
+      alert("ابھی کوئی بوتل ڈیٹا موجود نہیں ہے!");
       return;
     }
 
-    if (isManual) {
-      msgEl.style.color = "#0369a1";
-      msgEl.innerText = "🔄 سرور سے تازہ ڈیٹا لوڈ کیا جا رہا ہے...";
+    if (!confirm("کیا آپ کلوزنگ ریکویسٹ ایڈمن کو بھیجنا چاہتے ہیں؟")) {
+      return;
     }
 
-    try {
-      const res = await fetch(FIREBASE_ROOT + ".json?t=" + Date.now());
-      const rootData = await res.json();
-      if (!rootData) return;
+    const now = new Date();
+    const timeStr = now.toLocaleDateString('en-GB') + ' ' + now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 
-      const globalRate = (rootData.waterSystem && rootData.waterSystem.settings && rootData.waterSystem.settings.ratePerLiter !== undefined)
-        ? Number(rootData.waterSystem.settings.ratePerLiter)
-        : (rootData.settings && rootData.settings.ratePerLiter !== undefined ? Number(rootData.settings.ratePerLiter) : state12.rate);
-
-      state12.rate = globalRate;
-
-      // اگر Firebase میں nozzles یا nozzleSystem نوڈ موجود ہو تو وہاں سے 12 نوزلز پڑھیں
-      const nzSource = rootData.nozzles || (rootData.nozzleSystem && rootData.nozzleSystem.nozzles) || (rootData.waterSystem && rootData.waterSystem.nozzles) || null;
-
-      if (nzSource) {
-        for (let i = 0; i < 12; i++) {
-          const item = nzSource[i] || nzSource[`nozzle${i + 1}`] || nzSource[`n${i + 1}`] || null;
-          if (item) {
-            state12.nozzles[i].liters = Number(item.liters ?? item.L ?? state12.nozzles[i].liters);
-            state12.nozzles[i].pulses = Number(item.pulses ?? item.P ?? state12.nozzles[i].pulses);
-            state12.nozzles[i].rate = Number(item.rate ?? globalRate);
-            state12.nozzles[i].active = Boolean(item.active || item.flowing || false);
-          } else {
-            state12.nozzles[i].rate = globalRate;
-          }
-        }
-      } else {
-        state12.nozzles.forEach(n => { n.rate = globalRate; });
-      }
-
-      pill.classList.add("live");
-      pill.innerText = "☁️ آن لائن";
-      const nowTime = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-      document.getElementById("lastUpdateText").innerText = "آخری اپڈیٹ: " + nowTime;
-
-      renderNozzle12UI();
-
-      if (isManual) {
-        msgEl.style.color = "#15803d";
-        msgEl.innerText = "✅ تازہ ترین ڈیٹا کامیابی سے لوڈ ہو گیا!";
-      }
-    } catch (e) {
-      pill.classList.remove("live");
-      pill.innerText = "📴 آف لائن";
-    }
+    db.ref(CLOSE_REQ_PATH).set({
+      status: 'pending',
+      requestedAt: timeStr,
+      timestamp: Date.now(),
+      count500: t500,
+      liters500: liters500.toFixed(2),
+      count1500: t1500,
+      liters1500: liters1500.toFixed(2),
+      totalBottleLiters: totalBottleLiters.toFixed(2),
+      bottleRate: savedBottleRate,
+      bottleAmount: bottleAmount.toFixed(2)
+    }).then(() => {
+      alert("✅ ریکویسٹ ایڈمن کو بھیج دی گئی ہے!");
+    });
   }
 
-  // ابتدائی لوڈنگ
-  updateClock12();
-  renderNozzle12UI();
-  fetchNozzle12Data(false);
-  setInterval(() => fetchNozzle12Data(false), 5000);
+  // ابتدائی رینڈر
+  render12NozzlesColumns();
 </script>
+
 </body>
 </html>
