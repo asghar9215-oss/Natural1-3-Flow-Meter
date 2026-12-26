@@ -494,10 +494,11 @@
   .highlight-val { font-size: 15px; font-weight: 900; color: #0284c7; direction: ltr; }
   .highlight-money { font-size: 16px; font-weight: 900; color: #16a34a; direction: ltr; }
   .total-liter-row { background: #f0fdf4; padding: 8px; border-radius: 7px; margin-top: 6px; display: flex; justify-content: space-between; font-weight: 900; font-size: 13px; color: #15803d; }
-  .send-req-btn { width: 100%; background: #16a34a; color: white; border: none; padding: 12px; font-size: 14px; font-weight: 800; border-radius: 10px; cursor: pointer; }
+  .send-req-btn { width: 100%; background: #16a34a; color: white; border: none; padding: 12px; font-size: 14px; font-weight: 800; border-radius: 10px; cursor: pointer; transition: background 0.2s; }
   .send-req-btn:disabled { background: #94a3b8; cursor: not-allowed; }
-  .req-status-alert { margin-bottom: 6px; padding: 6px; border-radius: 8px; font-size: 11.5px; font-weight: bold; text-align: center; display: none; }
+  .req-status-alert { margin-top: 8px; margin-bottom: 6px; padding: 8px; border-radius: 8px; font-size: 12px; font-weight: bold; text-align: center; display: none; }
   .req-pending { background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; display: block; }
+  .req-success { background: #dcfce7; color: #15803d; border: 1px solid #22c55e; display: block; }
 
   .modal-overlay {
     display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
@@ -1035,9 +1036,7 @@
 
     save(key, obj) {
       const jsonStr = JSON.stringify(obj);
-      // 1. localStorage میں محفوظ کریں
       try { localStorage.setItem(key, jsonStr); } catch (e) {}
-      // 2. Android Native SharedPreferences Bridge (اگر ایپ میں موجود ہو)
       try {
         if (window.AndroidUsb && typeof window.AndroidUsb.saveData === "function") {
           window.AndroidUsb.saveData(key, jsonStr);
@@ -1045,7 +1044,6 @@
           window.AndroidStorage.saveData(key, jsonStr);
         }
       } catch (e) {}
-      // 3. IndexedDB میں محفوظ کریں
       this.init().then((db) => {
         if (!db) return;
         try {
@@ -1056,7 +1054,6 @@
     },
 
     async load(key) {
-      // 1. پہلے Android Native SharedPreferences سے چیک کریں (یہ آن لائن اور آف لائن دونوں میں مشترکہ ہوتا ہے!)
       try {
         let nativeVal = null;
         if (window.AndroidUsb && typeof window.AndroidUsb.loadData === "function") {
@@ -1069,13 +1066,11 @@
         }
       } catch (e) {}
 
-      // 2. پھر localStorage چیک کریں
       try {
         const lsVal = localStorage.getItem(key);
         if (lsVal) return JSON.parse(lsVal);
       } catch (e) {}
 
-      // 3. آخر میں IndexedDB چیک کریں
       const db = await this.init();
       if (!db) return null;
       return new Promise((resolve) => {
@@ -1223,7 +1218,8 @@
     arrow.innerText = isOpen ? '▲' : '▼';
   }
 
-  const FIREBASE_DB = "https://natural1-pure-life-default-rtdb.firebaseio.com/waterSystem";
+  const FIREBASE_BASE = "https://natural1-pure-life-default-rtdb.firebaseio.com";
+  const FIREBASE_DB = FIREBASE_BASE + "/waterSystem";
   const STORAGE_KEY = "natural1_3sensor_full_state_v5";
 
   let usbPort = null;
@@ -1839,6 +1835,7 @@
   const BOTTLE_PATH = '/afuma_water/machine_01/bottles_48h_log';
   const BOTTLE_RATE_PATH = '/afuma_water/settings/ratePerLiter';
   const CLOSE_REQ_PATH = '/waterSystem/closeRequest';
+  const CLOSE_REQ_PATH_ALT = '/afuma_water/closeRequest';
   const CUMULATIVE_PATH = '/afuma_water/machine_01/cumulative_24h_totals';
   const DAILY_TRACKER_PATH = '/afuma_water/machine_01/current_24h_tracker';
   const HISTORY_24H_PATH = '/afuma_water/machine_01/history_24h';
@@ -1863,36 +1860,66 @@
   let dbConnected = false;
   let isProcessingRollover = false;
 
-  // آن لائن ہونے پر REST API سے بھی بابر ایپ کا ڈیٹا کھینچنے کا بیک اپ (تاکہ اگر SDK سلو ہو تب بھی ڈیٹا فوراً محفوظ ہو)
+  function applyCloseRequestStatusToUI(req) {
+    const mainNotice = document.getElementById('mainPendingNotice');
+    const pageAlert = document.getElementById('reqPageAlert');
+    const sendBtn = document.getElementById('sendReqBtn');
+
+    if (req && req.status === 'pending') {
+      const msg = `⏳ کلوزنگ ریکویسٹ بھیجی جا چکی ہے (${req.requestedAt})`;
+      mainNotice.className = 'req-status-alert req-pending';
+      mainNotice.innerText = msg;
+      pageAlert.className = 'req-status-alert req-pending';
+      pageAlert.innerText = msg;
+      sendBtn.disabled = true;
+      sendBtn.style.background = '#94a3b8';
+      sendBtn.innerText = '⏳ ریکویسٹ بھیجی جا چکی ہے';
+    } else if (sendBtn.dataset.confirmed !== "yes") {
+      mainNotice.style.display = 'none';
+      pageAlert.style.display = 'none';
+      sendBtn.disabled = false;
+      sendBtn.style.background = '#16a34a';
+      sendBtn.innerText = '📤 ایڈمن کو ریکویسٹ بھیجیں';
+    }
+  }
+
   async function fetchBabarFromRestBackup() {
     if (!navigator.onLine) return;
     try {
-      const res = await fetch("https://natural1-pure-life-default-rtdb.firebaseio.com/afuma_water.json?t=" + Date.now());
-      const afuma = await res.json();
-      if (!afuma) return;
+      const [afumaRes, wsReqRes] = await Promise.all([
+        fetch(FIREBASE_BASE + "/afuma_water.json?t=" + Date.now()),
+        fetch(FIREBASE_BASE + CLOSE_REQ_PATH + ".json?t=" + Date.now())
+      ]);
+      const afuma = await afumaRes.json();
+      const wsReq = await wsReqRes.json();
 
-      if (afuma.settings && afuma.settings.ratePerLiter !== undefined) {
-        babarState.savedBottleRate = parseFloat(afuma.settings.ratePerLiter) || 0;
-      }
-      const m01 = afuma.machine_01 || {};
-      if (m01.bottles_48h_log) {
-        const bLog = m01.bottles_48h_log;
-        babarState.t500 = bLog.total_500ml ? Number(bLog.total_500ml) : 0;
-        babarState.t1500 = bLog.total_1500ml ? Number(bLog.total_1500ml) : 0;
-        babarState.liveBatch500 = bLog.transferred_500ml !== undefined ? Number(bLog.transferred_500ml) : 0;
-        babarState.liveBatch1500 = bLog.transferred_1500ml !== undefined ? Number(bLog.transferred_1500ml) : 0;
-      }
-      if (m01.cumulative_24h_totals) {
-        babarState.cumState = m01.cumulative_24h_totals;
-      }
-      if (m01.current_24h_tracker) {
-        babarState.dailyState = m01.current_24h_tracker;
-      }
-      if (m01.history_24h) {
-        const hObj = m01.history_24h;
-        const arr = Object.keys(hObj).map(k => ({ id: k, ...hObj[k] }));
-        arr.sort((a, b) => (b.closedTimestamp || 0) - (a.closedTimestamp || 0));
-        babarState.historyItems = arr;
+      if (afuma) {
+        if (afuma.settings && afuma.settings.ratePerLiter !== undefined) {
+          babarState.savedBottleRate = parseFloat(afuma.settings.ratePerLiter) || 0;
+        }
+        const m01 = afuma.machine_01 || {};
+        if (m01.bottles_48h_log) {
+          const bLog = m01.bottles_48h_log;
+          babarState.t500 = bLog.total_500ml ? Number(bLog.total_500ml) : 0;
+          babarState.t1500 = bLog.total_1500ml ? Number(bLog.total_1500ml) : 0;
+          babarState.liveBatch500 = bLog.transferred_500ml !== undefined ? Number(bLog.transferred_500ml) : 0;
+          babarState.liveBatch1500 = bLog.transferred_1500ml !== undefined ? Number(bLog.transferred_1500ml) : 0;
+        }
+        if (m01.cumulative_24h_totals) {
+          babarState.cumState = m01.cumulative_24h_totals;
+        }
+        if (m01.current_24h_tracker) {
+          babarState.dailyState = m01.current_24h_tracker;
+        }
+        if (m01.history_24h) {
+          const hObj = m01.history_24h;
+          const arr = Object.keys(hObj).map(k => ({ id: k, ...hObj[k] }));
+          arr.sort((a, b) => (b.closedTimestamp || 0) - (a.closedTimestamp || 0));
+          babarState.historyItems = arr;
+        }
+        applyCloseRequestStatusToUI(wsReq || afuma.closeRequest || null);
+      } else {
+        applyCloseRequestStatusToUI(wsReq || null);
       }
 
       saveBabarCacheToLocal();
@@ -1978,25 +2005,7 @@
       });
 
       db.ref(CLOSE_REQ_PATH).on('value', (snap) => {
-        const req = snap.val();
-        const mainNotice = document.getElementById('mainPendingNotice');
-        const pageAlert = document.getElementById('reqPageAlert');
-        const sendBtn = document.getElementById('sendReqBtn');
-
-        if (req && req.status === 'pending') {
-          const msg = `⏳ کلوزنگ ریکویسٹ بھیجی جا چکی ہے (${req.requestedAt})`;
-          mainNotice.className = 'req-status-alert req-pending';
-          mainNotice.innerText = msg;
-          pageAlert.className = 'req-status-alert req-pending';
-          pageAlert.innerText = msg;
-          sendBtn.disabled = true;
-          sendBtn.innerText = '⏳ ریکویسٹ بھیجی جا چکی ہے';
-        } else {
-          mainNotice.style.display = 'none';
-          pageAlert.style.display = 'none';
-          sendBtn.disabled = false;
-          sendBtn.innerText = '📤 ایڈمن کو ریکویسٹ بھیجیں';
-        }
+        applyCloseRequestStatusToUI(snap.val());
       });
     }
   } catch (e) {}
@@ -2215,8 +2224,13 @@
   }
 
   function submitBabarCloseRequest() {
-    if (!navigator.onLine || !db) {
-      alert("⚠️ انٹرنیٹ بند ہے! ریکویسٹ بھیجنے کے لیے انٹرنیٹ آن کریں۔");
+    const pageAlert = document.getElementById('reqPageAlert');
+    const mainNotice = document.getElementById('mainPendingNotice');
+    const sendBtn = document.getElementById('sendReqBtn');
+
+    if (!navigator.onLine) {
+      pageAlert.className = 'req-status-alert req-pending';
+      pageAlert.innerText = "⚠️ انٹرنیٹ بند ہے! ریکویسٹ بھیجنے کے لیے انٹرنیٹ آن کریں۔";
       return;
     }
 
@@ -2227,18 +2241,35 @@
     const bottleAmount = totalBottleLiters * savedBottleRate;
 
     if (totalBottleLiters <= 0) {
-      alert("ابھی کوئی بوتل ڈیٹا موجود نہیں ہے!");
+      pageAlert.className = 'req-status-alert req-pending';
+      pageAlert.innerText = "⚠️ ابھی کوئی بوتل ڈیٹا موجود نہیں ہے!";
       return;
     }
 
-    if (!confirm("کیا آپ کلوزنگ ریکویسٹ ایڈمن کو بھیجنا چاہتے ہیں؟")) {
+    // Android WebView میں confirm() بلاک ہونے سے بچنے کے لیے دو کلک کنفرمیشن
+    if (sendBtn.dataset.confirmed !== "yes") {
+      sendBtn.dataset.confirmed = "yes";
+      sendBtn.style.background = "#ea580c";
+      sendBtn.innerText = "⚠️ تصدیق کے لیے دوبارہ دبائیں (Confirm Send)";
+      setTimeout(() => {
+        if (sendBtn.dataset.confirmed === "yes") {
+          sendBtn.dataset.confirmed = "no";
+          sendBtn.style.background = "#16a34a";
+          sendBtn.innerText = "📤 ایڈمن کو ریکویسٹ بھیجیں";
+        }
+      }, 4500);
       return;
     }
+
+    sendBtn.dataset.confirmed = "no";
+    sendBtn.disabled = true;
+    sendBtn.style.background = "#94a3b8";
+    sendBtn.innerText = "⏳ ریکویسٹ بھیجی جا رہی ہے...";
 
     const now = new Date();
     const timeStr = now.toLocaleDateString('en-GB') + ' ' + now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 
-    db.ref(CLOSE_REQ_PATH).set({
+    const reqPayload = {
       status: 'pending',
       requestedAt: timeStr,
       timestamp: Date.now(),
@@ -2249,8 +2280,27 @@
       totalBottleLiters: totalBottleLiters.toFixed(2),
       bottleRate: savedBottleRate,
       bottleAmount: bottleAmount.toFixed(2)
-    }).then(() => {
-      alert("✅ ریکویسٹ ایڈمن کو بھیج دی گئی ہے!");
+    };
+
+    const url1 = `${FIREBASE_BASE}${CLOSE_REQ_PATH}.json`;
+    const url2 = `${FIREBASE_BASE}${CLOSE_REQ_PATH_ALT}.json`;
+
+    Promise.all([
+      fetch(url1, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(reqPayload) }),
+      fetch(url2, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(reqPayload) })
+    ]).then(() => {
+      const msg = `✅ کلوزنگ ریکویسٹ ایڈمن کو بھیج دی گئی ہے! (${timeStr})`;
+      pageAlert.className = 'req-status-alert req-success';
+      pageAlert.innerText = msg;
+      mainNotice.className = 'req-status-alert req-pending';
+      mainNotice.innerText = `⏳ کلوزنگ ریکویسٹ بھیجی جا چکی ہے (${timeStr})`;
+      sendBtn.innerText = "⏳ ریکویسٹ بھیجی جا چکی ہے";
+    }).catch(() => {
+      sendBtn.disabled = false;
+      sendBtn.style.background = "#16a34a";
+      sendBtn.innerText = "📤 ایڈمن کو ریکویسٹ بھیجیں";
+      pageAlert.className = 'req-status-alert req-pending';
+      pageAlert.innerText = "❌ نیٹ ورک ایرر! انٹرنیٹ چیک کر کے دوبارہ کوشش کریں۔";
     });
   }
 
