@@ -33,7 +33,6 @@ jobs:
           resp.raise_for_status()
           src_img = Image.open(io.BytesIO(resp.content)).convert("RGBA")
 
-          # تصویر کو مربع (Square) بنائیں تاکہ آئیکن کہیں سے نہ کٹے
           w, h = src_img.size
           side = max(w, h)
           square_img = Image.new("RGBA", (side, side), (255, 255, 255, 255))
@@ -56,8 +55,16 @@ jobs:
           print("Custom Natural1 Pure Life logo applied successfully!")
           '
 
-      - name: Create Android USB WebView Project
+      - name: Create Android USB WebView Project (Auto Live Update + Offline)
+        env:
+          REPO_FULL: ${{ github.repository }}
+          BRANCH_NAME: ${{ github.ref_name }}
         run: |
+          OWNER=$(echo "$REPO_FULL" | cut -d'/' -f1)
+          REPO=$(echo "$REPO_FULL" | cut -d'/' -f2)
+          LIVE_PAGE_URL="https://${OWNER}.github.io/${REPO}/index.html"
+          echo "Configured Live Auto-Update URL: $LIVE_PAGE_URL"
+
           mkdir -p app/src/main/java/com/natural1/flowmeter
           mkdir -p app/src/main/assets
           mkdir -p app/src/main/res/xml
@@ -106,8 +113,8 @@ jobs:
                   applicationId "com.natural1.flowmeter"
                   minSdk 23
                   targetSdk 34
-                  versionCode 2
-                  versionName "1.1"
+                  versionCode 3
+                  versionName "1.2"
               }
               buildTypes {
                   release {
@@ -145,6 +152,7 @@ jobs:
           <?xml version="1.0" encoding="utf-8"?>
           <manifest xmlns:android="http://schemas.android.com/apk/res/android">
               <uses-permission android:name="android.permission.INTERNET" />
+              <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
               <uses-feature android:name="android.hardware.usb.host" android:required="false" />
               <application
                   android:label="@string/app_name"
@@ -172,7 +180,7 @@ jobs:
           </manifest>
           EOF
 
-          cat << 'EOF' > app/src/main/java/com/natural1/flowmeter/MainActivity.java
+          cat << EOF > app/src/main/java/com/natural1/flowmeter/MainActivity.java
           package com.natural1.flowmeter;
 
           import android.app.PendingIntent;
@@ -184,9 +192,13 @@ jobs:
           import android.hardware.usb.UsbDevice;
           import android.hardware.usb.UsbDeviceConnection;
           import android.hardware.usb.UsbManager;
+          import android.net.ConnectivityManager;
+          import android.net.NetworkInfo;
           import android.os.Build;
           import android.os.Bundle;
           import android.webkit.JavascriptInterface;
+          import android.webkit.WebResourceError;
+          import android.webkit.WebResourceRequest;
           import android.webkit.WebSettings;
           import android.webkit.WebView;
           import android.webkit.WebViewClient;
@@ -201,11 +213,15 @@ jobs:
 
           public class MainActivity extends AppCompatActivity implements SerialInputOutputManager.Listener {
               private static final String ACTION_USB_PERMISSION = "com.natural1.flowmeter.USB_PERMISSION";
+              private static final String REMOTE_URL = "${LIVE_PAGE_URL}";
+              private static final String LOCAL_ASSET_URL = "file:///android_asset/index.html";
+
               private WebView webView;
               private UsbSerialPort serialPort;
               private SerialInputOutputManager ioManager;
               private StringBuilder lineBuffer = new StringBuilder();
               private boolean isLandscape = false;
+              private boolean fallbackLoaded = false;
 
               private final BroadcastReceiver usbReceiver = new BroadcastReceiver() {
                   @Override
@@ -233,6 +249,17 @@ jobs:
                   }
               };
 
+              private boolean isOnline() {
+                  try {
+                      ConnectivityManager cm = (ConnectivityManager) getSystemService(Context.CONNECTIVITY_SERVICE);
+                      if (cm == null) return false;
+                      NetworkInfo info = cm.getActiveNetworkInfo();
+                      return info != null && info.isConnected();
+                  } catch (Throwable e) {
+                      return false;
+                  }
+              }
+
               @Override
               protected void onCreate(Bundle savedInstanceState) {
                   super.onCreate(savedInstanceState);
@@ -243,9 +270,37 @@ jobs:
                       WebSettings ws = webView.getSettings();
                       ws.setJavaScriptEnabled(true);
                       ws.setDomStorageEnabled(true);
-                      webView.setWebViewClient(new WebViewClient());
+                      ws.setDatabaseEnabled(true);
+                      ws.setAllowFileAccess(true);
+                      ws.setCacheMode(isOnline() ? WebSettings.LOAD_NO_CACHE : WebSettings.LOAD_CACHE_ELSE_NETWORK);
+
+                      webView.setWebViewClient(new WebViewClient() {
+                          @Override
+                          public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error) {
+                              if (request.isForMainFrame() && !fallbackLoaded) {
+                                  fallbackLoaded = true;
+                                  view.loadUrl(LOCAL_ASSET_URL);
+                              }
+                          }
+
+                          @Override
+                          public void onReceivedError(WebView view, int errorCode, String description, String failingUrl) {
+                              if (!fallbackLoaded) {
+                                  fallbackLoaded = true;
+                                  view.loadUrl(LOCAL_ASSET_URL);
+                              }
+                          }
+                      });
+
                       webView.addJavascriptInterface(new UsbJsBridge(), "AndroidUsb");
-                      webView.loadUrl("file:///android_asset/index.html");
+
+                      if (isOnline()) {
+                          webView.clearCache(true);
+                          webView.loadUrl(REMOTE_URL + "?v=" + System.currentTimeMillis());
+                      } else {
+                          fallbackLoaded = true;
+                          webView.loadUrl(LOCAL_ASSET_URL);
+                      }
 
                       IntentFilter filter = new IntentFilter(ACTION_USB_PERMISSION);
                       if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
@@ -318,7 +373,7 @@ jobs:
                           lineBuffer.delete(0, idx + 1);
                           if (!line.isEmpty()) {
                               runOnUiThread(() -> {
-                                  String escaped = line.replace("\\", "\\\\").replace("'", "\\'");
+                                  String escaped = line.replace("\\\\", "\\\\\\\\").replace("'", "\\\\'");
                                   webView.evaluateJavascript("if(window.onUsbDataReceived) window.onUsbDataReceived('" + escaped + "');", null);
                               });
                           }
@@ -357,6 +412,17 @@ jobs:
                           } else {
                               setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED);
                               isLandscape = false;
+                          }
+                      });
+                  }
+
+                  @JavascriptInterface
+                  public void reloadLatest() {
+                      runOnUiThread(() -> {
+                          if (isOnline()) {
+                              fallbackLoaded = false;
+                              webView.clearCache(true);
+                              webView.loadUrl(REMOTE_URL + "?v=" + System.currentTimeMillis());
                           }
                       });
                   }
