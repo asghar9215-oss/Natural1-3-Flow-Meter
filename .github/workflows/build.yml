@@ -55,7 +55,7 @@ jobs:
           print("Custom Natural1 Pure Life logo applied successfully!")
           '
 
-      - name: Create Android USB WebView Project (Auto Live Update + Offline)
+      - name: Create Android USB WebView Project (One-Time APK + Auto Live & Offline Sync)
         env:
           REPO_FULL: ${{ github.repository }}
           BRANCH_NAME: ${{ github.ref_name }}
@@ -113,8 +113,8 @@ jobs:
                   applicationId "com.natural1.flowmeter"
                   minSdk 23
                   targetSdk 34
-                  versionCode 3
-                  versionName "1.2"
+                  versionCode 4
+                  versionName "2.0"
               }
               buildTypes {
                   release {
@@ -188,6 +188,7 @@ jobs:
           import android.content.Context;
           import android.content.Intent;
           import android.content.IntentFilter;
+          import android.content.SharedPreferences;
           import android.content.pm.ActivityInfo;
           import android.hardware.usb.UsbDevice;
           import android.hardware.usb.UsbDeviceConnection;
@@ -207,6 +208,12 @@ jobs:
           import com.hoho.android.usbserial.driver.UsbSerialPort;
           import com.hoho.android.usbserial.driver.UsbSerialProber;
           import com.hoho.android.usbserial.util.SerialInputOutputManager;
+          import java.io.BufferedReader;
+          import java.io.File;
+          import java.io.FileOutputStream;
+          import java.io.InputStreamReader;
+          import java.net.HttpURLConnection;
+          import java.net.URL;
           import java.nio.charset.StandardCharsets;
           import java.util.List;
           import java.util.concurrent.Executors;
@@ -215,6 +222,7 @@ jobs:
               private static final String ACTION_USB_PERMISSION = "com.natural1.flowmeter.USB_PERMISSION";
               private static final String REMOTE_URL = "${LIVE_PAGE_URL}";
               private static final String LOCAL_ASSET_URL = "file:///android_asset/index.html";
+              private static final String PREFS_NAME = "Natural1OfflinePrefs";
 
               private WebView webView;
               private UsbSerialPort serialPort;
@@ -260,6 +268,42 @@ jobs:
                   }
               }
 
+              private String getOfflineUrl() {
+                  File cachedFile = new File(getFilesDir(), "cached_index.html");
+                  if (cachedFile.exists() && cachedFile.length() > 1000) {
+                      return "file://" + cachedFile.getAbsolutePath();
+                  }
+                  return LOCAL_ASSET_URL;
+              }
+
+              private void downloadLatestHtmlForOffline() {
+                  Executors.newSingleThreadExecutor().submit(() -> {
+                      try {
+                          if (!isOnline()) return;
+                          URL url = new URL(REMOTE_URL + "?t=" + System.currentTimeMillis());
+                          HttpURLConnection conn = (HttpURLConnection) url.openConnection();
+                          conn.setConnectTimeout(10000);
+                          conn.setReadTimeout(15000);
+                          if (conn.getResponseCode() == 200) {
+                              BufferedReader br = new BufferedReader(new InputStreamReader(conn.getInputStream(), StandardCharsets.UTF_8));
+                              StringBuilder sb = new StringBuilder();
+                              String line;
+                              while ((line = br.readLine()) != null) {
+                                  sb.append(line).append("\n");
+                              }
+                              br.close();
+                              String html = sb.toString();
+                              if (html.contains("<!DOCTYPE html>")) {
+                                  File cachedFile = new File(getFilesDir(), "cached_index.html");
+                                  FileOutputStream fos = new FileOutputStream(cachedFile);
+                                  fos.write(html.getBytes(StandardCharsets.UTF_8));
+                                  fos.close();
+                              }
+                          }
+                      } catch (Throwable ignored) {}
+                  });
+              }
+
               @Override
               protected void onCreate(Bundle savedInstanceState) {
                   super.onCreate(savedInstanceState);
@@ -272,14 +316,24 @@ jobs:
                       ws.setDomStorageEnabled(true);
                       ws.setDatabaseEnabled(true);
                       ws.setAllowFileAccess(true);
+                      ws.setAllowFileAccessFromFileURLs(true);
+                      ws.setAllowUniversalAccessFromFileURLs(true);
                       ws.setCacheMode(isOnline() ? WebSettings.LOAD_NO_CACHE : WebSettings.LOAD_CACHE_ELSE_NETWORK);
 
                       webView.setWebViewClient(new WebViewClient() {
                           @Override
+                          public void onPageFinished(WebView view, String url) {
+                              super.onPageFinished(view, url);
+                              if (url != null && url.startsWith("https://")) {
+                                  downloadLatestHtmlForOffline();
+                              }
+                          }
+
+                          @Override
                           public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error) {
                               if (request.isForMainFrame() && !fallbackLoaded) {
                                   fallbackLoaded = true;
-                                  view.loadUrl(LOCAL_ASSET_URL);
+                                  view.loadUrl(getOfflineUrl());
                               }
                           }
 
@@ -287,19 +341,21 @@ jobs:
                           public void onReceivedError(WebView view, int errorCode, String description, String failingUrl) {
                               if (!fallbackLoaded) {
                                   fallbackLoaded = true;
-                                  view.loadUrl(LOCAL_ASSET_URL);
+                                  view.loadUrl(getOfflineUrl());
                               }
                           }
                       });
 
-                      webView.addJavascriptInterface(new UsbJsBridge(), "AndroidUsb");
+                      UsbJsBridge bridge = new UsbJsBridge();
+                      webView.addJavascriptInterface(bridge, "AndroidUsb");
+                      webView.addJavascriptInterface(bridge, "AndroidStorage");
 
                       if (isOnline()) {
                           webView.clearCache(true);
                           webView.loadUrl(REMOTE_URL + "?v=" + System.currentTimeMillis());
                       } else {
                           fallbackLoaded = true;
-                          webView.loadUrl(LOCAL_ASSET_URL);
+                          webView.loadUrl(getOfflineUrl());
                       }
 
                       IntentFilter filter = new IntentFilter(ACTION_USB_PERMISSION);
@@ -387,6 +443,24 @@ jobs:
               public void onRunError(Exception e) {}
 
               public class UsbJsBridge {
+                  @JavascriptInterface
+                  public void saveData(String key, String value) {
+                      try {
+                          SharedPreferences sp = getSharedPreferences(PREFS_NAME, MODE_PRIVATE);
+                          sp.edit().putString(key, value).apply();
+                      } catch (Throwable ignored) {}
+                  }
+
+                  @JavascriptInterface
+                  public String loadData(String key) {
+                      try {
+                          SharedPreferences sp = getSharedPreferences(PREFS_NAME, MODE_PRIVATE);
+                          return sp.getString(key, "");
+                      } catch (Throwable ignored) {
+                          return "";
+                      }
+                  }
+
                   @JavascriptInterface
                   public void connect() {
                       runOnUiThread(() -> connectUsb());
