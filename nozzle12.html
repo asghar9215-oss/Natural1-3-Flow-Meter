@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Natural1 Pure Life - 12 Nozzle Water System (Manager Babar)</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(155deg, #022c22 0%, #064e3b 45%, #047857 100%);
+    margin: 0;
+    padding: 8px 8px 24px 8px;
+    min-height: 100vh;
+    color: #0f172a;
+  }
+
+  button {
+    transition: transform 0.1s ease, filter 0.1s ease;
+    font-family: inherit;
+  }
+  button:active {
+    transform: scale(0.97);
+    filter: brightness(0.93);
+  }
+
+  /* ==================== 1. پاسورڈ لاک اسکرین (PIN: 3122) ==================== */
+  .pin-lock-screen {
+    min-height: 94vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 12px;
+  }
+  .pin-card {
+    background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+    width: 100%;
+    max-width: 370px;
+    border-radius: 22px;
+    padding: 20px 18px;
+    text-align: center;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    border-top: 5px solid #059669;
+    border-bottom: 4px solid #0284c7;
+  }
+  .pin-title-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #064e3b, #047857);
+    color: #fde047;
+    padding: 5px 15px;
+    border-radius: 18px;
+    font-size: 13px;
+    font-weight: 900;
+    border: 1.5px solid #34d399;
+    margin-bottom: 12px;
+  }
+  .pin-heading { margin: 0 0 4px 0; font-size: 16px; font-weight: 900; color: #0f172a; }
+  .pin-sub { margin: 0 0 14px 0; font-size: 12px; font-weight: 700; color: #475569; }
+  .pin-dots-row { display: flex; justify-content: center; gap: 12px; margin-bottom: 10px; direction: ltr; }
+  .pin-dot-box {
+    width: 44px; height: 48px; border-radius: 12px; border: 2px solid #cbd5e1;
+    background: #e2e8f0; display: flex; justify-content: center; align-items: center;
+    font-size: 24px; font-weight: 900; color: #047857; transition: 0.15s;
+  }
+  .pin-dot-box.filled { border-color: #059669; background: #a7f3d0; transform: scale(1.04); }
+  .pin-dot-box.error { border-color: #dc2626; background: #fee2e2; color: #dc2626; }
+  .pin-error-msg { min-height: 18px; font-size: 12px; font-weight: 800; color: #dc2626; margin-bottom: 8px; }
+  .pin-keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; direction: ltr; margin-bottom: 10px; }
+  .key-btn {
+    background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 12px 0;
+    font-size: 20px; font-weight: 900; color: #0f172a; cursor: pointer;
+  }
+  .key-btn:active { background: #a7f3d0; border-color: #059669; }
+  .key-btn.clear-key { background: #fee2e2; border-color: #fca5a5; color: #b91c1c; font-size: 14px; }
+  .key-btn.back-key { background: #fef3c7; border-color: #fcd34d; color: #92400e; font-size: 16px; }
+  .pin-unlock-btn {
+    width: 100%; background: linear-gradient(135deg, #059669, #047857); color: #ffffff;
+    border: none; padding: 12px; border-radius: 12px; font-size: 14px; font-weight: 900; cursor: pointer;
+  }
+  @keyframes shakeCard {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-8px); }
+    40%, 80% { transform: translateX(8px); }
+  }
+  .shake { animation: shakeCard 0.35s; }
+
+  /* ==================== 2. مین کنٹینر ==================== */
+  #appWrapper { display: none; }
+
+  .container {
+    max-width: 640px;
+    margin: 0 auto;
+    background: #f8fafc;
+    border-radius: 22px;
+    padding: 10px;
+    min-height: 94vh;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+    border: 2px solid rgba(255, 255, 255, 0.9);
+  }
+
+  /* واپس 3 سینسر ایپ پر جانے کی پٹی */
+  .top-switch-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .btn-back-3sensor {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    color: #ffffff;
+    border: 1.5px solid #fef08a;
+    padding: 8px 13px;
+    border-radius: 11px;
+    font-size: 12.5px;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 3px 0 #92400e;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .manager-tag-pill {
+    background: #0f172a;
+    color: #fde047;
+    padding: 7px 11px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 900;
+  }
+
+  /* ہیرو ہیڈر */
+  .hero-header {
+    background: linear-gradient(135deg, #064e3b 0%, #047857 60%, #059669 100%);
+    border-radius: 15px;
+    padding: 10px 12px;
+    color: #ffffff;
+    margin-bottom: 9px;
+    border: 1.5px solid #34d399;
+  }
+  .hero-top-row {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 10.5px; font-weight: 800; color: #a7f3d0; margin-bottom: 5px; direction: ltr;
+  }
+  .hero-main-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+  .hero-title { font-size: 16px; font-weight: 900; color: #fde047; margin: 0; }
+  .hero-sub { font-size: 10.5px; font-weight: 800; color: #ecfdf5; margin-top: 2px; }
+  .header-controls { display: flex; align-items: center; gap: 5px; }
+  .btn-lock-box {
+    height: 30px; padding: 0 8px; border-radius: 8px; border: 1.5px solid #fca5a5;
+    background: #fee2e2; color: #b91c1c; font-size: 10.5px; font-weight: 900; cursor: pointer;
+  }
+  .btn-rotate-box {
+    width: 32px; height: 30px; border-radius: 8px; border: 1.5px solid #fde047;
+    background: rgba(255, 255, 255, 0.16); color: #fde047; font-size: 17px; font-weight: 900;
+    display: inline-flex; align-items: center; justify-content: center; cursor: pointer; padding: 0;
+  }
+  .status-pill {
+    font-size: 10px; font-weight: 900; padding: 4px 8px; border-radius: 999px;
+    background: linear-gradient(135deg, #e11d48, #be123c); color: #ffffff; white-space: nowrap;
+  }
+  .status-pill.live { background: linear-gradient(135deg, #0284c7, #0369a1); border: 1px solid #7dd3fc; }
+
+  /* 24 گھنٹے ٹائمر + کل خلاصہ */
+  .summary-strip-box {
+    background: #0f172a;
+    color: #ffffff;
+    border-radius: 13px;
+    padding: 9px 11px;
+    margin-bottom: 10px;
+    border: 1.5px solid #38bdf8;
+  }
+  .summary-top {
+    display: flex; justify-content: space-between; font-size: 11px; font-weight: 800;
+    color: #bae6fd; margin-bottom: 6px; border-bottom: 1px dashed #334155; padding-bottom: 5px;
+  }
+  .summary-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; text-align: center;
+  }
+  .sum-cell {
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 9px;
+    padding: 6px 4px;
+  }
+  .sum-lbl { font-size: 10px; color: #cbd5e1; font-weight: 800; }
+  .sum-val { font-size: 14px; font-weight: 900; color: #fde047; direction: ltr; margin-top: 2px; }
+
+  /* 12 نوزلز کا گرڈ */
+  .nozzles-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-bottom: 11px;
+  }
+  @media (min-width: 520px) {
+    .nozzles-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  .nozzle-card {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 8px 9px;
+    border: 2px solid #cbd5e1;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
+    cursor: pointer;
+    transition: transform 0.1s ease, border-color 0.15s;
+  }
+  .nozzle-card:active { transform: scale(0.97); }
+  .nozzle-card.active-flow {
+    border-color: #16a34a;
+    background: linear-gradient(180deg, #f0fdf4 0%, #dcfce7 100%);
+  }
+
+  .nz-head {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 5px;
+  }
+  .nz-badge {
+    background: linear-gradient(135deg, #047857, #059669);
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 900;
+    padding: 2px 8px;
+    border-radius: 7px;
+  }
+  .nz-status-dot {
+    font-size: 9.5px;
+    font-weight: 900;
+    color: #64748b;
+  }
+  .nozzle-card.active-flow .nz-status-dot { color: #15803d; }
+
+  .nz-liters {
+    font-size: 15.5px;
+    font-weight: 900;
+    color: #0369a1;
+    direction: ltr;
+    text-align: center;
+    margin: 3px 0;
+  }
+  .nz-sub-row {
+    display: flex; justify-content: space-between; font-size: 10px; font-weight: 800;
+    color: #334155; background: #f1f5f9; padding: 3px 6px; border-radius: 6px; direction: ltr;
+  }
+  .nz-today-line {
+    margin-top: 4px; font-size: 10px; font-weight: 900; color: #047857;
+    text-align: center; background: #ecfdf5; border-radius: 6px; padding: 2px 4px;
+  }
+
+  /* 24 گھنٹے روزانہ ہسٹری سیکشن */
+  .history-section-box {
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 14px;
+    padding: 9px 10px;
+    margin-bottom: 10px;
+  }
+  .sec-title {
+    font-size: 12.5px; font-weight: 900; color: #0f172a; margin-bottom: 7px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .strips-list {
+    display: flex; flex-direction: column; gap: 6px; max-height: 200px; overflow-y: auto;
+  }
+  .record-strip {
+    background: #f8fafc; border: 1.5px solid #cbd5e1; border-right: 4px solid #059669;
+    border-radius: 9px; padding: 7px 9px; cursor: pointer;
+    display: flex; justify-content: space-between; align-items: center; gap: 6px;
+  }
+  .strip-main { flex: 1; }
+  .strip-top { font-size: 12px; font-weight: 900; color: #0f172a; }
+  .strip-dt { font-size: 10px; font-weight: 800; color: #475569; direction: ltr; text-align: right; }
+  .strip-right {
+    background: #dcfce7; border: 1px solid #86efac; padding: 4px 8px;
+    border-radius: 8px; text-align: center; min-width: 82px;
+  }
+  .strip-money { font-size: 12px; font-weight: 900; color: #15803d; direction: ltr; display: block; }
+  .strip-hint { font-size: 9px; font-weight: 800; color: #047857; display: block; }
+  .empty-msg { text-align: center; font-size: 11px; color: #64748b; padding: 8px; font-weight: 700; }
+
+  /* ایکشن بٹنز */
+  .btn-sync-full {
+    width: 100%; padding: 12px; border: none; border-radius: 14px; font-size: 14.5px;
+    font-weight: 900; color: #ffffff; background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+    box-shadow: 0 4px 0 #0c4a6e; cursor: pointer;
+  }
+  .msg-line { text-align: center; font-size: 12px; font-weight: 900; margin-top: 7px; min-height: 16px; color: #15803d; }
+
+  /* رسید پوپ اپ */
+  .modal-overlay {
+    display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(15, 23, 42, 0.78); z-index: 9999;
+    justify-content: center; align-items: center; padding: 14px;
+  }
+  .modal-overlay.open { display: flex; }
+  .receipt-card {
+    background: #ffffff; width: 100%; max-width: 390px; border-radius: 18px;
+    padding: 18px; box-shadow: 0 15px 35px rgba(0,0,0,0.35); border-top: 6px solid #059669;
+  }
+  .receipt-header { text-align: center; border-bottom: 2px dashed #cbd5e1; padding-bottom: 10px; margin-bottom: 10px; }
+  .receipt-header h3 { margin: 0 0 3px 0; font-size: 17px; color: #0f172a; }
+  .receipt-header p { margin: 0; font-size: 11px; color: #64748b; font-weight: 800; }
+  .rec-row {
+    display: flex; justify-content: space-between; padding: 6px 0;
+    border-bottom: 1px dashed #e2e8f0; font-size: 13px; font-weight: 700;
+  }
+  .rec-val { font-weight: 900; direction: ltr; color: #0f172a; }
+  .rec-total-box {
+    background: #f0fdf4; border: 1.5px solid #86efac; border-radius: 10px;
+    padding: 10px; margin-top: 10px; display: flex; justify-content: space-between;
+    font-weight: 900; color: #15803d; font-size: 15px;
+  }
+  .rec-actions { display: flex; gap: 8px; margin-top: 12px; }
+  .rec-close-btn { flex: 1; background: #0f172a; color: white; border: none; padding: 11px; border-radius: 10px; font-weight: 800; cursor: pointer; }
+  .rec-print-btn { background: #0284c7; color: white; border: none; padding: 11px 16px; border-radius: 10px; font-weight: 800; cursor: pointer; }
+</style>
+</head>
+<body>
+
+<!-- ==================== 1. پاسورڈ لاک اسکرین (PIN: 3122) ==================== -->
+<div id="pinLockScreen" class="pin-lock-screen">
+  <div id="pinCardBox" class="pin-card">
+    <div class="pin-title-badge">💧 Natural1 Pure Life - 12 Nozzle System</div>
+    <h3 class="pin-heading">🔐 سیکیورٹی پاسورڈ</h3>
+    <p class="pin-sub">12 نوزل واٹر ایپ کھولنے کے لیے 4 ہندسوں کا پن درج کریں</p>
+
+    <div class="pin-dots-row">
+      <div class="pin-dot-box" id="pinSlot0"></div>
+      <div class="pin-dot-box" id="pinSlot1"></div>
+      <div class="pin-dot-box" id="pinSlot2"></div>
+      <div class="pin-dot-box" id="pinSlot3"></div>
+    </div>
+
+    <div id="pinErrorMsg" class="pin-error-msg"></div>
+
+    <div class="pin-keypad">
+      <button type="button" class="key-btn" onclick="pressPinDigit('1')">1</button>
+      <button type="button" class="key-btn" onclick="pressPinDigit('2')">2</button>
+      <button type="button" class="key-btn" onclick="pressPinDigit('3')">3</button>
+      <button type="button" class="key-btn" onclick="pressPinDigit('4')">4</button>
+      <button type="button" class="key-btn" onclick="pressPinDigit('5')">5</button>
+      <button type="button" class="key-btn" onclick="pressPinDigit('6')">6</button>
+      <button type="button" class="key-btn" onclick="pressPinDigit('7')">7</button>
+      <button type="button" class="key-btn" onclick="pressPinDigit('8')">8</button>
+      <button type="button" class="key-btn" onclick="pressPinDigit('9')">9</button>
+      <button type="button" class="key-btn clear-key" onclick="clearPinInput()">صاف</button>
+      <button type="button" class="key-btn" onclick="pressPinDigit('0')">0</button>
+      <button type="button" class="key-btn back-key" onclick="backspacePin()">⌫</button>
+    </div>
+
+    <button type="button" class="pin-unlock-btn" onclick="verifyPinCode()">🔓 ایپ ان لاک کریں</button>
+  </div>
+</div>
+
+<!-- ==================== 2. مین ایپ (12 نوزل واٹر سسٹم) ==================== -->
+<div id="appWrapper">
+  <div class="container">
+
+    <!-- واپس 3 فلو سینسر ایپ پر جانے والا ٹاپ بار -->
+    <div class="top-switch-bar">
+      <button type="button" class="btn-back-3sensor" onclick="goBackTo3SensorApp()">
+        <span>⬅ واپس 3 فلو سینسر ایپ</span>
+      </button>
+      <div class="manager-tag-pill">👤 مینیجر بابر ایپ (12 نوزل)</div>
+    </div>
+
+    <!-- ہیرو ہیڈر -->
+    <div class="hero-header">
+      <div class="hero-top-row">
+        <span id="liveClock">🕒 --:--:--</span>
+        <span id="liveDate">📅 --/--/----</span>
+      </div>
+      <div class="hero-main-row">
+        <div>
+          <h1 class="hero-title">💧 12 نوزل واٹر سسٹم</h1>
+          <div class="hero-sub">Natural1 Pure Life • لائیو نوزل مانیٹر اور 24 گھنٹے ہسٹری</div>
+        </div>
+        <div class="header-controls">
+          <div class="status-pill" id="connStatusPill">⏳ لوڈنگ</div>
+          <button type="button" class="btn-lock-box" onclick="lockAppScreen()">🔒 لاک</button>
+          <button type="button" class="btn-rotate-box" title="اسکرین گھمائیں" onclick="rotateScreenNow()">⛶</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 24 گھنٹے ٹائمر اور کل خلاصہ -->
+    <div class="summary-strip-box">
+      <div class="summary-top">
+        <span>🕛 رات 12 کلوزنگ باقی: <b id="midnightCountdown" style="color:#fde047;direction:ltr;">00:00:00</b></span>
+        <span id="lastUpdateText">آخری اپڈیٹ: --:--</span>
+      </div>
+      <div class="summary-grid">
+        <div class="sum-cell">
+          <div class="sum-lbl">کل 12 نوزل لیٹر</div>
+          <div class="sum-val" id="totAllLiters">0.00 L</div>
+        </div>
+        <div class="sum-cell">
+          <div class="sum-lbl">آج 24 گھنٹے لیٹر</div>
+          <div class="sum-val" id="totTodayLiters">0.00 L</div>
+        </div>
+        <div class="sum-cell">
+          <div class="sum-lbl">آج کل رقم</div>
+          <div class="sum-val" id="totTodayAmount">Rs. 0.00</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 12 نوزلز کا گرڈ (1 سے 12 تک) -->
+    <div id="nozzlesGrid" class="nozzles-grid"></div>
+
+    <!-- 24 گھنٹے روزانہ ہسٹری پٹیاں -->
+    <div class="history-section-box">
+      <div class="sec-title">
+        <span>📅 12 نوزل 24 گھنٹے روزانہ کلوزنگ ہسٹری</span>
+        <span id="histCountBadge" style="background:#0f172a;color:#fde047;padding:2px 8px;border-radius:10px;font-size:11px;">0</span>
+      </div>
+      <div id="dailyHistoryList" class="strips-list"></div>
+    </div>
+
+    <!-- سنک بٹن -->
+    <button type="button" class="btn-sync-full" onclick="fetchNozzle12Data(true)">🔄 ابھی تازہ ترین ڈیٹا لوڈ کریں</button>
+    <div class="msg-line" id="statusMsg"></div>
+  </div>
+</div>
+
+<!-- ==================== رسید پوپ اپ ==================== -->
+<div id="receiptModal" class="modal-overlay" onclick="closeReceiptModal(event)">
+  <div class="receipt-card" onclick="event.stopPropagation()">
+    <div class="receipt-header">
+      <h3 id="recTitle">🧾 نوزل تفصیل و رسید</h3>
+      <p>Natural1 Pure Life - 12 Nozzle Water System</p>
+    </div>
+    <div id="receiptBody"></div>
+    <div class="rec-actions">
+      <button type="button" class="rec-print-btn" onclick="window.print()">🖨️ پرنٹ</button>
+      <button type="button" class="rec-close-btn" onclick="forceCloseReceipt()">بند کریں</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ==================== 1. پاسورڈ لاک (PIN: 3122 - شیئرڈ سیشن) ====================
+  const CORRECT_PIN = '3122';
+  const SESSION_UNLOCK_KEY = 'natural1_app_unlocked';
+  let enteredPin = '';
+
+  function showUnlockedApp() {
+    document.getElementById('pinLockScreen').style.display = 'none';
+    document.getElementById('appWrapper').style.display = 'block';
+  }
+
+  if (sessionStorage.getItem(SESSION_UNLOCK_KEY) === 'true') {
+    showUnlockedApp();
+  }
+
+  function renderPinDots(isError = false) {
+    for (let i = 0; i < 4; i++) {
+      const slot = document.getElementById(`pinSlot${i}`);
+      slot.classList.remove('filled', 'error');
+      if (isError) {
+        slot.classList.add('error');
+        slot.innerText = enteredPin[i] ? '●' : '';
+      } else if (enteredPin[i]) {
+        slot.classList.add('filled');
+        slot.innerText = '●';
+      } else {
+        slot.innerText = '';
+      }
+    }
+  }
+
+  function pressPinDigit(digit) {
+    if (enteredPin.length >= 4) return;
+    document.getElementById('pinErrorMsg').innerText = '';
+    enteredPin += digit;
+    renderPinDots(false);
+    if (enteredPin.length === 4) setTimeout(verifyPinCode, 150);
+  }
+
+  function backspacePin() {
+    if (enteredPin.length === 0) return;
+    document.getElementById('pinErrorMsg').innerText = '';
+    enteredPin = enteredPin.slice(0, -1);
+    renderPinDots(false);
+  }
+
+  function clearPinInput() {
+    enteredPin = '';
+    document.getElementById('pinErrorMsg').innerText = '';
+    renderPinDots(false);
+  }
+
+  function verifyPinCode() {
+    if (enteredPin === CORRECT_PIN) {
+      sessionStorage.setItem(SESSION_UNLOCK_KEY, 'true');
+      showUnlockedApp();
+      enteredPin = '';
+      renderPinDots(false);
+    } else {
+      const card = document.getElementById('pinCardBox');
+      document.getElementById('pinErrorMsg').innerText = '❌ غلط پاسورڈ! دوبارہ کوشش کریں';
+      renderPinDots(true);
+      card.classList.remove('shake');
+      void card.offsetWidth;
+      card.classList.add('shake');
+      setTimeout(() => {
+        enteredPin = '';
+        renderPinDots(false);
+      }, 650);
+    }
+  }
+
+  function lockAppScreen() {
+    sessionStorage.removeItem(SESSION_UNLOCK_KEY);
+    enteredPin = '';
+    renderPinDots(false);
+    document.getElementById('pinErrorMsg').innerText = '';
+    document.getElementById('appWrapper').style.display = 'none';
+    document.getElementById('pinLockScreen').style.display = 'flex';
+  }
+
+  // واپس 3 فلو سینسر ایپ پر جانے والا فنکشن
+  function goBackTo3SensorApp() {
+    window.location.href = 'index.html';
+  }
+
+  function rotateScreenNow() {
+    if (window.AndroidUsb && typeof window.AndroidUsb.toggleOrientation === "function") {
+      window.AndroidUsb.toggleOrientation();
+      return;
+    }
+    if (screen.orientation && screen.orientation.lock) {
+      const next = screen.orientation.type.startsWith("portrait") ? "landscape" : "portrait";
+      screen.orientation.lock(next).catch(() => {});
+    }
+  }
+
+  // ==================== 2. 12 نوزلز اسٹیٹ اور Firebase کنکشن ====================
+  const FIREBASE_ROOT = "https://natural1-pure-life-default-rtdb.firebaseio.com";
+  const STORAGE_KEY_12 = "natural1_12nozzle_state_v1";
+
+  let state12 = {
+    rate: 1.5,
+    nozzles: Array.from({ length: 12 }, (_, i) => ({
+      id: i + 1,
+      name: `نوزل ${i + 1}`,
+      liters: 0,
+      pulses: 0,
+      rate: 1.5,
+      active: false
+    })),
+    daily24h: {
+      dayId: "",
+      dateStr: "",
+      baseLiters: Array(12).fill(null),
+      todayLiters: Array(12).fill(0)
+    },
+    history24h: []
+  };
+
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY_12));
+    if (saved) {
+      state12 = {
+        ...state12,
+        ...saved,
+        nozzles: Array.isArray(saved.nozzles) && saved.nozzles.length === 12 ? saved.nozzles : state12.nozzles,
+        daily24h: { ...state12.daily24h, ...(saved.daily24h || {}) },
+        history24h: Array.isArray(saved.history24h) ? saved.history24h : []
+      };
+    }
+  } catch (e) {}
+
+  function saveLocal12() {
+    try {
+      localStorage.setItem(STORAGE_KEY_12, JSON.stringify(state12));
+    } catch (e) {}
+  }
+
+  function getDayInfo(now = new Date()) {
+    const y = now.getFullYear();
+    const m = String(now.getMonth() + 1).padStart(2, '0');
+    const d = String(now.getDate()).padStart(2, '0');
+    const nextMid = new Date(y, now.getMonth(), now.getDate() + 1, 0, 0, 0, 0);
+    return {
+      dayId: `${y}-${m}-${d}`,
+      dateStr: `${d}/${m}/${y}`,
+      remMs: Math.max(0, nextMid.getTime() - now.getTime())
+    };
+  }
+
+  function formatDuration(ms) {
+    const sec = Math.max(0, Math.floor(ms / 1000));
+    const h = String(Math.floor(sec / 3600)).padStart(2, '0');
+    const m = String(Math.floor((sec % 3600) / 60)).padStart(2, '0');
+    const s = String(sec % 60).padStart(2, '0');
+    return `${h}:${m}:${s}`;
+  }
+
+  function updateClock12() {
+    const now = new Date();
+    const timeStr = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true });
+    const dayInfo = getDayInfo(now);
+
+    document.getElementById("liveClock").innerText = "🕒 " + timeStr;
+    document.getElementById("liveDate").innerText = "📅 " + dayInfo.dateStr;
+    document.getElementById("midnightCountdown").innerText = formatDuration(dayInfo.remMs);
+
+    check24hRollover12(dayInfo);
+  }
+  setInterval(updateClock12, 1000);
+
+  function check24hRollover12(dayInfo) {
+    const d24 = state12.daily24h;
+    if (!d24.dayId) {
+      d24.dayId = dayInfo.dayId;
+      d24.dateStr = dayInfo.dateStr;
+      d24.baseLiters = state12.nozzles.map(n => Number(n.liters || 0));
+      d24.todayLiters = Array(12).fill(0);
+      saveLocal12();
+      return;
+    }
+
+    if (d24.dayId !== dayInfo.dayId) {
+      const closedDate = d24.dateStr || dayInfo.dateStr;
+      let sumLit = 0;
+      let sumAmt = 0;
+      const breakdown = state12.nozzles.map((n, idx) => {
+        const lit = Number(d24.todayLiters[idx] || 0);
+        const rt = Number(n.rate || state12.rate || 1.5);
+        const amt = lit * rt;
+        sumLit += lit;
+        sumAmt += amt;
+        return { id: n.id, name: n.name, liters: Number(lit.toFixed(2)), amount: Number(amt.toFixed(2)) };
+      });
+
+      state12.history24h.unshift({
+        id: "nz12_" + Date.now(),
+        dateStr: closedDate,
+        timeStr: "12:00 AM",
+        totalLiters: Number(sumLit.toFixed(2)),
+        totalAmount: Number(sumAmt.toFixed(2)),
+        breakdown: breakdown
+      });
+
+      d24.dayId = dayInfo.dayId;
+      d24.dateStr = dayInfo.dateStr;
+      d24.baseLiters = state12.nozzles.map(n => Number(n.liters || 0));
+      d24.todayLiters = Array(12).fill(0);
+      saveLocal12();
+      renderNozzle12UI();
+    }
+  }
+
+  function renderNozzle12UI() {
+    const grid = document.getElementById("nozzlesGrid");
+    let totAllLiters = 0;
+    let totTodayLiters = 0;
+    let totTodayAmount = 0;
+
+    grid.innerHTML = state12.nozzles.map((nz, idx) => {
+      const lit = Number(nz.liters || 0);
+      const rt = Number(nz.rate || state12.rate || 1.5);
+      const amt = lit * rt;
+
+      if (state12.daily24h.baseLiters[idx] === null || lit < state12.daily24h.baseLiters[idx]) {
+        state12.daily24h.baseLiters[idx] = lit;
+      }
+      const todayLit = Math.max(0, lit - state12.daily24h.baseLiters[idx]);
+      state12.daily24h.todayLiters[idx] = todayLit;
+      const todayAmt = todayLit * rt;
+
+      totAllLiters += lit;
+      totTodayLiters += todayLit;
+      totTodayAmount += todayAmt;
+
+      return `
+        <div class="nozzle-card ${nz.active ? 'active-flow' : ''}" onclick="openNozzleDetailReceipt(${idx})">
+          <div class="nz-head">
+            <span class="nz-badge">نوزل #${nz.id}</span>
+            <span class="nz-status-dot">${nz.active ? '🟢 جاری' : '⚪ تیار'}</span>
+          </div>
+          <div class="nz-liters">${lit.toFixed(2)} L</div>
+          <div class="nz-sub-row">
+            <span>Rs.${rt.toFixed(2)}</span>
+            <span>Rs.${amt.toFixed(2)}</span>
+          </div>
+          <div class="nz-today-line">آج 24h: <b style="direction:ltr;">${todayLit.toFixed(2)} L</b> (Rs.${todayAmt.toFixed(0)})</div>
+        </div>
+      `;
+    }).join('');
+
+    document.getElementById("totAllLiters").innerText = totAllLiters.toFixed(2) + " L";
+    document.getElementById("totTodayLiters").innerText = totTodayLiters.toFixed(2) + " L";
+    document.getElementById("totTodayAmount").innerText = "Rs. " + totTodayAmount.toFixed(2);
+
+    // 24 گھنٹے روزانہ ہسٹری پٹیاں
+    const histList = document.getElementById("dailyHistoryList");
+    document.getElementById("histCountBadge").innerText = state12.history24h.length;
+    if (state12.history24h.length === 0) {
+      histList.innerHTML = `<div class="empty-msg">ابھی کوئی 24 گھنٹے کا مکمل دن محفوظ نہیں ہوا۔ رات 12 بجے خودکار محفوظ ہوگا۔</div>`;
+    } else {
+      histList.innerHTML = state12.history24h.map((item, idx) => `
+        <div class="record-strip" onclick="openDaily12Receipt(${idx})">
+          <div class="strip-main">
+            <div class="strip-top">💧 کل 12 نوزل: <b>${Number(item.totalLiters).toFixed(2)} L</b></div>
+            <div class="strip-dt">📅 ${item.dateStr} &nbsp; 🕛 ${item.timeStr}</div>
+          </div>
+          <div class="strip-right">
+            <span class="strip-money">Rs. ${Number(item.totalAmount).toFixed(2)}</span>
+            <span class="strip-hint">🧾 رسید دیکھیں</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    saveLocal12();
+  }
+
+  function openNozzleDetailReceipt(idx) {
+    const nz = state12.nozzles[idx];
+    if (!nz) return;
+    const lit = Number(nz.liters || 0);
+    const rt = Number(nz.rate || state12.rate || 1.5);
+    const todayLit = Number(state12.daily24h.todayLiters[idx] || 0);
+
+    document.getElementById("recTitle").innerText = `🧾 نوزل نمبر ${nz.id} تفصیلی رسید`;
+    document.getElementById("receiptBody").innerHTML = `
+      <div class="rec-row"><span>نوزل نمبر:</span><span class="rec-val">Nozzle #${nz.id}</span></div>
+      <div class="rec-row"><span>کل لیٹر (Total):</span><span class="rec-val">${lit.toFixed(2)} L</span></div>
+      <div class="rec-row"><span>کل پلسز (Pulses):</span><span class="rec-val">${nz.pulses || 0}</span></div>
+      <div class="rec-row"><span>فی لیٹر ریٹ:</span><span class="rec-val">Rs. ${rt.toFixed(2)}</span></div>
+      <div class="rec-row"><span>آج 24 گھنٹے لیٹر:</span><span class="rec-val">${todayLit.toFixed(2)} L</span></div>
+      <div class="rec-row"><span>آج 24 گھنٹے رقم:</span><span class="rec-val">Rs. ${(todayLit * rt).toFixed(2)}</span></div>
+      <div class="rec-total-box">
+        <span>کل رقم (Total Amount):</span>
+        <span style="direction:ltr;">Rs. ${(lit * rt).toFixed(2)}</span>
+      </div>
+    `;
+    document.getElementById("receiptModal").classList.add("open");
+  }
+
+  function openDaily12Receipt(idx) {
+    const item = state12.history24h[idx];
+    if (!item) return;
+
+    const rowsHtml = (item.breakdown || []).map(b => `
+      <div class="rec-row"><span>نوزل #${b.id}:</span><span class="rec-val">${b.liters.toFixed(2)} L (Rs. ${b.amount.toFixed(2)})</span></div>
+    `).join('');
+
+    document.getElementById("recTitle").innerText = "🧾 12 نوزل 24 گھنٹے کلوزنگ رسید";
+    document.getElementById("receiptBody").innerHTML = `
+      <div class="rec-row"><span>تاریخ:</span><span class="rec-val">${item.dateStr}</span></div>
+      <div class="rec-row"><span>کلوزنگ وقت:</span><span class="rec-val">${item.timeStr}</span></div>
+      ${rowsHtml}
+      <div class="rec-total-box">
+        <span>کل 12 نوزل رقم:</span>
+        <span style="direction:ltr;">Rs. ${Number(item.totalAmount).toFixed(2)}</span>
+      </div>
+    `;
+    document.getElementById("receiptModal").classList.add("open");
+  }
+
+  function closeReceiptModal(e) {
+    if (e.target.id === 'receiptModal') forceCloseReceipt();
+  }
+  function forceCloseReceipt() {
+    document.getElementById("receiptModal").classList.remove("open");
+  }
+
+  // Firebase سے 12 نوزلز کا ڈیٹا لوڈ کرنا
+  async function fetchNozzle12Data(isManual = false) {
+    const pill = document.getElementById("connStatusPill");
+    const msgEl = document.getElementById("statusMsg");
+
+    if (!navigator.onLine) {
+      pill.classList.remove("live");
+      pill.innerText = "📴 آف لائن";
+      return;
+    }
+
+    if (isManual) {
+      msgEl.style.color = "#0369a1";
+      msgEl.innerText = "🔄 سرور سے تازہ ڈیٹا لوڈ کیا جا رہا ہے...";
+    }
+
+    try {
+      const res = await fetch(FIREBASE_ROOT + ".json?t=" + Date.now());
+      const rootData = await res.json();
+      if (!rootData) return;
+
+      const globalRate = (rootData.waterSystem && rootData.waterSystem.settings && rootData.waterSystem.settings.ratePerLiter !== undefined)
+        ? Number(rootData.waterSystem.settings.ratePerLiter)
+        : (rootData.settings && rootData.settings.ratePerLiter !== undefined ? Number(rootData.settings.ratePerLiter) : state12.rate);
+
+      state12.rate = globalRate;
+
+      // اگر Firebase میں nozzles یا nozzleSystem نوڈ موجود ہو تو وہاں سے 12 نوزلز پڑھیں
+      const nzSource = rootData.nozzles || (rootData.nozzleSystem && rootData.nozzleSystem.nozzles) || (rootData.waterSystem && rootData.waterSystem.nozzles) || null;
+
+      if (nzSource) {
+        for (let i = 0; i < 12; i++) {
+          const item = nzSource[i] || nzSource[`nozzle${i + 1}`] || nzSource[`n${i + 1}`] || null;
+          if (item) {
+            state12.nozzles[i].liters = Number(item.liters ?? item.L ?? state12.nozzles[i].liters);
+            state12.nozzles[i].pulses = Number(item.pulses ?? item.P ?? state12.nozzles[i].pulses);
+            state12.nozzles[i].rate = Number(item.rate ?? globalRate);
+            state12.nozzles[i].active = Boolean(item.active || item.flowing || false);
+          } else {
+            state12.nozzles[i].rate = globalRate;
+          }
+        }
+      } else {
+        state12.nozzles.forEach(n => { n.rate = globalRate; });
+      }
+
+      pill.classList.add("live");
+      pill.innerText = "☁️ آن لائن";
+      const nowTime = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      document.getElementById("lastUpdateText").innerText = "آخری اپڈیٹ: " + nowTime;
+
+      renderNozzle12UI();
+
+      if (isManual) {
+        msgEl.style.color = "#15803d";
+        msgEl.innerText = "✅ تازہ ترین ڈیٹا کامیابی سے لوڈ ہو گیا!";
+      }
+    } catch (e) {
+      pill.classList.remove("live");
+      pill.innerText = "📴 آف لائن";
+    }
+  }
+
+  // ابتدائی لوڈنگ
+  updateClock12();
+  renderNozzle12UI();
+  fetchNozzle12Data(false);
+  setInterval(() => fetchNozzle12Data(false), 5000);
+</script>
+</body>
+</html>
