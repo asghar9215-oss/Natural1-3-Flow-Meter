@@ -578,10 +578,11 @@
   .highlight-val { font-size: 15px; font-weight: 900; color: #0284c7; direction: ltr; }
   .highlight-money { font-size: 16px; font-weight: 900; color: #16a34a; direction: ltr; }
   .total-liter-row { background: #f0fdf4; padding: 8px; border-radius: 7px; margin-top: 6px; display: flex; justify-content: space-between; font-weight: 900; font-size: 13px; color: #15803d; }
-  .send-req-btn { width: 100%; background: #16a34a; color: white; border: none; padding: 12px; font-size: 14px; font-weight: 800; border-radius: 10px; cursor: pointer; }
+  .send-req-btn { width: 100%; background: #16a34a; color: white; border: none; padding: 12px; font-size: 14px; font-weight: 800; border-radius: 10px; cursor: pointer; transition: background 0.2s; }
   .send-req-btn:disabled { background: #94a3b8; cursor: not-allowed; }
-  .req-status-alert { margin-bottom: 6px; padding: 6px; border-radius: 8px; font-size: 11.5px; font-weight: bold; text-align: center; display: none; }
+  .req-status-alert { margin-top: 8px; margin-bottom: 6px; padding: 8px; border-radius: 8px; font-size: 12px; font-weight: bold; text-align: center; display: none; }
   .req-pending { background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; display: block; }
+  .req-success { background: #dcfce7; color: #15803d; border: 1px solid #22c55e; display: block; }
 </style>
 </head>
 <body>
@@ -591,9 +592,9 @@
   <div id="pinCardBox" class="pin-card">
     <div class="pin-title-badge">💧 مینیجر بابر ایپ 12 نوزل واٹر</div>
     <div class="pin-logos">
-      <img src="https://i.ibb.co/0RNnDYdB/85c170a0-43a4-4e18-ba88-c6c39cdf8e3c-1-all-13501.jpg" alt="Logo" class="pin-logo-sm">
-      <img src="https://i.ibb.co/NdCZgBjM/85c170a0-43a4-4e18-ba88-c6c39cdf8e3c-1-all-13867.jpg" alt="Main Logo" class="pin-logo-lg">
-      <img src="https://i.ibb.co/Qj77DTbD/136711.jpg" alt="Logo" class="pin-logo-sm">
+      <img src="https://i.ibb.co/0RNnDYdB/85c170a0-43a4-4e18-ba88-c6c39cdf8e3c-1-all-13501.jpg" alt="Logo" class="pin-logo-sm" onerror="this.style.display='none'">
+      <img src="https://i.ibb.co/NdCZgBjM/85c170a0-43a4-4e18-ba88-c6c39cdf8e3c-1-all-13867.jpg" alt="Main Logo" class="pin-logo-lg" onerror="this.style.display='none'">
+      <img src="https://i.ibb.co/Qj77DTbD/136711.jpg" alt="Logo" class="pin-logo-sm" onerror="this.style.display='none'">
     </div>
     <h3 class="pin-heading">🔐 سیکیورٹی پاسورڈ</h3>
     <p class="pin-sub">ایپ کھولنے کے لیے 4 ہندسوں کا پن درج کریں</p>
@@ -637,9 +638,9 @@
     <div class="top-logos-row">
       <div class="dt-box" id="liveTime">--:--:--</div>
       <div class="logos-center">
-        <img src="https://i.ibb.co/0RNnDYdB/85c170a0-43a4-4e18-ba88-c6c39cdf8e3c-1-all-13501.jpg" alt="Logo" class="logo-small">
-        <img src="https://i.ibb.co/NdCZgBjM/85c170a0-43a4-4e18-ba88-c6c39cdf8e3c-1-all-13867.jpg" alt="Main Logo" class="logo-main">
-        <img src="https://i.ibb.co/Qj77DTbD/136711.jpg" alt="Logo" class="logo-small">
+        <img src="https://i.ibb.co/0RNnDYdB/85c170a0-43a4-4e18-ba88-c6c39cdf8e3c-1-all-13501.jpg" alt="Logo" class="logo-small" onerror="this.style.display='none'">
+        <img src="https://i.ibb.co/NdCZgBjM/85c170a0-43a4-4e18-ba88-c6c39cdf8e3c-1-all-13867.jpg" alt="Main Logo" class="logo-main" onerror="this.style.display='none'">
+        <img src="https://i.ibb.co/Qj77DTbD/136711.jpg" alt="Logo" class="logo-small" onerror="this.style.display='none'">
       </div>
       <div class="dt-box" id="liveDate">--/--/----</div>
     </div>
@@ -745,7 +746,7 @@
       </div>
     </div>
 
-    <button class="req-open-btn" onclick="openCloseRequestPage()">🔒 ڈیٹا کلوز ریکویسٹ</button>
+    <button type="button" class="req-open-btn" onclick="openCloseRequestPage()">🔒 ڈیٹا کلوز ریکویسٹ</button>
     <div id="mainPendingNotice" class="req-status-alert"></div>
 
     <div class="history-accordion-wrap">
@@ -774,7 +775,7 @@
   <div id="closeRequestPage" class="page">
     <div class="req-header-bar">
       <h3>📋 بیلنس کلوزنگ ریکویسٹ</h3>
-      <button class="back-btn" onclick="backToMainDashboard()">⬅ واپس</button>
+      <button type="button" class="back-btn" onclick="backToMainDashboard()">⬅ واپس</button>
     </div>
 
     <div class="summary-box">
@@ -801,7 +802,7 @@
       </div>
     </div>
 
-    <button id="sendReqBtn" class="send-req-btn" onclick="submitCloseRequestToAdmin()">📤 ایڈمن کو بیلنس کلوز ریکویسٹ بھیجیں</button>
+    <button type="button" id="sendReqBtn" class="send-req-btn" onclick="submitCloseRequestToAdmin()">📤 ایڈمن کو بیلنس کلوز ریکویسٹ بھیجیں</button>
     <div id="reqPageAlert" class="req-status-alert"></div>
   </div>
 </div>
@@ -815,8 +816,8 @@
     </div>
     <div id="receiptBody"></div>
     <div class="rec-actions">
-      <button class="rec-print-btn" onclick="window.print()">🖨️ پرنٹ</button>
-      <button class="rec-close-btn" onclick="forceCloseReceipt()">بند کریں</button>
+      <button type="button" class="rec-print-btn" onclick="window.print()">🖨️ پرنٹ</button>
+      <button type="button" class="rec-close-btn" onclick="forceCloseReceipt()">بند کریں</button>
     </div>
   </div>
 </div>
@@ -924,6 +925,7 @@
   });
 
   // ==================== Firebase کنفیگ اور 4-مرحلہ وار پاتھس ====================
+  const FIREBASE_BASE = "https://natural1-pure-life-default-rtdb.firebaseio.com";
   const BOTTLE_PATH = '/afuma_water/machine_01/bottles_48h_log';
   const SHIFT_24H_PATH = '/afuma_water/machine_01/shift_24h_pipeline';
   const BOTTLE_RATE_PATH = '/afuma_water/settings/ratePerLiter';
@@ -935,7 +937,7 @@
   const firebaseConfig = {
     apiKey: "AIzaSyBGRG9bq50l7iJScFE4GDJY_YLIiqrl9-s",
     authDomain: "natural1-pure-life.firebaseapp.com",
-    databaseURL: "https://natural1-pure-life-default-rtdb.firebaseio.com",
+    databaseURL: FIREBASE_BASE,
     projectId: "natural1-pure-life",
     storageBucket: "natural1-pure-life.firebasestorage.app",
     messagingSenderId: "854703482351",
@@ -1079,11 +1081,13 @@
       pageAlert.className = 'req-status-alert req-pending';
       pageAlert.innerText = msg;
       sendBtn.disabled = true;
+      sendBtn.style.background = '#94a3b8';
       sendBtn.innerText = '⏳ ریکویسٹ بھیجی جا چکی ہے';
-    } else {
+    } else if (sendBtn.dataset.confirmed !== "yes") {
       mainNotice.style.display = 'none';
       pageAlert.style.display = 'none';
       sendBtn.disabled = false;
+      sendBtn.style.background = '#16a34a';
       sendBtn.innerText = '📤 ایڈمن کو بیلنس کلوز ریکویسٹ بھیجیں';
     }
   });
@@ -1329,6 +1333,16 @@
   }
 
   function submitCloseRequestToAdmin() {
+    const pageAlert = document.getElementById('reqPageAlert');
+    const mainNotice = document.getElementById('mainPendingNotice');
+    const sendBtn = document.getElementById('sendReqBtn');
+
+    if (!navigator.onLine) {
+      pageAlert.className = 'req-status-alert req-pending';
+      pageAlert.innerText = "⚠️ انٹرنیٹ بند ہے! ریکویسٹ بھیجنے کے لیے انٹرنیٹ آن کریں۔";
+      return;
+    }
+
     const n = getPipelineNumbers();
     const liters500 = n.bal500 * 0.5;
     const liters1500 = n.bal1500 * 1.5;
@@ -1336,13 +1350,29 @@
     const bottleAmount = totalBottleLiters * (savedBottleRate || 0);
 
     if (totalBottleLiters <= 0) {
-      alert("بیلنس والے خانوں میں کلوز کرنے کے لیے ابھی کوئی بوتل موجود نہیں ہے!");
+      pageAlert.className = 'req-status-alert req-pending';
+      pageAlert.innerText = "⚠️ بیلنس والے خانوں میں کلوز کرنے کے لیے ابھی کوئی بوتل موجود نہیں ہے!";
       return;
     }
 
-    if (!confirm("کیا آپ موجودہ بیلنس کلوز کرنے کی ریکویسٹ ایڈمن کو بھیجنا چاہتے ہیں؟")) {
+    if (sendBtn.dataset.confirmed !== "yes") {
+      sendBtn.dataset.confirmed = "yes";
+      sendBtn.style.background = "#ea580c";
+      sendBtn.innerText = "⚠️ تصدیق کے لیے دوبارہ دبائیں (Confirm Send)";
+      setTimeout(() => {
+        if (sendBtn.dataset.confirmed === "yes") {
+          sendBtn.dataset.confirmed = "no";
+          sendBtn.style.background = "#16a34a";
+          sendBtn.innerText = "📤 ایڈمن کو بیلنس کلوز ریکویسٹ بھیجیں";
+        }
+      }, 4500);
       return;
     }
+
+    sendBtn.dataset.confirmed = "no";
+    sendBtn.disabled = true;
+    sendBtn.style.background = "#94a3b8";
+    sendBtn.innerText = "⏳ ریکویسٹ بھیجی جا رہی ہے...";
 
     const pk = getPKDateTime();
     const timeStr = pk.date + ' ' + pk.time;
@@ -1360,11 +1390,25 @@
       bottleAmount: bottleAmount.toFixed(2)
     };
 
+    const url1 = `${FIREBASE_BASE}${CLOSE_REQ_PATH}.json`;
+    const url2 = `${FIREBASE_BASE}${CLOSE_REQ_BACKUP_PATH}.json`;
+
     Promise.all([
-      db.ref(CLOSE_REQ_PATH).set(payload),
-      db.ref(CLOSE_REQ_BACKUP_PATH).set(payload)
+      fetch(url1, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }),
+      fetch(url2, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
     ]).then(() => {
-      alert("✅ بیلنس کلوز ریکویسٹ ایڈمن کو بھیج دی گئی ہے!");
+      const msg = `✅ بیلنس کلوز ریکویسٹ ایڈمن کو بھیج دی گئی ہے! (${timeStr})`;
+      pageAlert.className = 'req-status-alert req-success';
+      pageAlert.innerText = msg;
+      mainNotice.className = 'req-status-alert req-pending';
+      mainNotice.innerText = `⏳ بیلنس کلوزنگ ریکویسٹ بھیجی جا چکی ہے (${timeStr})`;
+      sendBtn.innerText = "⏳ ریکویسٹ بھیجی جا چکی ہے";
+    }).catch(() => {
+      sendBtn.disabled = false;
+      sendBtn.style.background = "#16a34a";
+      sendBtn.innerText = "📤 ایڈمن کو بیلنس کلوز ریکویسٹ بھیجیں";
+      pageAlert.className = 'req-status-alert req-pending';
+      pageAlert.innerText = "❌ نیٹ ورک ایرر! انٹرنیٹ چیک کر کے دوبارہ کوشش کریں۔";
     });
   }
 </script>
