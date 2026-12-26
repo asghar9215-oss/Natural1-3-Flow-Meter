@@ -281,9 +281,9 @@
     width: 100%;
     background: linear-gradient(135deg, #15803d, #16a34a);
     color: #ffffff;
-    padding: 9px 12px;
+    padding: 8px 11px;
     border-radius: 9px;
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 800;
     margin-bottom: 5px;
     display: flex;
@@ -351,9 +351,24 @@
     font-weight: 800;
   }
 
+  /* بیلنس رقم پٹی */
+  .balance-money-strip {
+    background: #ffffff;
+    border: 1.5px solid #0ea5e9;
+    border-radius: 8px;
+    padding: 5px 10px;
+    margin-bottom: 7px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    font-weight: 900;
+    color: #0369a1;
+  }
+
   .timer-strip-box {
-    background: #f3e8ff;
-    border: 1px solid #c084fc;
+    background: #ffedd5;
+    border: 1px solid #fb923c;
     border-radius: 8px;
     padding: 3px 6px;
     margin-bottom: 5px;
@@ -363,13 +378,13 @@
   }
   .timer-pill {
     background: #ffffff;
-    border: 1px solid #d8b4fe;
+    border: 1px solid #fdba74;
     padding: 2px 5px;
     border-radius: 6px;
     text-align: center;
     font-size: 9.5px;
     font-weight: 800;
-    color: #581c87;
+    color: #9a3412;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -378,7 +393,7 @@
   .timer-pill span {
     font-size: 11px;
     font-weight: 900;
-    color: #4c1d95;
+    color: #c2410c;
     direction: ltr;
   }
 
@@ -387,7 +402,7 @@
     background: linear-gradient(135deg, #dc2626, #b91c1c);
     color: white;
     border: none;
-    padding: 9px 12px;
+    padding: 10px 12px;
     font-size: 13px;
     font-weight: 800;
     border-radius: 9px;
@@ -409,7 +424,7 @@
     background: linear-gradient(135deg, #1e293b, #334155);
     color: #ffffff;
     border: none;
-    padding: 9px 12px;
+    padding: 10px 12px;
     border-radius: 9px;
     font-size: 13px;
     font-weight: 800;
@@ -630,12 +645,13 @@
     </div>
   </div>
 
-  <!-- ==================== پیج 1: مین ڈیش بورڈ ==================== -->
+  <!-- ==================== پیج 1: مین ڈیش بورڈ (8 خانے / 4 سیکشنز) ==================== -->
   <div id="mainDashboardPage" class="page active">
 
+    <!-- 1. سب سے اوپر — سبز سیکشن: کل جمع شدہ ریکارڈ (لائف ٹائم) -->
     <div class="section-bar">
       <div class="bar-right-group">
-        <span>📊 کل جمع شدہ ریکارڈ</span>
+        <span>📊 کل جمع شدہ ریکارڈ (لائف ٹائم)</span>
         <div id="statusBadge" class="status-badge offline">
           <span class="dot"></span>
           <span id="statusText">آف لائن</span>
@@ -656,69 +672,76 @@
       </div>
     </div>
 
+    <!-- 2. نیلا سیکشن: موجودہ بیلنس (کلوزنگ حساب) -->
     <div class="section-bar blue-bar">
-      <span>🧴 موجودہ بیلنس (کلوزنگ)</span>
+      <span>🧴 موجودہ بیلنس (کلوزنگ حساب)</span>
       <span style="direction:ltr;">ریٹ: <span id="topBottleRate">0</span> Rs/L</span>
     </div>
     <div class="cards-grid">
       <div class="stat-card blue-card">
         <div class="stat-title">بیلنس 500 ml</div>
-        <div class="stat-value" id="tot500">0</div>
-        <div class="sub-pulse">لیٹر: <span id="lit500">0 L</span></div>
+        <div class="stat-value" id="bal500">0</div>
+        <div class="sub-pulse">لیٹر: <span id="balLit500">0 L</span></div>
       </div>
       <div class="stat-card blue-card">
         <div class="stat-title">بیلنس 1500 ml</div>
-        <div class="stat-value" id="tot1500">0</div>
-        <div class="sub-pulse">لیٹر: <span id="lit1500">0 L</span></div>
+        <div class="stat-value" id="bal1500">0</div>
+        <div class="sub-pulse">لیٹر: <span id="balLit1500">0 L</span></div>
+      </div>
+    </div>
+    <div class="balance-money-strip">
+      <span>کل بیلنس: <b id="totAll">0</b> بوتل (<b id="totBottleLitersDisp">0 L</b>)</span>
+      <span style="color:#15803d; direction:ltr;">بیلنس رقم: <b id="totBottleAmtDisp">0.00 Rs</b></span>
+    </div>
+
+    <!-- 3. جامنی سیکشن: پچھلے 24 گھنٹے کا ریکارڈ (کل) -->
+    <div class="section-bar purple-bar">
+      <span>⏮️ پچھلے 24 گھنٹے کا ریکارڈ (کل)</span>
+      <span id="prev24hDateLabel" style="direction:ltr;">گزشتہ 24 گھنٹے</span>
+    </div>
+    <div class="cards-grid">
+      <div class="stat-card purple-card">
+        <div class="stat-title">پچھلے 24h — 500 ml</div>
+        <div class="stat-value" id="prev24_500">0</div>
+        <div class="sub-pulse">لیٹر: <span id="prev24_Lit500">0 L</span></div>
+      </div>
+      <div class="stat-card purple-card">
+        <div class="stat-title">پچھلے 24h — 1500 ml</div>
+        <div class="stat-value" id="prev24_1500">0</div>
+        <div class="sub-pulse">لیٹر: <span id="prev24_Lit1500">0 L</span></div>
       </div>
     </div>
 
-    <div class="section-bar purple-bar">
-      <span>⏱️ آج کی 24 گھنٹے پروڈکشن</span>
+    <!-- 4. سب سے نیچے — نارنجی سیکشن: آج کی لائیو بوتلیں (رات 12 بجے تک 24 گھنٹے) -->
+    <div class="section-bar orange-bar">
+      <div class="bar-right-group">
+        <span class="live-pulse-dot"></span>
+        <span>📡 آج کی لائیو بوتلیں (24 گھنٹے)</span>
+      </div>
       <span id="currentDayLabel" style="direction:ltr;">--/--/----</span>
     </div>
 
     <div class="timer-strip-box">
       <div class="timer-pill">
-        <span>⏳ کلوز ہوئے وقت:</span>
+        <span>⏳ 24h چلتے ہوئے:</span>
         <span id="elapsedSinceClose">00:00:00</span>
       </div>
       <div class="timer-pill">
-        <span>🕛 رات 12 تک باقی:</span>
+        <span>🕛 زیرو و شفٹ باقی:</span>
         <span id="remainingToMidnight">00:00:00</span>
       </div>
     </div>
 
     <div class="cards-grid">
-      <div class="stat-card purple-card">
-        <div class="stat-title">آج 500 ml</div>
-        <div class="stat-value" id="shift500">0</div>
-        <div class="sub-pulse">لیٹر: <span id="shiftLit500">0 L</span></div>
-      </div>
-      <div class="stat-card purple-card">
-        <div class="stat-title">آج 1500 ml</div>
-        <div class="stat-value" id="shift1500">0</div>
-        <div class="sub-pulse">لیٹر: <span id="shiftLit1500">0 L</span></div>
-      </div>
-    </div>
-
-    <div class="section-bar orange-bar">
-      <div class="bar-right-group">
-        <span class="live-pulse-dot"></span>
-        <span>📡 لائیو بوتل (تازہ بیچ)</span>
-      </div>
-      <span id="liveLastSyncTime" style="font-size:11px; direction:ltr;">تازہ بیچ</span>
-    </div>
-    <div class="cards-grid">
       <div class="stat-card orange-card">
-        <div class="stat-title">لائیو 500 ml</div>
-        <div class="stat-value" id="liveBatch500">0</div>
-        <div class="sub-pulse">لیٹر: <span id="liveBatchLit500">0 L</span></div>
+        <div class="stat-title">لائیو 500 ml (آج)</div>
+        <div class="stat-value" id="liveToday500">0</div>
+        <div class="sub-pulse">لیٹر: <span id="liveTodayLit500">0 L</span></div>
       </div>
       <div class="stat-card orange-card">
-        <div class="stat-title">لائیو 1500 ml</div>
-        <div class="stat-value" id="liveBatch1500">0</div>
-        <div class="sub-pulse">لیٹر: <span id="liveBatchLit1500">0 L</span></div>
+        <div class="stat-title">لائیو 1500 ml (آج)</div>
+        <div class="stat-value" id="liveToday1500">0</div>
+        <div class="sub-pulse">لیٹر: <span id="liveTodayLit1500">0 L</span></div>
       </div>
     </div>
 
@@ -747,25 +770,25 @@
 
   </div>
 
-  <!-- ==================== پیج 2: کلوز ریکویسٹ خلاصہ ==================== -->
+  <!-- ==================== پیج 2: کلوز ریکویسٹ خلاصہ (صرف موجودہ بیلنس) ==================== -->
   <div id="closeRequestPage" class="page">
     <div class="req-header-bar">
-      <h3>📋 کلوزنگ ریکویسٹ</h3>
+      <h3>📋 بیلنس کلوزنگ ریکویسٹ</h3>
       <button class="back-btn" onclick="backToMainDashboard()">⬅ واپس</button>
     </div>
 
     <div class="summary-box">
-      <h4>🧴 موجودہ بیلنس تفصیل</h4>
+      <h4>🧴 موجودہ بیلنس تفصیل (جو کلوز ہو گا)</h4>
       <div class="sum-line">
-        <span>500 ml (<span id="reqCount500">0</span> × 0.5 L):</span>
+        <span>بیلنس 500 ml (<span id="reqCount500">0</span> × 0.5 L):</span>
         <span class="highlight-val" id="reqLiters500">0.0 L</span>
       </div>
       <div class="sum-line">
-        <span>1500 ml (<span id="reqCount1500">0</span> × 1.5 L):</span>
+        <span>بیلنس 1500 ml (<span id="reqCount1500">0</span> × 1.5 L):</span>
         <span class="highlight-val" id="reqLiters1500">0.0 L</span>
       </div>
       <div class="sum-line">
-        <span>کل لیٹر:</span>
+        <span>کل بیلنس لیٹر:</span>
         <span class="highlight-val" id="reqTotalBottleLiters">0.0 L</span>
       </div>
       <div class="sum-line">
@@ -773,12 +796,12 @@
         <span class="highlight-val" id="reqBottleRate">0 Rs</span>
       </div>
       <div class="total-liter-row">
-        <span>کل رقم (PKR):</span>
+        <span>کل بیلنس رقم (PKR):</span>
         <span class="highlight-money" id="reqBottleAmount">0.00 Rs</span>
       </div>
     </div>
 
-    <button id="sendReqBtn" class="send-req-btn" onclick="submitCloseRequestToAdmin()">📤 ایڈمن کو ریکویسٹ بھیجیں</button>
+    <button id="sendReqBtn" class="send-req-btn" onclick="submitCloseRequestToAdmin()">📤 ایڈمن کو بیلنس کلوز ریکویسٹ بھیجیں</button>
     <div id="reqPageAlert" class="req-status-alert"></div>
   </div>
 </div>
@@ -900,12 +923,14 @@
     }
   });
 
+  // ==================== Firebase کنفیگ اور 4-مرحلہ وار پاتھس ====================
   const BOTTLE_PATH = '/afuma_water/machine_01/bottles_48h_log';
+  const SHIFT_24H_PATH = '/afuma_water/machine_01/shift_24h_pipeline';
   const BOTTLE_RATE_PATH = '/afuma_water/settings/ratePerLiter';
-  const CLOSE_REQ_PATH = '/waterSystem/closeRequest';
   const CUMULATIVE_PATH = '/afuma_water/machine_01/cumulative_24h_totals';
-  const DAILY_TRACKER_PATH = '/afuma_water/machine_01/current_24h_tracker';
   const HISTORY_24H_PATH = '/afuma_water/machine_01/history_24h';
+  const CLOSE_REQ_PATH = '/waterSystem/closeRequest';
+  const CLOSE_REQ_BACKUP_PATH = '/afuma_water/closeRequest';
 
   const firebaseConfig = {
     apiKey: "AIzaSyBGRG9bq50l7iJScFE4GDJY_YLIiqrl9-s",
@@ -921,16 +946,12 @@
   const db = firebase.database();
 
   let savedBottleRate = 0;
-  let t500 = 0;
-  let t1500 = 0;
-  let liveBatch500 = 0;
-  let liveBatch1500 = 0;
+  let rawEspTotals = { t500: 0, t1500: 0 };
+  let cumTotals = { total500: 0, total1500: 0 };
+  let shiftState = null;
   let dbConnected = false;
-
-  let cumState = null;
-  let dailyState = null;
   let historyItems = [];
-  let isProcessingRollover = false;
+  let isShiftingRollover = false;
 
   function toggleHistoryPanel() {
     const btn = document.getElementById('historyToggleBtn');
@@ -946,21 +967,22 @@
     }
   }
 
-  function getCurrent24hDay(now = new Date()) {
-    const year = now.getFullYear();
-    const month = String(now.getMonth() + 1).padStart(2, '0');
-    const day = String(now.getDate()).padStart(2, '0');
-    const dateStr = `${day}/${month}/${year}`;
-    const dayId = `${year}-${month}-${day}`;
-
-    const startOfDay = new Date(year, now.getMonth(), now.getDate(), 0, 0, 0, 0);
-    const nextMidnight = new Date(year, now.getMonth(), now.getDate() + 1, 0, 0, 0, 0);
-
+  function getPKDateTime() {
+    const now = new Date();
+    const timeStr = now.toLocaleTimeString('en-US', {
+      hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true, timeZone: 'Asia/Karachi'
+    });
+    const dateStr = now.toLocaleDateString('en-GB', {
+      day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'Asia/Karachi'
+    });
+    const startOfDay = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0, 0);
+    const nextMid = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 0, 0);
     return {
-      dayId,
-      dateStr,
+      date: dateStr,
+      time: timeStr,
+      ms: now.getTime(),
       startMs: startOfDay.getTime(),
-      endMs: nextMidnight.getTime()
+      remMs: Math.max(0, nextMid.getTime() - now.getTime())
     };
   }
 
@@ -973,23 +995,13 @@
   }
 
   function updateClock() {
-    const now = new Date();
-    document.getElementById('liveTime').innerText = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-    document.getElementById('liveDate').innerText = now.toLocaleDateString('en-GB');
+    const pk = getPKDateTime();
+    document.getElementById('liveTime').innerText = pk.time;
+    document.getElementById('liveDate').innerText = pk.date;
+    document.getElementById('currentDayLabel').innerText = pk.date;
 
-    const dayInfo = getCurrent24hDay(now);
-    document.getElementById('currentDayLabel').innerText = dayInfo.dateStr;
-
-    const lastCloseMs = (dailyState && dailyState.lastClosedAtMs) ? dailyState.lastClosedAtMs : dayInfo.startMs;
-    const elapsedMs = Math.max(0, now.getTime() - lastCloseMs);
-    document.getElementById('elapsedSinceClose').innerText = formatDuration(elapsedMs);
-
-    const remMs = Math.max(0, dayInfo.endMs - now.getTime());
-    document.getElementById('remainingToMidnight').innerText = formatDuration(remMs);
-
-    if (dailyState && dailyState.dayId && dailyState.dayId !== dayInfo.dayId && !isProcessingRollover) {
-      syncCumulativeAnd24hDay();
-    }
+    document.getElementById('elapsedSinceClose').innerText = formatDuration(Math.max(0, pk.ms - pk.startMs));
+    document.getElementById('remainingToMidnight').innerText = formatDuration(pk.remMs);
   }
   setInterval(updateClock, 1000);
   updateClock();
@@ -1013,32 +1025,26 @@
   setInterval(updateConnectionBadge, 2000);
 
   db.ref(BOTTLE_PATH).on('value', (snap) => {
-    const data = snap.val();
-    t500 = data && data.total_500ml ? Number(data.total_500ml) : 0;
-    t1500 = data && data.total_1500ml ? Number(data.total_1500ml) : 0;
+    const data = snap.val() || {};
+    rawEspTotals = {
+      t500: Number(data.total_500ml || 0),
+      t1500: Number(data.total_1500ml || 0)
+    };
+    reconcile24hPipeline();
+  });
 
-    liveBatch500 = data && data.transferred_500ml !== undefined ? Number(data.transferred_500ml) : 0;
-    liveBatch1500 = data && data.transferred_1500ml !== undefined ? Number(data.transferred_1500ml) : 0;
-
-    if (data && (liveBatch500 > 0 || liveBatch1500 > 0)) {
-      const nowTime = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
-      document.getElementById('liveLastSyncTime').innerText = `اپڈیٹ: ${nowTime}`;
-    }
-
-    updateAllDisplays();
-    syncCumulativeAnd24hDay();
+  db.ref(SHIFT_24H_PATH).on('value', (snap) => {
+    shiftState = snap.val();
+    reconcile24hPipeline();
   });
 
   db.ref(CUMULATIVE_PATH).on('value', (snap) => {
-    cumState = snap.val() || null;
+    const val = snap.val() || {};
+    cumTotals = {
+      total500: Number(val.total500 || 0),
+      total1500: Number(val.total1500 || 0)
+    };
     updateAllDisplays();
-    syncCumulativeAnd24hDay();
-  });
-
-  db.ref(DAILY_TRACKER_PATH).on('value', (snap) => {
-    dailyState = snap.val() || null;
-    updateAllDisplays();
-    syncCumulativeAnd24hDay();
   });
 
   db.ref(HISTORY_24H_PATH).on('value', (snap) => {
@@ -1067,7 +1073,7 @@
     const sendBtn = document.getElementById('sendReqBtn');
 
     if (req && req.status === 'pending') {
-      const msg = `⏳ کلوزنگ ریکویسٹ بھیجی جا چکی ہے (${req.requestedAt})`;
+      const msg = `⏳ بیلنس کلوزنگ ریکویسٹ بھیجی جا چکی ہے (${req.requestedAt})`;
       mainNotice.className = 'req-status-alert req-pending';
       mainNotice.innerText = msg;
       pageAlert.className = 'req-status-alert req-pending';
@@ -1078,144 +1084,173 @@
       mainNotice.style.display = 'none';
       pageAlert.style.display = 'none';
       sendBtn.disabled = false;
-      sendBtn.innerText = '📤 ایڈمن کو ریکویسٹ بھیجیں';
+      sendBtn.innerText = '📤 ایڈمن کو بیلنس کلوز ریکویسٹ بھیجیں';
     }
   });
 
-  async function syncCumulativeAnd24hDay() {
-    if (!dbConnected || isProcessingRollover) return;
-    const now = new Date();
-    const dayInfo = getCurrent24hDay(now);
+  // رات 12 بجے 24 گھنٹے آٹو شفٹ (ایڈمن پینل کے ساتھ ہم آہنگ)
+  async function reconcile24hPipeline() {
+    if (!dbConnected || isShiftingRollover) return;
+    const pk = getPKDateTime();
+    const todayStr = pk.date;
 
-    if (!cumState) {
-      await db.ref(CUMULATIVE_PATH).set({
-        total500: 0,
-        total1500: 0,
-        lastRaw500: t500,
-        lastRaw1500: t1500
-      });
+    if (!shiftState) {
+      isShiftingRollover = true;
+      const initObj = {
+        activeDateStr: todayStr,
+        baseline500: rawEspTotals.t500,
+        baseline1500: rawEspTotals.t1500,
+        prev24h500: 0,
+        prev24h1500: 0,
+        prev24hDateStr: "گزشتہ 24 گھنٹے",
+        balance500: rawEspTotals.t500,
+        balance1500: rawEspTotals.t1500
+      };
+      await db.ref(SHIFT_24H_PATH).set(initObj);
+      shiftState = initObj;
+      isShiftingRollover = false;
+      updateAllDisplays();
       return;
     }
 
-    if (!dailyState || !dailyState.dayId) {
-      await db.ref(DAILY_TRACKER_PATH).set({
-        dayId: dayInfo.dayId,
-        dateStr: dayInfo.dateStr,
-        lastClosedAtMs: dayInfo.startMs,
-        count500: 0,
-        count1500: 0
+    if (rawEspTotals.t500 < (shiftState.baseline500 || 0) || rawEspTotals.t1500 < (shiftState.baseline1500 || 0)) {
+      isShiftingRollover = true;
+      await db.ref(SHIFT_24H_PATH).update({
+        baseline500: rawEspTotals.t500,
+        baseline1500: rawEspTotals.t1500
       });
+      isShiftingRollover = false;
       return;
     }
 
-    const prevRaw500 = Number(cumState.lastRaw500 || 0);
-    const prevRaw1500 = Number(cumState.lastRaw1500 || 0);
-    const delta500 = t500 >= prevRaw500 ? (t500 - prevRaw500) : t500;
-    const delta1500 = t1500 >= prevRaw1500 ? (t1500 - prevRaw1500) : t1500;
-
-    if (dailyState.dayId !== dayInfo.dayId) {
-      isProcessingRollover = true;
+    if (shiftState.activeDateStr && shiftState.activeDateStr !== todayStr) {
+      isShiftingRollover = true;
       try {
-        const d500 = Number(dailyState.count500 || 0);
-        const d1500 = Number(dailyState.count1500 || 0);
-        const lit500 = d500 * 0.5;
-        const lit1500 = d1500 * 1.5;
-        const totLit = lit500 + lit1500;
-        const amt = totLit * savedBottleRate;
+        const finishedToday500 = Math.max(0, rawEspTotals.t500 - Number(shiftState.baseline500 || 0));
+        const finishedToday1500 = Math.max(0, rawEspTotals.t1500 - Number(shiftState.baseline1500 || 0));
 
-        await db.ref(`${HISTORY_24H_PATH}/${dailyState.dayId}`).set({
-          dayId: dailyState.dayId,
-          dateStr: dailyState.dateStr || dayInfo.dateStr,
+        const oldPrev500 = Number(shiftState.prev24h500 || 0);
+        const oldPrev1500 = Number(shiftState.prev24h1500 || 0);
+
+        const newBalance500 = Number(shiftState.balance500 || 0) + oldPrev500;
+        const newBalance1500 = Number(shiftState.balance1500 || 0) + oldPrev1500;
+
+        const finLiters = (finishedToday500 * 0.5) + (finishedToday1500 * 1.5);
+        const finAmt = finLiters * (savedBottleRate || 0);
+        const histKey = shiftState.activeDateStr.replace(/\//g, '-');
+
+        await db.ref(`${HISTORY_24H_PATH}/${histKey}`).set({
+          dayId: histKey,
+          dateStr: shiftState.activeDateStr,
           timeStr: '12:00 AM',
-          durationLabel: '24 گھنٹے',
-          count500: d500,
-          count1500: d1500,
-          liters500: Number(lit500.toFixed(2)),
-          liters1500: Number(lit1500.toFixed(2)),
-          totalLiters: Number(totLit.toFixed(2)),
-          ratePerLiter: savedBottleRate,
-          totalAmount: Number(amt.toFixed(2)),
+          count500: finishedToday500,
+          count1500: finishedToday1500,
+          liters500: Number((finishedToday500 * 0.5).toFixed(1)),
+          liters1500: Number((finishedToday1500 * 1.5).toFixed(1)),
+          totalLiters: Number(finLiters.toFixed(1)),
+          ratePerLiter: savedBottleRate || 0,
+          totalAmount: Number(finAmt.toFixed(2)),
           closedTimestamp: Date.now()
         });
 
-        await db.ref(CUMULATIVE_PATH).set({
-          total500: Number(cumState.total500 || 0) + d500,
-          total1500: Number(cumState.total1500 || 0) + d1500,
-          lastRaw500: t500,
-          lastRaw1500: t1500
-        });
-
-        await db.ref(DAILY_TRACKER_PATH).set({
-          dayId: dayInfo.dayId,
-          dateStr: dayInfo.dateStr,
-          lastClosedAtMs: dayInfo.startMs,
-          count500: delta500,
-          count1500: delta1500
-        });
+        const updatedPipeline = {
+          activeDateStr: todayStr,
+          baseline500: rawEspTotals.t500,
+          baseline1500: rawEspTotals.t1500,
+          prev24h500: finishedToday500,
+          prev24h1500: finishedToday1500,
+          prev24hDateStr: shiftState.activeDateStr,
+          balance500: newBalance500,
+          balance1500: newBalance1500
+        };
+        await db.ref(SHIFT_24H_PATH).set(updatedPipeline);
+        shiftState = updatedPipeline;
       } finally {
-        isProcessingRollover = false;
+        isShiftingRollover = false;
       }
-      return;
     }
 
-    if (delta500 > 0 || delta1500 > 0 || t500 !== prevRaw500 || t1500 !== prevRaw1500) {
-      await db.ref(CUMULATIVE_PATH).update({
-        lastRaw500: t500,
-        lastRaw1500: t1500
-      });
+    updateAllDisplays();
+  }
 
-      await db.ref(DAILY_TRACKER_PATH).update({
-        count500: Number(dailyState.count500 || 0) + delta500,
-        count1500: Number(dailyState.count1500 || 0) + delta1500
-      });
-    }
+  setInterval(reconcile24hPipeline, 10000);
+
+  function getPipelineNumbers() {
+    const st = shiftState || {
+      baseline500: 0, baseline1500: 0,
+      prev24h500: 0, prev24h1500: 0, prev24hDateStr: "گزشتہ 24 گھنٹے",
+      balance500: 0, balance1500: 0
+    };
+
+    const live500 = Math.max(0, rawEspTotals.t500 - Number(st.baseline500 || 0));
+    const live1500 = Math.max(0, rawEspTotals.t1500 - Number(st.baseline1500 || 0));
+
+    const prev500 = Number(st.prev24h500 || 0);
+    const prev1500 = Number(st.prev24h1500 || 0);
+
+    const bal500 = Number(st.balance500 || 0);
+    const bal1500 = Number(st.balance1500 || 0);
+
+    return {
+      live500, live1500,
+      prev500, prev1500, prevDateLabel: st.prev24hDateStr || "گزشتہ 24 گھنٹے",
+      bal500, bal1500
+    };
   }
 
   function fmtL(val) {
-    return Number.isInteger(val) ? `${val} L` : `${val.toFixed(2)} L`;
+    return Number.isInteger(val) ? `${val} L` : `${val.toFixed(1)} L`;
   }
 
   function updateAllDisplays() {
-    const c500 = cumState ? Number(cumState.total500 || 0) : 0;
-    const c1500 = cumState ? Number(cumState.total1500 || 0) : 0;
-    const cLit500 = c500 * 0.5;
-    const cLit1500 = c1500 * 1.5;
-    document.getElementById('cumTot500').innerText = c500;
-    document.getElementById('cumTot1500').innerText = c1500;
-    document.getElementById('cumLit500').innerText = fmtL(cLit500);
-    document.getElementById('cumLit1500').innerText = fmtL(cLit1500);
-    document.getElementById('grandTotalLiters').innerText = fmtL(cLit500 + cLit1500);
+    const n = getPipelineNumbers();
+    const bRate = savedBottleRate || 0;
 
-    const liters500 = t500 * 0.5;
-    const liters1500 = t1500 * 1.5;
-    const totalBottleLiters = liters500 + liters1500;
-    const bottleAmount = totalBottleLiters * savedBottleRate;
+    // 1. کل جمع شدہ ریکارڈ (لائف ٹائم)
+    const gLit500 = cumTotals.total500 * 0.5;
+    const gLit1500 = cumTotals.total1500 * 1.5;
+    document.getElementById('cumTot500').innerText = cumTotals.total500;
+    document.getElementById('cumTot1500').innerText = cumTotals.total1500;
+    document.getElementById('cumLit500').innerText = fmtL(gLit500);
+    document.getElementById('cumLit1500').innerText = fmtL(gLit1500);
+    document.getElementById('grandTotalLiters').innerText = fmtL(gLit500 + gLit1500);
 
-    document.getElementById('tot500').innerText = t500;
-    document.getElementById('tot1500').innerText = t1500;
-    document.getElementById('lit500').innerText = fmtL(liters500);
-    document.getElementById('lit1500').innerText = fmtL(liters1500);
-    document.getElementById('topBottleRate').innerText = savedBottleRate;
+    // 2. موجودہ بیلنس (کلوزنگ حساب)
+    const balLit500 = n.bal500 * 0.5;
+    const balLit1500 = n.bal1500 * 1.5;
+    const balTotLiters = balLit500 + balLit1500;
+    const balTotAmt = balTotLiters * bRate;
 
-    const d500 = dailyState ? Number(dailyState.count500 || 0) : 0;
-    const d1500 = dailyState ? Number(dailyState.count1500 || 0) : 0;
-    document.getElementById('shift500').innerText = d500;
-    document.getElementById('shift1500').innerText = d1500;
-    document.getElementById('shiftLit500').innerText = fmtL(d500 * 0.5);
-    document.getElementById('shiftLit1500').innerText = fmtL(d1500 * 1.5);
+    document.getElementById('bal500').innerText = n.bal500;
+    document.getElementById('bal1500').innerText = n.bal1500;
+    document.getElementById('balLit500').innerText = fmtL(balLit500);
+    document.getElementById('balLit1500').innerText = fmtL(balLit1500);
+    document.getElementById('topBottleRate').innerText = bRate;
+    document.getElementById('totAll').innerText = n.bal500 + n.bal1500;
+    document.getElementById('totBottleLitersDisp').innerText = fmtL(balTotLiters);
+    document.getElementById('totBottleAmtDisp').innerText = `${balTotAmt.toFixed(2)} Rs`;
 
-    document.getElementById('liveBatch500').innerText = liveBatch500;
-    document.getElementById('liveBatch1500').innerText = liveBatch1500;
-    document.getElementById('liveBatchLit500').innerText = fmtL(liveBatch500 * 0.5);
-    document.getElementById('liveBatchLit1500').innerText = fmtL(liveBatch1500 * 1.5);
+    // 3. پچھلے 24 گھنٹے کا ریکارڈ (کل)
+    document.getElementById('prev24hDateLabel').innerText = n.prevDateLabel;
+    document.getElementById('prev24_500').innerText = n.prev500;
+    document.getElementById('prev24_1500').innerText = n.prev1500;
+    document.getElementById('prev24_Lit500').innerText = fmtL(n.prev500 * 0.5);
+    document.getElementById('prev24_Lit1500').innerText = fmtL(n.prev1500 * 1.5);
 
-    document.getElementById('reqCount500').innerText = t500;
-    document.getElementById('reqLiters500').innerText = fmtL(liters500);
-    document.getElementById('reqCount1500').innerText = t1500;
-    document.getElementById('reqLiters1500').innerText = fmtL(liters1500);
-    document.getElementById('reqTotalBottleLiters').innerText = fmtL(totalBottleLiters);
-    document.getElementById('reqBottleRate').innerText = `${savedBottleRate} Rs`;
-    document.getElementById('reqBottleAmount').innerText = `${bottleAmount.toFixed(2)} Rs`;
+    // 4. آج کی لائیو بوتلیں (24 گھنٹے)
+    document.getElementById('liveToday500').innerText = n.live500;
+    document.getElementById('liveToday1500').innerText = n.live1500;
+    document.getElementById('liveTodayLit500').innerText = fmtL(n.live500 * 0.5);
+    document.getElementById('liveTodayLit1500').innerText = fmtL(n.live1500 * 1.5);
+
+    // پیج 2: کلوز ریکویسٹ خلاصہ (صرف بیلنس کا حساب)
+    document.getElementById('reqCount500').innerText = n.bal500;
+    document.getElementById('reqLiters500').innerText = fmtL(balLit500);
+    document.getElementById('reqCount1500').innerText = n.bal1500;
+    document.getElementById('reqLiters1500').innerText = fmtL(balLit1500);
+    document.getElementById('reqTotalBottleLiters').innerText = fmtL(balTotLiters);
+    document.getElementById('reqBottleRate').innerText = `${bRate} Rs`;
+    document.getElementById('reqBottleAmount').innerText = `${balTotAmt.toFixed(2)} Rs`;
   }
 
   function renderHistoryList() {
@@ -1235,7 +1270,7 @@
       <div class="history-strip" onclick="openReceiptById('${item.id}')">
         <div>
           <div class="strip-counts">500ml: <b>${item.count500}</b> &nbsp;|&nbsp; 1500ml: <b>${item.count1500}</b></div>
-          <div class="strip-dt">📅 ${item.dateStr} &nbsp; 🕛 ${item.timeStr}</div>
+          <div class="strip-dt">📅 ${item.dateStr} &nbsp; 🕛 ${item.timeStr || '12:00 AM'}</div>
         </div>
         <div class="strip-left">
           <span class="strip-liters">${fmtL(Number(item.totalLiters || 0))}</span>
@@ -1259,7 +1294,7 @@
 
     document.getElementById('receiptBody').innerHTML = `
       <div class="rec-row"><span>تاریخ:</span><span class="rec-val">${item.dateStr}</span></div>
-      <div class="rec-row"><span>کلوز وقت:</span><span class="rec-val">${item.timeStr}</span></div>
+      <div class="rec-row"><span>کلوز وقت:</span><span class="rec-val">${item.timeStr || '12:00 AM'}</span></div>
       <div class="rec-row"><span>500 ml بوتل:</span><span class="rec-val">${item.count500} (${fmtL(Number(item.liters500 || 0))})</span></div>
       <div class="rec-row"><span>1500 ml بوتل:</span><span class="rec-val">${item.count1500} (${fmtL(Number(item.liters1500 || 0))})</span></div>
       <div class="rec-row"><span>کل لیٹر:</span><span class="rec-val">${fmtL(Number(item.totalLiters || 0))}</span></div>
@@ -1294,36 +1329,42 @@
   }
 
   function submitCloseRequestToAdmin() {
-    const liters500 = t500 * 0.5;
-    const liters1500 = t1500 * 1.5;
+    const n = getPipelineNumbers();
+    const liters500 = n.bal500 * 0.5;
+    const liters1500 = n.bal1500 * 1.5;
     const totalBottleLiters = liters500 + liters1500;
-    const bottleAmount = totalBottleLiters * savedBottleRate;
+    const bottleAmount = totalBottleLiters * (savedBottleRate || 0);
 
     if (totalBottleLiters <= 0) {
-      alert("ابھی کوئی بوتل ڈیٹا موجود نہیں ہے!");
+      alert("بیلنس والے خانوں میں کلوز کرنے کے لیے ابھی کوئی بوتل موجود نہیں ہے!");
       return;
     }
 
-    if (!confirm("کیا آپ کلوزنگ ریکویسٹ ایڈمن کو بھیجنا چاہتے ہیں؟")) {
+    if (!confirm("کیا آپ موجودہ بیلنس کلوز کرنے کی ریکویسٹ ایڈمن کو بھیجنا چاہتے ہیں؟")) {
       return;
     }
 
-    const now = new Date();
-    const timeStr = now.toLocaleDateString('en-GB') + ' ' + now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    const pk = getPKDateTime();
+    const timeStr = pk.date + ' ' + pk.time;
 
-    db.ref(CLOSE_REQ_PATH).set({
+    const payload = {
       status: 'pending',
       requestedAt: timeStr,
       timestamp: Date.now(),
-      count500: t500,
-      liters500: liters500.toFixed(2),
-      count1500: t1500,
-      liters1500: liters1500.toFixed(2),
-      totalBottleLiters: totalBottleLiters.toFixed(2),
-      bottleRate: savedBottleRate,
+      count500: n.bal500,
+      liters500: liters500.toFixed(1),
+      count1500: n.bal1500,
+      liters1500: liters1500.toFixed(1),
+      totalBottleLiters: totalBottleLiters.toFixed(1),
+      bottleRate: savedBottleRate || 0,
       bottleAmount: bottleAmount.toFixed(2)
-    }).then(() => {
-      alert("✅ ریکویسٹ ایڈمن کو بھیج دی گئی ہے!");
+    };
+
+    Promise.all([
+      db.ref(CLOSE_REQ_PATH).set(payload),
+      db.ref(CLOSE_REQ_BACKUP_PATH).set(payload)
+    ]).then(() => {
+      alert("✅ بیلنس کلوز ریکویسٹ ایڈمن کو بھیج دی گئی ہے!");
     });
   }
 </script>
