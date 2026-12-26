@@ -174,7 +174,6 @@
   /* ==================== مین ایپ کنٹینر ==================== */
   #appWrapper { display: none; }
 
-  /* سب سے اوپر برانڈنگ کارڈ */
   .top-brand-bar {
     background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
     padding: 5px 8px 6px 8px;
@@ -263,7 +262,6 @@
     background: #fff;
   }
 
-  /* آن لائن / آف لائن بیج */
   .status-badge {
     padding: 2px 7px;
     border-radius: 14px;
@@ -279,7 +277,6 @@
   .online .dot { background: #16a34a; }
   .offline .dot { background: #dc2626; }
 
-  /* تمام پٹیوں کا ایک جیسا سائز */
   .section-bar {
     width: 100%;
     background: linear-gradient(135deg, #15803d, #16a34a);
@@ -303,7 +300,6 @@
     gap: 6px;
   }
 
-  /* کارڈز گرڈ */
   .cards-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 6px; }
   .stat-card {
     padding: 5px 6px;
@@ -355,7 +351,6 @@
     font-weight: 800;
   }
 
-  /* 24 گھنٹے ٹائمر پٹی */
   .timer-strip-box {
     background: #f3e8ff;
     border: 1px solid #c084fc;
@@ -387,7 +382,6 @@
     direction: ltr;
   }
 
-  /* کلوز ریکویسٹ بٹن پٹی */
   .req-open-btn {
     width: 100%;
     background: linear-gradient(135deg, #dc2626, #b91c1c);
@@ -406,10 +400,9 @@
     gap: 6px;
   }
 
-  /* ہسٹری کلک بٹن پٹی */
   .history-accordion-wrap {
     width: 100%;
-    margin-bottom: 6px;
+    margin-bottom: 8px;
   }
   .history-toggle-btn {
     width: 100%;
@@ -503,154 +496,6 @@
   .strip-tap-hint { font-size: 9px; font-weight: 800; color: #4338ca; display: block; }
   .empty-history { text-align: center; padding: 8px; color: #64748b; font-size: 11px; font-weight: 700; }
 
-  /* ==================== نیا فیچر: سب سے نیچے 12 نوزلز پٹی (دائیں 6، بائیں 6 + 500ml / 1500ml بٹن) ==================== */
-  .nozzle12-accordion-wrap {
-    width: 100%;
-    margin-bottom: 14px;
-  }
-  .nozzle12-toggle-btn {
-    width: 100%;
-    background: linear-gradient(135deg, #0369a1, #0284c7);
-    color: #ffffff;
-    border: none;
-    padding: 10px 12px;
-    border-radius: 9px;
-    font-size: 13px;
-    font-weight: 900;
-    cursor: pointer;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    box-shadow: 0 3px 8px rgba(2,132,199,0.28);
-  }
-  .nozzle12-toggle-btn.open {
-    border-bottom-left-radius: 0;
-    border-bottom-right-radius: 0;
-    background: linear-gradient(135deg, #0f172a, #0369a1);
-  }
-  .nozzle12-collapsible-body {
-    display: none;
-    background: #ffffff;
-    border: 2px solid #0284c7;
-    border-top: none;
-    border-bottom-left-radius: 12px;
-    border-bottom-right-radius: 12px;
-    padding: 9px;
-  }
-  .nozzle12-collapsible-body.open {
-    display: block;
-  }
-
-  /* اوپر دو بٹن: 500 ml اور 1500 ml */
-  .nz-mode-buttons-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-    margin-bottom: 9px;
-  }
-  .nz-mode-btn {
-    padding: 9px 6px;
-    border-radius: 9px;
-    border: 2px solid #cbd5e1;
-    background: #f1f5f9;
-    color: #334155;
-    font-size: 13px;
-    font-weight: 900;
-    cursor: pointer;
-    transition: 0.15s;
-    text-align: center;
-  }
-  .nz-mode-btn.active-500 {
-    background: linear-gradient(135deg, #15803d, #16a34a);
-    color: #ffffff;
-    border-color: #14532d;
-    box-shadow: 0 3px 8px rgba(22,163,74,0.3);
-  }
-  .nz-mode-btn.active-1500 {
-    background: linear-gradient(135deg, #0369a1, #0284c7);
-    color: #ffffff;
-    border-color: #0c4a6e;
-    box-shadow: 0 3px 8px rgba(2,132,199,0.3);
-  }
-
-  /* دائیں طرف 6 نوزل (1-6) اور بائیں طرف 6 نوزل (7-12) */
-  .nz-two-columns {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-  }
-  .nz-col-box {
-    background: #f8fafc;
-    border: 1.5px solid #cbd5e1;
-    border-radius: 10px;
-    padding: 6px;
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-  }
-  .nz-col-header {
-    text-align: center;
-    font-size: 11px;
-    font-weight: 900;
-    color: #0f172a;
-    background: #e2e8f0;
-    padding: 3px;
-    border-radius: 6px;
-  }
-  .nz-item-row {
-    background: #ffffff;
-    border: 1.5px solid #cbd5e1;
-    border-radius: 8px;
-    padding: 6px 8px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    transition: 0.15s;
-  }
-  .nz-item-row.live-active {
-    border-color: #16a34a;
-    background: #f0fdf4;
-  }
-  .nz-num-label {
-    font-size: 12px;
-    font-weight: 900;
-    color: #0f172a;
-    display: flex;
-    align-items: center;
-    gap: 4px;
-  }
-  .nz-num-pill {
-    background: #0f172a;
-    color: #fde047;
-    width: 21px;
-    height: 21px;
-    border-radius: 50%;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 11px;
-    font-weight: 900;
-  }
-  .nz-val-box {
-    text-align: left;
-    direction: ltr;
-  }
-  .nz-bottle-count {
-    font-size: 14px;
-    font-weight: 900;
-    color: #0369a1;
-    display: block;
-    line-height: 1.1;
-  }
-  .nz-item-row.mode-500 .nz-bottle-count { color: #15803d; }
-  .nz-liter-sub {
-    font-size: 10px;
-    font-weight: 800;
-    color: #64748b;
-    display: block;
-  }
-
-  /* لائیو پلس ڈاٹ */
   .live-pulse-dot {
     height: 7px;
     width: 7px;
@@ -665,7 +510,6 @@
     50% { opacity: 0.35; }
   }
 
-  /* رسید پوپ اپ */
   .modal-overlay {
     display: none;
     position: fixed;
@@ -707,7 +551,6 @@
   .rec-close-btn { flex: 1; background: #0f172a; color: white; border: none; padding: 11px; border-radius: 10px; font-weight: 800; cursor: pointer; }
   .rec-print-btn { background: #0284c7; color: white; border: none; padding: 11px 16px; border-radius: 10px; font-weight: 800; cursor: pointer; }
 
-  /* پیج سوئچنگ */
   .page { display: none; }
   .page.active { display: block; }
 
@@ -770,7 +613,6 @@
 
 <!-- ==================== 2. مین ایپ ==================== -->
 <div id="appWrapper" class="container">
-  <!-- سب سے اوپر: واپس 3 سینسر بٹن + ٹائٹل + لاک بٹن -->
   <div class="top-brand-bar">
     <div class="app-top-title-wrap">
       <button type="button" class="back-3sensor-mini-btn" onclick="goBackTo3SensorApp()">⬅ 3 سینسر</button>
@@ -791,7 +633,6 @@
   <!-- ==================== پیج 1: مین ڈیش بورڈ ==================== -->
   <div id="mainDashboardPage" class="page active">
 
-    <!-- 1. سبز پٹی + سبز رنگ کے دونوں خانے -->
     <div class="section-bar">
       <div class="bar-right-group">
         <span>📊 کل جمع شدہ ریکارڈ</span>
@@ -815,7 +656,6 @@
       </div>
     </div>
 
-    <!-- 2. نیلی پٹی + نیلے رنگ کے دونوں خانے -->
     <div class="section-bar blue-bar">
       <span>🧴 موجودہ بیلنس (کلوزنگ)</span>
       <span style="direction:ltr;">ریٹ: <span id="topBottleRate">0</span> Rs/L</span>
@@ -833,7 +673,6 @@
       </div>
     </div>
 
-    <!-- 3. جامنی پٹی + جامنی رنگ کے دونوں خانے -->
     <div class="section-bar purple-bar">
       <span>⏱️ آج کی 24 گھنٹے پروڈکشن</span>
       <span id="currentDayLabel" style="direction:ltr;">--/--/----</span>
@@ -863,7 +702,6 @@
       </div>
     </div>
 
-    <!-- 4. لائیو بوتل پٹی (نارنجی کلر تھیم) -->
     <div class="section-bar orange-bar">
       <div class="bar-right-group">
         <span class="live-pulse-dot"></span>
@@ -884,11 +722,9 @@
       </div>
     </div>
 
-    <!-- 5. کلوز ریکویسٹ بٹن پٹی -->
     <button class="req-open-btn" onclick="openCloseRequestPage()">🔒 ڈیٹا کلوز ریکویسٹ</button>
     <div id="mainPendingNotice" class="req-status-alert"></div>
 
-    <!-- 6. 24 گھنٹے ہسٹری کالی پٹی -->
     <div class="history-accordion-wrap">
       <button type="button" id="historyToggleBtn" class="history-toggle-btn" onclick="toggleHistoryPanel()">
         <span>📜 24 گھنٹے ہسٹری (رسید کے لیے کلک کریں)</span>
@@ -905,47 +741,6 @@
         </div>
         <div id="historyListContainer" class="history-list">
           <div class="empty-history">لوڈ ہو رہا ہے...</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 7. سب سے نیچے: کلک ایبل پٹی -> 12 نوزلز لائیو (دائیں 6 نوزل، بائیں 6 نوزل + 500ml / 1500ml بٹن) -->
-    <div class="nozzle12-accordion-wrap">
-      <button type="button" id="nozzle12ToggleBtn" class="nozzle12-toggle-btn" onclick="toggleNozzle12Panel()">
-        <span style="display:flex;align-items:center;gap:6px;">
-          <span class="live-pulse-dot"></span>
-          <span>🚰 لائیو 12 نوزلز دیکھیں (کلک کریں)</span>
-        </span>
-        <span class="toggle-badge-pill">
-          <span>12 نوزلز</span>
-          <span id="nozzle12ArrowIcon">▼</span>
-        </span>
-      </button>
-
-      <div id="nozzle12CollapsibleBody" class="nozzle12-collapsible-body">
-        <!-- اوپر دو بٹن: 500 ml اور 1500 ml -->
-        <div class="nz-mode-buttons-row">
-          <button type="button" id="btnMode500" class="nz-mode-btn active-500" onclick="selectNozzleBottleMode('500')">
-            🍼 500 ml (12 نوزل)
-          </button>
-          <button type="button" id="btnMode1500" class="nz-mode-btn" onclick="selectNozzleBottleMode('1500')">
-            🍾 1500 ml (12 نوزل)
-          </button>
-        </div>
-
-        <!-- دائیں طرف 6 نوزل (1-6) اور بائیں طرف 6 نوزل (7-12) -->
-        <div class="nz-two-columns">
-          <!-- دائیں کالم: نوزل 1 سے 6 -->
-          <div class="nz-col-box">
-            <div class="nz-col-header">➡️ دائیں 6 نوزل (1 تا 6)</div>
-            <div id="right6NozzlesList"></div>
-          </div>
-
-          <!-- بائیں کالم: نوزل 7 سے 12 -->
-          <div class="nz-col-box">
-            <div class="nz-col-header">⬅️ بائیں 6 نوزل (7 تا 12)</div>
-            <div id="left6NozzlesList"></div>
-          </div>
         </div>
       </div>
     </div>
@@ -1008,7 +803,6 @@
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
 
 <script>
-  // ==================== پاسورڈ / پن لاک سسٹم (PIN: 3122 - شیئرڈ سیشن) ====================
   const CORRECT_PIN = '3122';
   const SESSION_UNLOCK_KEY = 'natural1_app_unlocked';
   let enteredPin = '';
@@ -1106,9 +900,7 @@
     }
   });
 
-  // ==================== Firebase اور ڈیش بورڈ لاجک ====================
   const BOTTLE_PATH = '/afuma_water/machine_01/bottles_48h_log';
-  const NOZZLES_LIVE_PATH = '/afuma_water/machine_01/nozzles_live';
   const BOTTLE_RATE_PATH = '/afuma_water/settings/ratePerLiter';
   const CLOSE_REQ_PATH = '/waterSystem/closeRequest';
   const CUMULATIVE_PATH = '/afuma_water/machine_01/cumulative_24h_totals';
@@ -1134,16 +926,11 @@
   let liveBatch500 = 0;
   let liveBatch1500 = 0;
   let dbConnected = false;
-  let rawBottleLogData = {};
-  let rawNozzlesNodeData = {};
 
   let cumState = null;
   let dailyState = null;
   let historyItems = [];
   let isProcessingRollover = false;
-
-  // 12 نوزل پینل اسٹیٹ (500 یا 1500)
-  let selectedNozzleMode = '500';
 
   function toggleHistoryPanel() {
     const btn = document.getElementById('historyToggleBtn');
@@ -1157,99 +944,6 @@
         body.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       }, 60);
     }
-  }
-
-  function toggleNozzle12Panel() {
-    const btn = document.getElementById('nozzle12ToggleBtn');
-    const body = document.getElementById('nozzle12CollapsibleBody');
-    const arrow = document.getElementById('nozzle12ArrowIcon');
-    const isOpen = body.classList.toggle('open');
-    btn.classList.toggle('open', isOpen);
-    arrow.innerText = isOpen ? '▲' : '▼';
-    render12NozzlesColumns();
-    if (isOpen) {
-      setTimeout(() => {
-        body.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      }, 60);
-    }
-  }
-
-  function selectNozzleBottleMode(mode) {
-    selectedNozzleMode = mode;
-    const btn500 = document.getElementById('btnMode500');
-    const btn1500 = document.getElementById('btnMode1500');
-    btn500.classList.remove('active-500');
-    btn1500.classList.remove('active-1500');
-    if (mode === '500') {
-      btn500.classList.add('active-500');
-    } else {
-      btn1500.classList.add('active-1500');
-    }
-    render12NozzlesColumns();
-  }
-
-  function getNozzleLiveCount(nozzleNum, mode) {
-    // 1. پہلے الگ nozzles_live نوڈ چیک کریں (مثلاً nozzle_1 / n1 / 1)
-    const nObj = rawNozzlesNodeData[`nozzle_${nozzleNum}`] || rawNozzlesNodeData[`n${nozzleNum}`] || rawNozzlesNodeData[nozzleNum] || null;
-    if (nObj !== null && typeof nObj === 'object') {
-      if (mode === '500' && nObj.count_500ml !== undefined) return Number(nObj.count_500ml);
-      if (mode === '1500' && nObj.count_1500ml !== undefined) return Number(nObj.count_1500ml);
-      if (mode === '500' && nObj.c500 !== undefined) return Number(nObj.c500);
-      if (mode === '1500' && nObj.c1500 !== undefined) return Number(nObj.c1500);
-    }
-
-    // 2. پھر bottles_48h_log کے اندر انفرادی نوزل فیلڈ چیک کریں
-    const keyA = `nozzle_${nozzleNum}_${mode}ml`;
-    const keyB = `n${nozzleNum}_${mode}`;
-    const keyC = `nozzle${nozzleNum}_${mode}ml`;
-    if (rawBottleLogData[keyA] !== undefined) return Number(rawBottleLogData[keyA]);
-    if (rawBottleLogData[keyB] !== undefined) return Number(rawBottleLogData[keyB]);
-    if (rawBottleLogData[keyC] !== undefined) return Number(rawBottleLogData[keyC]);
-
-    // 3. اگر فی الحال کل 500ml یا 1500ml کی گنتی آ رہی ہو تو 12 نوزلز پر برابر/لائیو حساب دکھائیں
-    const totalForMode = mode === '500' ? t500 : t1500;
-    const basePerNz = Math.floor(totalForMode / 12);
-    const rem = totalForMode % 12;
-    return basePerNz + (nozzleNum <= rem ? 1 : 0);
-  }
-
-  function buildNozzleRowHtml(nozzleNum) {
-    const count = getNozzleLiveCount(nozzleNum, selectedNozzleMode);
-    const literFactor = selectedNozzleMode === '500' ? 0.5 : 1.5;
-    const liters = count * literFactor;
-    const modeClass = selectedNozzleMode === '500' ? 'mode-500' : 'mode-1500';
-    const activeClass = count > 0 ? 'live-active' : '';
-
-    return `
-      <div class="nz-item-row ${modeClass} ${activeClass}">
-        <div class="nz-num-label">
-          <span class="nz-num-pill">${nozzleNum}</span>
-          <span>نوزل ${nozzleNum}</span>
-        </div>
-        <div class="nz-val-box">
-          <span class="nz-bottle-count">${count}</span>
-          <span class="nz-liter-sub">${fmtL(liters)}</span>
-        </div>
-      </div>
-    `;
-  }
-
-  function render12NozzlesColumns() {
-    const rightContainer = document.getElementById('right6NozzlesList');
-    const leftContainer = document.getElementById('left6NozzlesList');
-    if (!rightContainer || !leftContainer) return;
-
-    let rightHtml = '';
-    for (let i = 1; i <= 6; i++) {
-      rightHtml += buildNozzleRowHtml(i);
-    }
-    rightContainer.innerHTML = rightHtml;
-
-    let leftHtml = '';
-    for (let i = 7; i <= 12; i++) {
-      leftHtml += buildNozzleRowHtml(i);
-    }
-    leftContainer.innerHTML = leftHtml;
   }
 
   function getCurrent24hDay(now = new Date()) {
@@ -1319,27 +1013,20 @@
   setInterval(updateConnectionBadge, 2000);
 
   db.ref(BOTTLE_PATH).on('value', (snap) => {
-    const data = snap.val() || {};
-    rawBottleLogData = data;
-    t500 = data.total_500ml ? Number(data.total_500ml) : 0;
-    t1500 = data.total_1500ml ? Number(data.total_1500ml) : 0;
+    const data = snap.val();
+    t500 = data && data.total_500ml ? Number(data.total_500ml) : 0;
+    t1500 = data && data.total_1500ml ? Number(data.total_1500ml) : 0;
 
-    liveBatch500 = data.transferred_500ml !== undefined ? Number(data.transferred_500ml) : 0;
-    liveBatch1500 = data.transferred_1500ml !== undefined ? Number(data.transferred_1500ml) : 0;
+    liveBatch500 = data && data.transferred_500ml !== undefined ? Number(data.transferred_500ml) : 0;
+    liveBatch1500 = data && data.transferred_1500ml !== undefined ? Number(data.transferred_1500ml) : 0;
 
-    if (liveBatch500 > 0 || liveBatch1500 > 0) {
+    if (data && (liveBatch500 > 0 || liveBatch1500 > 0)) {
       const nowTime = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
       document.getElementById('liveLastSyncTime').innerText = `اپڈیٹ: ${nowTime}`;
     }
 
     updateAllDisplays();
-    render12NozzlesColumns();
     syncCumulativeAnd24hDay();
-  });
-
-  db.ref(NOZZLES_LIVE_PATH).on('value', (snap) => {
-    rawNozzlesNodeData = snap.val() || {};
-    render12NozzlesColumns();
   });
 
   db.ref(CUMULATIVE_PATH).on('value', (snap) => {
@@ -1639,9 +1326,6 @@
       alert("✅ ریکویسٹ ایڈمن کو بھیج دی گئی ہے!");
     });
   }
-
-  // ابتدائی رینڈر
-  render12NozzlesColumns();
 </script>
 
 </body>
