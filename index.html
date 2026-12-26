@@ -10,20 +10,9 @@
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     background: linear-gradient(155deg, #001d3d 0%, #003566 45%, #0077b6 100%);
     margin: 0;
-    padding: 12px 10px 24px 10px;
+    padding: 8px 8px 20px 8px;
     min-height: 100vh;
     color: #0f172a;
-  }
-
-  .container {
-    max-width: 540px;
-    margin: 0 auto;
-    background: #f8fafc;
-    border-radius: 24px;
-    padding: 14px;
-    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
-    border: 2px solid rgba(255, 255, 255, 0.85);
-    transition: max-width 0.2s ease;
   }
 
   button {
@@ -35,14 +24,190 @@
     filter: brightness(0.92);
   }
 
+  /* ==================== 1. پاسورڈ / پن لاک اسکرین (PIN: 3122) ==================== */
+  .pin-lock-screen {
+    min-height: 94vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 12px;
+  }
+  .pin-card {
+    background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+    width: 100%;
+    max-width: 370px;
+    border-radius: 22px;
+    padding: 20px 18px;
+    text-align: center;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    border-top: 5px solid #0284c7;
+    border-bottom: 4px solid #16a34a;
+  }
+  .pin-title-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #00296b, #00509d);
+    color: #fde047;
+    padding: 5px 15px;
+    border-radius: 18px;
+    font-size: 13px;
+    font-weight: 900;
+    border: 1.5px solid #38bdf8;
+    margin-bottom: 12px;
+  }
+  .pin-logos {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .pin-logo-sm {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #94a3b8;
+    background: #fff;
+  }
+  .pin-logo-lg {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2.5px solid #0284c7;
+    box-shadow: 0 3px 10px rgba(2,132,199,0.28);
+    background: #fff;
+  }
+  .pin-heading {
+    margin: 0 0 4px 0;
+    font-size: 16px;
+    font-weight: 900;
+    color: #0f172a;
+  }
+  .pin-sub {
+    margin: 0 0 14px 0;
+    font-size: 12px;
+    font-weight: 700;
+    color: #475569;
+  }
+
+  .pin-dots-row {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 10px;
+    direction: ltr;
+  }
+  .pin-dot-box {
+    width: 44px;
+    height: 48px;
+    border-radius: 12px;
+    border: 2px solid #cbd5e1;
+    background: #e2e8f0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 24px;
+    font-weight: 900;
+    color: #0369a1;
+    transition: 0.15s;
+  }
+  .pin-dot-box.filled {
+    border-color: #0284c7;
+    background: #bae6fd;
+    transform: scale(1.04);
+  }
+  .pin-dot-box.error {
+    border-color: #dc2626;
+    background: #fee2e2;
+    color: #dc2626;
+  }
+
+  .pin-error-msg {
+    min-height: 18px;
+    font-size: 12px;
+    font-weight: 800;
+    color: #dc2626;
+    margin-bottom: 8px;
+  }
+
+  .pin-keypad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    direction: ltr;
+    margin-bottom: 10px;
+  }
+  .key-btn {
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 12px 0;
+    font-size: 20px;
+    font-weight: 900;
+    color: #0f172a;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.06);
+  }
+  .key-btn:active {
+    background: #bae6fd;
+    border-color: #0284c7;
+  }
+  .key-btn.clear-key {
+    background: #fee2e2;
+    border-color: #fca5a5;
+    color: #b91c1c;
+    font-size: 14px;
+  }
+  .key-btn.back-key {
+    background: #fef3c7;
+    border-color: #fcd34d;
+    color: #92400e;
+    font-size: 16px;
+  }
+  .pin-unlock-btn {
+    width: 100%;
+    background: linear-gradient(135deg, #0284c7, #0369a1);
+    color: #ffffff;
+    border: none;
+    padding: 12px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(2,132,199,0.3);
+  }
+
+  @keyframes shakeCard {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-8px); }
+    40%, 80% { transform: translateX(8px); }
+  }
+  .shake { animation: shakeCard 0.35s; }
+
+  /* ==================== 2. مین ایپ کنٹینر (فل کلر یو آئی) ==================== */
+  #appWrapper { display: none; }
+
+  .container {
+    max-width: 560px;
+    margin: 0 auto;
+    background: #f1f5f9;
+    border-radius: 22px;
+    padding: 11px;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+    border: 2px solid rgba(255, 255, 255, 0.85);
+    transition: max-width 0.2s ease;
+  }
+
   /* پریمیم ہیرو ہیڈر */
   .hero-header {
     background: linear-gradient(135deg, #00296b 0%, #00509d 60%, #0077b6 100%);
-    border-radius: 18px;
-    padding: 12px 14px;
+    border-radius: 16px;
+    padding: 10px 12px;
     color: #ffffff;
-    margin-bottom: 10px;
-    box-shadow: 0 8px 20px rgba(0, 41, 107, 0.35);
+    margin-bottom: 9px;
+    box-shadow: 0 6px 16px rgba(0, 41, 107, 0.35);
     border: 1.5px solid #38bdf8;
   }
   .hero-top-row {
@@ -52,23 +217,23 @@
     font-size: 11px;
     font-weight: 800;
     color: #bae6fd;
-    margin-bottom: 7px;
+    margin-bottom: 6px;
     direction: ltr;
   }
   .hero-main-row {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
   }
   .hero-title {
-    font-size: 18.5px;
+    font-size: 16.5px;
     font-weight: 900;
     color: #fde047;
     margin: 0;
   }
   .hero-sub {
-    font-size: 11.5px;
+    font-size: 11px;
     font-weight: 800;
     color: #e0f2fe;
     margin-top: 2px;
@@ -76,18 +241,32 @@
   .header-controls {
     display: flex;
     align-items: center;
-    gap: 7px;
+    gap: 5px;
+  }
+
+  /* لاک بٹن */
+  .btn-lock-box {
+    height: 32px;
+    padding: 0 8px;
+    border-radius: 9px;
+    border: 1.5px solid #fca5a5;
+    background: #fee2e2;
+    color: #b91c1c;
+    font-size: 11px;
+    font-weight: 900;
+    cursor: pointer;
+    white-space: nowrap;
   }
 
   /* یوٹیوب جیسا چوکور اسکرین روٹیٹ بٹن */
   .btn-rotate-box {
-    width: 38px;
-    height: 36px;
-    border-radius: 10px;
-    border: 2px solid #fde047;
+    width: 34px;
+    height: 32px;
+    border-radius: 9px;
+    border: 1.5px solid #fde047;
     background: rgba(255, 255, 255, 0.16);
     color: #fde047;
-    font-size: 20px;
+    font-size: 18px;
     font-weight: 900;
     display: inline-flex;
     align-items: center;
@@ -98,9 +277,9 @@
   }
 
   .usb-pill {
-    font-size: 11px;
+    font-size: 10.5px;
     font-weight: 900;
-    padding: 6px 10px;
+    padding: 5px 8px;
     border-radius: 999px;
     background: linear-gradient(135deg, #e11d48, #be123c);
     color: #ffffff;
@@ -113,26 +292,26 @@
 
   /* USB کنکشن پٹی */
   .usb-connect-box {
-    background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+    background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
     border: 2px solid #f59e0b;
-    border-radius: 15px;
-    padding: 9px 12px;
-    margin-bottom: 11px;
+    border-radius: 13px;
+    padding: 8px 10px;
+    margin-bottom: 9px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 8px;
-    box-shadow: 0 4px 10px rgba(245, 158, 11, 0.15);
+    box-shadow: 0 3px 8px rgba(245, 158, 11, 0.18);
   }
   .btn-usb {
     width: auto;
-    padding: 8px 14px;
-    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
-    box-shadow: 0 3px 0 #92400e;
+    padding: 7px 12px;
+    background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%);
+    box-shadow: 0 3px 0 #7c2d12;
     color: #ffffff;
     border: none;
-    border-radius: 11px;
-    font-size: 13px;
+    border-radius: 10px;
+    font-size: 12.5px;
     font-weight: 900;
     cursor: pointer;
     white-space: nowrap;
@@ -141,28 +320,46 @@
   .sensors-wrapper {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 11px;
-    margin-bottom: 11px;
+    gap: 9px;
+    margin-bottom: 10px;
   }
 
-  /* تینوں سینسرز کے الگ رنگین کارڈز */
+  /* تینوں سینسرز کے فل کلرفل کارڈز */
   .sensor-card {
-    border-radius: 18px;
-    padding: 12px 13px;
-    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+    border-radius: 16px;
+    padding: 10px 11px;
+    box-shadow: 0 5px 14px rgba(15, 23, 42, 0.1);
     border: 2px solid transparent;
   }
+
+  /* 1. مین فلو سینسر (نیلا فل کلر تھیم) */
   .card-main {
-    background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
-    border-color: #3b82f6;
+    background: linear-gradient(145deg, #dbeafe 0%, #bfdbfe 100%);
+    border-color: #2563eb;
   }
+  .card-main .sensor-head {
+    background: linear-gradient(135deg, #1d4ed8, #2563eb);
+    color: #ffffff;
+  }
+
+  /* 2. 19 لیٹر فلو سینسر (سبز فل کلر تھیم) */
   .card-19l {
-    background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
-    border-color: #10b981;
+    background: linear-gradient(145deg, #d1fae5 0%, #a7f3d0 100%);
+    border-color: #059669;
   }
+  .card-19l .sensor-head {
+    background: linear-gradient(135deg, #047857, #10b981);
+    color: #ffffff;
+  }
+
+  /* 3. واشنگ فلو سینسر (جامنی فل کلر تھیم) */
   .card-wash {
-    background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%);
-    border-color: #8b5cf6;
+    background: linear-gradient(145deg, #ede9fe 0%, #ddd6fe 100%);
+    border-color: #7c3aed;
+  }
+  .card-wash .sensor-head {
+    background: linear-gradient(135deg, #5b21b6, #7c3aed);
+    color: #ffffff;
   }
 
   .sensor-head {
@@ -170,34 +367,32 @@
     justify-content: space-between;
     align-items: center;
     margin-bottom: 8px;
-    padding-bottom: 5px;
-    border-bottom: 1px dashed rgba(100, 116, 139, 0.35);
+    padding: 6px 10px;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.12);
   }
   .sensor-title-wrap {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 7px;
   }
   .sensor-badge {
-    width: 25px;
-    height: 25px;
-    border-radius: 8px;
+    width: 22px;
+    height: 22px;
+    border-radius: 7px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 900;
+    background: rgba(255, 255, 255, 0.25);
     color: #ffffff;
     flex-shrink: 0;
   }
-  .badge-main { background: #1d4ed8; }
-  .badge-19l  { background: #047857; }
-  .badge-wash { background: #6d28d9; }
-
   .sensor-name {
-    font-size: 15px;
+    font-size: 13.5px;
     font-weight: 900;
-    color: #0f172a;
+    color: #ffffff;
   }
 
   .sensor-grid {
@@ -206,46 +401,47 @@
     gap: 6px;
     text-align: center;
   }
+  /* تینوں خانوں کے اندر بھی واضح کلرفل شیڈز */
   .stat-cell {
-    background: #ffffff;
-    border: 1.5px solid rgba(148, 163, 184, 0.45);
-    border-radius: 12px;
-    padding: 8px 4px;
+    background: linear-gradient(180deg, #ffffff 0%, #e0f2fe 100%);
+    border: 1.5px solid #38bdf8;
+    border-radius: 11px;
+    padding: 7px 4px;
   }
   .stat-cell.rate-cell {
-    background: #fefce8;
-    border-color: #facc15;
+    background: linear-gradient(180deg, #fef9c3 0%, #fde047 100%);
+    border-color: #eab308;
   }
   .stat-cell.amount-cell {
-    background: #dcfce7;
-    border-color: #4ade80;
+    background: linear-gradient(180deg, #dcfce7 0%, #86efac 100%);
+    border-color: #22c55e;
   }
   .stat-lbl {
-    font-size: 11px;
-    font-weight: 800;
-    color: #475569;
+    font-size: 10.5px;
+    font-weight: 900;
+    color: #334155;
   }
   .stat-val {
-    font-size: 16px;
+    font-size: 15px;
     font-weight: 900;
-    color: #0f172a;
+    color: #0369a1;
     direction: ltr;
-    margin-top: 3px;
+    margin-top: 2px;
   }
   .stat-cell.rate-cell .stat-val {
-    color: #b45309;
+    color: #92400e;
   }
   .stat-cell.amount-cell .stat-val {
-    color: #15803d;
+    color: #14532d;
   }
 
   /* ابھی سنک کریں بٹن */
   .btn-sync-full {
     width: 100%;
-    padding: 13px;
+    padding: 12px;
     border: none;
-    border-radius: 15px;
-    font-size: 16px;
+    border-radius: 14px;
+    font-size: 15px;
     font-weight: 900;
     color: #ffffff;
     background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
@@ -254,175 +450,273 @@
   }
   .msg-line {
     text-align: center;
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 900;
-    margin-top: 8px;
-    min-height: 18px;
+    margin-top: 7px;
+    min-height: 16px;
     color: #15803d;
   }
 
-  /* جب موبائل ٹیڑھا (Landscape) ہو جائے تو تینوں کارڈ ایک ساتھ بڑے ہو کر نظر آئیں */
+  /* لینڈ اسکیپ موڈ */
   @media (orientation: landscape) {
-    body {
-      padding: 8px 12px;
-    }
-    .container {
-      max-width: 100%;
-      padding: 11px 14px;
-      border-radius: 18px;
-    }
+    body { padding: 6px 10px; }
+    .container { max-width: 100%; padding: 9px 12px; border-radius: 16px; }
     .hero-header {
-      padding: 8px 14px;
-      margin-bottom: 8px;
+      padding: 7px 12px;
+      margin-bottom: 7px;
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
-    .hero-top-row {
-      margin-bottom: 0;
-      gap: 12px;
-      order: 2;
-    }
-    .hero-main-row {
-      order: 1;
-      gap: 14px;
-    }
-    .usb-connect-box {
-      padding: 7px 12px;
-      margin-bottom: 9px;
-    }
-    .sensors-wrapper {
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 9px;
-    }
-    .sensor-card {
-      padding: 10px;
-    }
-    .sensor-name {
-      font-size: 13.5px;
-    }
-    .stat-val {
-      font-size: 15px;
-    }
-    .btn-sync-full {
-      padding: 10px;
-      font-size: 15px;
-    }
+    .hero-top-row { margin-bottom: 0; gap: 10px; order: 2; }
+    .hero-main-row { order: 1; gap: 12px; }
+    .usb-connect-box { padding: 6px 10px; margin-bottom: 7px; }
+    .sensors-wrapper { grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 7px; }
+    .sensor-card { padding: 8px; }
+    .sensor-name { font-size: 12.5px; }
+    .stat-val { font-size: 14px; }
+    .btn-sync-full { padding: 9px; font-size: 14px; }
   }
 </style>
 </head>
 <body>
 
-<div class="container">
-  <!-- پریمیم ہیرو ہیڈر -->
-  <div class="hero-header">
-    <div class="hero-top-row">
-      <span id="liveClock">🕒 --:--:--</span>
-      <span id="liveDate">📅 --/--/----</span>
+<!-- ==================== 1. پاسورڈ لاک اسکرین (PIN: 3122) ==================== -->
+<div id="pinLockScreen" class="pin-lock-screen">
+  <div id="pinCardBox" class="pin-card">
+    <div class="pin-title-badge">💧 Natural1 Pure Life - 3 Flow Sensor</div>
+    <div class="pin-logos">
+      <img src="https://i.ibb.co/0RNnDYdB/85c170a0-43a4-4e18-ba88-c6c39cdf8e3c-1-all-13501.jpg" alt="Logo" class="pin-logo-sm">
+      <img src="https://i.ibb.co/NdCZgBjM/85c170a0-43a4-4e18-ba88-c6c39cdf8e3c-1-all-13867.jpg" alt="Main Logo" class="pin-logo-lg">
+      <img src="https://i.ibb.co/Qj77DTbD/136711.jpg" alt="Logo" class="pin-logo-sm">
     </div>
-    <div class="hero-main-row">
-      <div>
-        <h1 class="hero-title">💧 Natural1 Pure Life</h1>
-        <div class="hero-sub">تھری فلو سینسر لائیو مشین اسکرین</div>
-      </div>
-      <div class="header-controls">
-        <div class="usb-pill" id="usbStatusPill">🔌 USB منقطع</div>
-        <!-- یوٹیوب جیسا چوکور اسکرین روٹیٹ بٹن -->
-        <button type="button" class="btn-rotate-box" title="اسکرین گھمائیں" onclick="rotateScreenNow()">⛶</button>
-      </div>
+    <h3 class="pin-heading">🔐 سیکیورٹی پاسورڈ</h3>
+    <p class="pin-sub">فلو سینسر ٹرمینل کھولنے کے لیے 4 ہندسوں کا پن درج کریں</p>
+
+    <div class="pin-dots-row">
+      <div class="pin-dot-box" id="pinSlot0"></div>
+      <div class="pin-dot-box" id="pinSlot1"></div>
+      <div class="pin-dot-box" id="pinSlot2"></div>
+      <div class="pin-dot-box" id="pinSlot3"></div>
     </div>
+
+    <div id="pinErrorMsg" class="pin-error-msg"></div>
+
+    <div class="pin-keypad">
+      <button type="button" class="key-btn" onclick="pressPinDigit('1')">1</button>
+      <button type="button" class="key-btn" onclick="pressPinDigit('2')">2</button>
+      <button type="button" class="key-btn" onclick="pressPinDigit('3')">3</button>
+      <button type="button" class="key-btn" onclick="pressPinDigit('4')">4</button>
+      <button type="button" class="key-btn" onclick="pressPinDigit('5')">5</button>
+      <button type="button" class="key-btn" onclick="pressPinDigit('6')">6</button>
+      <button type="button" class="key-btn" onclick="pressPinDigit('7')">7</button>
+      <button type="button" class="key-btn" onclick="pressPinDigit('8')">8</button>
+      <button type="button" class="key-btn" onclick="pressPinDigit('9')">9</button>
+      <button type="button" class="key-btn clear-key" onclick="clearPinInput()">صاف</button>
+      <button type="button" class="key-btn" onclick="pressPinDigit('0')">0</button>
+      <button type="button" class="key-btn back-key" onclick="backspacePin()">⌫</button>
+    </div>
+
+    <button type="button" class="pin-unlock-btn" onclick="verifyPinCode()">🔓 ٹرمینل ان لاک کریں</button>
   </div>
+</div>
 
-  <!-- USB کنکشن پٹی -->
-  <div class="usb-connect-box">
-    <div style="font-size:12.5px;font-weight:900;color:#78350f;">
-      USB OTG کیبل کے ذریعے ماڈول سے جڑیں (فل آف لائن)
+<!-- ==================== 2. مین ایپ (پاسورڈ کھلنے کے بعد نظر آئے گی) ==================== -->
+<div id="appWrapper">
+  <div class="container">
+    <!-- پریمیم ہیرو ہیڈر -->
+    <div class="hero-header">
+      <div class="hero-top-row">
+        <span id="liveClock">🕒 --:--:--</span>
+        <span id="liveDate">📅 --/--/----</span>
+      </div>
+      <div class="hero-main-row">
+        <div>
+          <h1 class="hero-title">💧 Natural1 Pure Life</h1>
+          <div class="hero-sub">تھری فلو سینسر لائیو مشین اسکرین</div>
+        </div>
+        <div class="header-controls">
+          <div class="usb-pill" id="usbStatusPill">🔌 USB منقطع</div>
+          <button type="button" class="btn-lock-box" onclick="lockAppScreen()">🔒 لاک</button>
+          <button type="button" class="btn-rotate-box" title="اسکرین گھمائیں" onclick="rotateScreenNow()">⛶</button>
+        </div>
+      </div>
     </div>
-    <button type="button" class="btn-usb" onclick="connectUsbDevice()">🔌 USB جوڑیں</button>
+
+    <!-- USB کنکشن پٹی -->
+    <div class="usb-connect-box">
+      <div style="font-size:12px;font-weight:900;color:#78350f;">
+        USB OTG کیبل کے ذریعے ماڈول سے جڑیں (فل آف لائن)
+      </div>
+      <button type="button" class="btn-usb" onclick="connectUsbDevice()">🔌 USB جوڑیں</button>
+    </div>
+
+    <!-- تینوں سینسرز کے کارڈز -->
+    <div class="sensors-wrapper">
+      <!-- 1. مین فلو سینسر کارڈ (نیلا تھیم) -->
+      <div class="sensor-card card-main">
+        <div class="sensor-head">
+          <div class="sensor-title-wrap">
+            <span class="sensor-badge">1</span>
+            <span class="sensor-name">مین فلو سینسر (Main - D2)</span>
+          </div>
+        </div>
+        <div class="sensor-grid">
+          <div class="stat-cell">
+            <div class="stat-lbl">لیٹر (Liters)</div>
+            <div class="stat-val" id="mLitersVal">0.00 L</div>
+          </div>
+          <div class="stat-cell rate-cell">
+            <div class="stat-lbl">فی لیٹر ریٹ</div>
+            <div class="stat-val" id="mRateVal">Rs. 1.50</div>
+          </div>
+          <div class="stat-cell amount-cell">
+            <div class="stat-lbl">رقم (Amount)</div>
+            <div class="stat-val" id="mAmountVal">Rs. 0.00</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. 19 لیٹر فلو سینسر کارڈ (سبز تھیم) -->
+      <div class="sensor-card card-19l">
+        <div class="sensor-head">
+          <div class="sensor-title-wrap">
+            <span class="sensor-badge">2</span>
+            <span class="sensor-name">19 لیٹر فلو سینسر (19L - D5)</span>
+          </div>
+        </div>
+        <div class="sensor-grid">
+          <div class="stat-cell">
+            <div class="stat-lbl">لیٹر (Liters)</div>
+            <div class="stat-val" id="l19LitersVal">0.00 L</div>
+          </div>
+          <div class="stat-cell rate-cell">
+            <div class="stat-lbl">فی لیٹر ریٹ</div>
+            <div class="stat-val" id="l19RateVal">Rs. 1.50</div>
+          </div>
+          <div class="stat-cell amount-cell">
+            <div class="stat-lbl">رقم (Amount)</div>
+            <div class="stat-val" id="l19AmountVal">Rs. 0.00</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. واشنگ فلو سینسر کارڈ (جامنی تھیم) -->
+      <div class="sensor-card card-wash">
+        <div class="sensor-head">
+          <div class="sensor-title-wrap">
+            <span class="sensor-badge">3</span>
+            <span class="sensor-name">واشنگ فلو سینسر (Washing - D6)</span>
+          </div>
+        </div>
+        <div class="sensor-grid">
+          <div class="stat-cell">
+            <div class="stat-lbl">لیٹر (Liters)</div>
+            <div class="stat-val" id="wLitersVal">0.00 L</div>
+          </div>
+          <div class="stat-cell rate-cell">
+            <div class="stat-lbl">فی لیٹر ریٹ</div>
+            <div class="stat-val" id="wRateVal">Rs. 1.50</div>
+          </div>
+          <div class="stat-cell amount-cell">
+            <div class="stat-lbl">رقم (Amount)</div>
+            <div class="stat-val" id="wAmountVal">Rs. 0.00</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ابھی سنک کریں بٹن -->
+    <button type="button" class="btn-sync-full" onclick="syncDataNow()">☁️ ابھی سنک کریں</button>
+    <div class="msg-line" id="liveMsg"></div>
   </div>
-
-  <!-- تینوں سینسرز کے کارڈز -->
-  <div class="sensors-wrapper">
-    <!-- 1. مین فلو سینسر کارڈ -->
-    <div class="sensor-card card-main">
-      <div class="sensor-head">
-        <div class="sensor-title-wrap">
-          <span class="sensor-badge badge-main">1</span>
-          <span class="sensor-name">مین فلو سینسر (Main - D2)</span>
-        </div>
-      </div>
-      <div class="sensor-grid">
-        <div class="stat-cell">
-          <div class="stat-lbl">لیٹر (Liters)</div>
-          <div class="stat-val" id="mLitersVal">0.00 L</div>
-        </div>
-        <div class="stat-cell rate-cell">
-          <div class="stat-lbl">فی لیٹر ریٹ</div>
-          <div class="stat-val" id="mRateVal">Rs. 1.50</div>
-        </div>
-        <div class="stat-cell amount-cell">
-          <div class="stat-lbl">رقم (Amount)</div>
-          <div class="stat-val" id="mAmountVal">Rs. 0.00</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 2. 19 لیٹر فلو سینسر کارڈ -->
-    <div class="sensor-card card-19l">
-      <div class="sensor-head">
-        <div class="sensor-title-wrap">
-          <span class="sensor-badge badge-19l">2</span>
-          <span class="sensor-name">19 لیٹر فلو سینسر (19L - D5)</span>
-        </div>
-      </div>
-      <div class="sensor-grid">
-        <div class="stat-cell">
-          <div class="stat-lbl">لیٹر (Liters)</div>
-          <div class="stat-val" id="l19LitersVal">0.00 L</div>
-        </div>
-        <div class="stat-cell rate-cell">
-          <div class="stat-lbl">فی لیٹر ریٹ</div>
-          <div class="stat-val" id="l19RateVal">Rs. 1.50</div>
-        </div>
-        <div class="stat-cell amount-cell">
-          <div class="stat-lbl">رقم (Amount)</div>
-          <div class="stat-val" id="l19AmountVal">Rs. 0.00</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 3. واشنگ فلو سینسر کارڈ -->
-    <div class="sensor-card card-wash">
-      <div class="sensor-head">
-        <div class="sensor-title-wrap">
-          <span class="sensor-badge badge-wash">3</span>
-          <span class="sensor-name">واشنگ فلو سینسر (Washing - D6)</span>
-        </div>
-      </div>
-      <div class="sensor-grid">
-        <div class="stat-cell">
-          <div class="stat-lbl">لیٹر (Liters)</div>
-          <div class="stat-val" id="wLitersVal">0.00 L</div>
-        </div>
-        <div class="stat-cell rate-cell">
-          <div class="stat-lbl">فی لیٹر ریٹ</div>
-          <div class="stat-val" id="wRateVal">Rs. 1.50</div>
-        </div>
-        <div class="stat-cell amount-cell">
-          <div class="stat-lbl">رقم (Amount)</div>
-          <div class="stat-val" id="wAmountVal">Rs. 0.00</div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ابھی سنک کریں بٹن -->
-  <button type="button" class="btn-sync-full" onclick="syncDataNow()">☁️ ابھی سنک کریں</button>
-  <div class="msg-line" id="liveMsg"></div>
 </div>
 
 <script>
+  // ==================== پاسورڈ / پن لاک سسٹم (PIN: 3122) ====================
+  const CORRECT_PIN = '3122';
+  let enteredPin = '';
+
+  function renderPinDots(isError = false) {
+    for (let i = 0; i < 4; i++) {
+      const slot = document.getElementById(`pinSlot${i}`);
+      slot.classList.remove('filled', 'error');
+      if (isError) {
+        slot.classList.add('error');
+        slot.innerText = enteredPin[i] ? '●' : '';
+      } else if (enteredPin[i]) {
+        slot.classList.add('filled');
+        slot.innerText = '●';
+      } else {
+        slot.innerText = '';
+      }
+    }
+  }
+
+  function pressPinDigit(digit) {
+    if (enteredPin.length >= 4) return;
+    document.getElementById('pinErrorMsg').innerText = '';
+    enteredPin += digit;
+    renderPinDots(false);
+    if (enteredPin.length === 4) {
+      setTimeout(verifyPinCode, 150);
+    }
+  }
+
+  function backspacePin() {
+    if (enteredPin.length === 0) return;
+    document.getElementById('pinErrorMsg').innerText = '';
+    enteredPin = enteredPin.slice(0, -1);
+    renderPinDots(false);
+  }
+
+  function clearPinInput() {
+    enteredPin = '';
+    document.getElementById('pinErrorMsg').innerText = '';
+    renderPinDots(false);
+  }
+
+  function verifyPinCode() {
+    if (enteredPin === CORRECT_PIN) {
+      document.getElementById('pinLockScreen').style.display = 'none';
+      document.getElementById('appWrapper').style.display = 'block';
+      enteredPin = '';
+      renderPinDots(false);
+    } else {
+      const card = document.getElementById('pinCardBox');
+      document.getElementById('pinErrorMsg').innerText = '❌ غلط پاسورڈ! دوبارہ کوشش کریں';
+      renderPinDots(true);
+      card.classList.remove('shake');
+      void card.offsetWidth;
+      card.classList.add('shake');
+      setTimeout(() => {
+        enteredPin = '';
+        renderPinDots(false);
+      }, 650);
+    }
+  }
+
+  function lockAppScreen() {
+    enteredPin = '';
+    renderPinDots(false);
+    document.getElementById('pinErrorMsg').innerText = '';
+    document.getElementById('appWrapper').style.display = 'none';
+    document.getElementById('pinLockScreen').style.display = 'flex';
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (document.getElementById('pinLockScreen').style.display !== 'none') {
+      if (e.key >= '0' && e.key <= '9') {
+        pressPinDigit(e.key);
+      } else if (e.key === 'Backspace') {
+        backspacePin();
+      } else if (e.key === 'Enter') {
+        verifyPinCode();
+      }
+    }
+  });
+
+  // ==================== تھری فلو سینسر ٹرمینل لاجک ====================
   const FIREBASE_DB = "https://natural1-pure-life-default-rtdb.firebaseio.com/waterSystem";
   let usbPort = null;
   let usbWriter = null;
@@ -489,7 +783,7 @@
 
     document.getElementById("wLitersVal").innerText   = wL.toFixed(2) + " L";
     document.getElementById("wRateVal").innerText     = "Rs. " + rate.toFixed(2);
-    document.getElementById("wAmountVal").innerText   = "Rs. " + wAmt.toFixed(2);
+    document.getElementById("wAmountVal").innerText = "Rs. " + wAmt.toFixed(2);
   }
 
   window.onUsbDataReceived = function(line) {
