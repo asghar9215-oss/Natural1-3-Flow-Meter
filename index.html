@@ -153,6 +153,7 @@
   }
   .usb-pill.usb-live { background: linear-gradient(135deg, #16a34a, #15803d); }
   .usb-pill.cloud-live { background: linear-gradient(135deg, #0284c7, #0369a1); border: 1px solid #7dd3fc; }
+  .usb-pill.offline-saved { background: linear-gradient(135deg, #d97706, #b45309); border: 1px solid #fde047; }
 
   .usb-connect-box {
     background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
@@ -235,7 +236,6 @@
   }
   .msg-line { text-align: center; font-size: 12px; font-weight: 900; margin-top: 9px; min-height: 16px; color: #15803d; }
 
-  /* ڈیٹیل پیجز (3 فلو سینسر) */
   .detail-page { display: none; animation: fadeInPage 0.18s ease; }
   .detail-page.active { display: block; }
   @keyframes fadeInPage {
@@ -332,7 +332,7 @@
     font-weight: 700; background: #f8fafc; border-radius: 9px; border: 1px dashed #cbd5e1;
   }
 
-  /* ==================== ایپ 2: مینیجر بابر ایپ 12 نوزل واٹر (آف لائن + آن لائن دونوں میں چلے گی) ==================== */
+  /* ==================== ایپ 2: مینیجر بابر ایپ 12 نوزل واٹر ==================== */
   #babarAppContainer {
     display: none;
     max-width: 780px;
@@ -378,10 +378,10 @@
     display: inline-flex; align-items: center; gap: 3px;
   }
   .online { background: #ffffff; color: #15803d; }
-  .offline { background: #fee2e2; color: #b91c1c; }
+  .offline { background: #fef3c7; color: #92400e; }
   .dot { height: 6px; width: 6px; border-radius: 50%; display: inline-block; }
   .online .dot { background: #16a34a; }
-  .offline .dot { background: #dc2626; }
+  .offline .dot { background: #d97706; }
 
   .section-bar {
     width: 100%; background: linear-gradient(135deg, #15803d, #16a34a); color: #ffffff;
@@ -499,7 +499,6 @@
   .req-status-alert { margin-bottom: 6px; padding: 6px; border-radius: 8px; font-size: 11.5px; font-weight: bold; text-align: center; display: none; }
   .req-pending { background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; display: block; }
 
-  /* رسید پوپ اپ (دونوں ایپس کے لیے) */
   .modal-overlay {
     display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
     background: rgba(15, 23, 42, 0.78); z-index: 9999;
@@ -535,9 +534,9 @@
   <div id="pinCardBox" class="pin-card">
     <div class="pin-title-badge">💧 Natural1 Pure Life - Water System</div>
     <div class="pin-logos">
-      <img src="https://i.ibb.co/0RNnDYdB/85c170a0-43a4-4e18-ba88-c6c39cdf8e3c-1-all-13501.jpg" alt="Logo" class="pin-logo-sm">
-      <img src="https://i.ibb.co/NdCZgBjM/85c170a0-43a4-4e18-ba88-c6c39cdf8e3c-1-all-13867.jpg" alt="Main Logo" class="pin-logo-lg">
-      <img src="https://i.ibb.co/Qj77DTbD/136711.jpg" alt="Logo" class="pin-logo-sm">
+      <img src="https://i.ibb.co/0RNnDYdB/85c170a0-43a4-4e18-ba88-c6c39cdf8e3c-1-all-13501.jpg" alt="Logo" class="pin-logo-sm" onerror="this.style.display='none'">
+      <img src="https://i.ibb.co/NdCZgBjM/85c170a0-43a4-4e18-ba88-c6c39cdf8e3c-1-all-13867.jpg" alt="Main Logo" class="pin-logo-lg" onerror="this.style.display='none'">
+      <img src="https://i.ibb.co/Qj77DTbD/136711.jpg" alt="Logo" class="pin-logo-sm" onerror="this.style.display='none'">
     </div>
     <h3 class="pin-heading">🔐 سیکیورٹی پاسورڈ</h3>
     <p class="pin-sub">ایپ کھولنے کے لیے 4 ہندسوں کا پن درج کریں</p>
@@ -594,7 +593,6 @@
         </div>
       </div>
 
-      <!-- ہوم پیج -->
       <div id="homeMenuPage">
         <div class="usb-connect-box">
           <div class="mode-info-text" id="lastCloudSyncLabel">USB OTG کیبل کے ذریعے ماڈول سے جڑیں (فل آف لائن)</div>
@@ -602,7 +600,6 @@
         </div>
 
         <div class="sensors-wrapper">
-          <!-- 1. مین فلو سینسر (Main - D2) -->
           <div class="sensor-card card-main" onclick="openSensorPage('pageMain')">
             <div class="sensor-head">
               <div class="sensor-title-wrap">
@@ -627,7 +624,6 @@
             </div>
           </div>
 
-          <!-- 2. 19 لیٹر فلو سینسر (19L - D5) -->
           <div class="sensor-card card-19l" onclick="openSensorPage('page19L')">
             <div class="sensor-head">
               <div class="sensor-title-wrap">
@@ -652,7 +648,6 @@
             </div>
           </div>
 
-          <!-- 3. واشنگ فلو سینسر (Washing - D6) -->
           <div class="sensor-card card-wash" onclick="openSensorPage('pageWash')">
             <div class="sensor-head">
               <div class="sensor-title-wrap">
@@ -811,7 +806,6 @@
       </div>
     </div>
 
-    <!-- نیچے والے بڑے بٹن -->
     <div id="homeBottomButtons">
       <div class="action-buttons-stack">
         <button type="button" class="btn-sync-full" onclick="syncDataNow()">☁️ ابھی سنک کریں</button>
@@ -821,7 +815,7 @@
     </div>
   </div>
 
-  <!-- ==================== ایپ نمبر 2: مینیجر بابر ایپ 12 نوزل واٹر (آن لائن + آف لائن دونوں میں کھلے گی) ==================== -->
+  <!-- ==================== ایپ نمبر 2: مینیجر بابر ایپ 12 نوزل واٹر ==================== -->
   <div id="babarAppContainer">
     <div class="top-brand-bar">
       <div class="app-top-title-wrap">
@@ -832,22 +826,21 @@
       <div class="top-logos-row">
         <div class="dt-box" id="babarLiveTime">--:--:--</div>
         <div class="logos-center">
-          <img src="https://i.ibb.co/0RNnDYdB/85c170a0-43a4-4e18-ba88-c6c39cdf8e3c-1-all-13501.jpg" alt="Logo" class="logo-small">
-          <img src="https://i.ibb.co/NdCZgBjM/85c170a0-43a4-4e18-ba88-c6c39cdf8e3c-1-all-13867.jpg" alt="Main Logo" class="logo-main">
-          <img src="https://i.ibb.co/Qj77DTbD/136711.jpg" alt="Logo" class="logo-small">
+          <img src="https://i.ibb.co/0RNnDYdB/85c170a0-43a4-4e18-ba88-c6c39cdf8e3c-1-all-13501.jpg" alt="Logo" class="logo-small" onerror="this.style.display='none'">
+          <img src="https://i.ibb.co/NdCZgBjM/85c170a0-43a4-4e18-ba88-c6c39cdf8e3c-1-all-13867.jpg" alt="Main Logo" class="logo-main" onerror="this.style.display='none'">
+          <img src="https://i.ibb.co/Qj77DTbD/136711.jpg" alt="Logo" class="logo-small" onerror="this.style.display='none'">
         </div>
         <div class="dt-box" id="babarLiveDate">--/--/----</div>
       </div>
     </div>
 
-    <!-- پیج 1: بابر ڈیش بورڈ -->
     <div id="babarMainDashboardPage" class="babar-page active">
       <div class="section-bar">
         <div class="bar-right-group">
           <span>📊 کل جمع شدہ ریکارڈ</span>
           <div id="babarStatusBadge" class="status-badge offline">
             <span class="dot"></span>
-            <span id="babarStatusText">آف لائن</span>
+            <span id="babarStatusText">محفوظ شدہ</span>
           </div>
         </div>
         <span style="direction:ltr;">کل: <span id="grandTotalLiters">0 L</span></span>
@@ -955,7 +948,6 @@
       </div>
     </div>
 
-    <!-- پیج 2: کلوز ریکویسٹ خلاصہ -->
     <div id="babarCloseRequestPage" class="babar-page">
       <div class="req-header-bar">
         <h3>📋 کلوزنگ ریکویسٹ</h3>
@@ -1008,11 +1000,99 @@
   </div>
 </div>
 
-<!-- Firebase SDKs (آن لائن ہونے پر لوڈ ہوں گے، آف لائن ہونے پر ایپ بغیر رکاوٹ چلے گی) -->
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
 
 <script>
+  // ==================== تہرا آف لائن اسٹوریج سسٹم (Android Native + IndexedDB + localStorage) ====================
+  const OfflineVault = {
+    dbName: "Natural1OfflineVaultDB",
+    storeName: "kv_store",
+    idb: null,
+    initPromise: null,
+
+    init() {
+      if (this.initPromise) return this.initPromise;
+      this.initPromise = new Promise((resolve) => {
+        if (!window.indexedDB) { resolve(null); return; }
+        try {
+          const req = indexedDB.open(this.dbName, 1);
+          req.onupgradeneeded = (e) => {
+            const db = e.target.result;
+            if (!db.objectStoreNames.contains(this.storeName)) {
+              db.createObjectStore(this.storeName);
+            }
+          };
+          req.onsuccess = (e) => {
+            this.idb = e.target.result;
+            resolve(this.idb);
+          };
+          req.onerror = () => resolve(null);
+        } catch (e) { resolve(null); }
+      });
+      return this.initPromise;
+    },
+
+    save(key, obj) {
+      const jsonStr = JSON.stringify(obj);
+      // 1. localStorage میں محفوظ کریں
+      try { localStorage.setItem(key, jsonStr); } catch (e) {}
+      // 2. Android Native SharedPreferences Bridge (اگر ایپ میں موجود ہو)
+      try {
+        if (window.AndroidUsb && typeof window.AndroidUsb.saveData === "function") {
+          window.AndroidUsb.saveData(key, jsonStr);
+        } else if (window.AndroidStorage && typeof window.AndroidStorage.saveData === "function") {
+          window.AndroidStorage.saveData(key, jsonStr);
+        }
+      } catch (e) {}
+      // 3. IndexedDB میں محفوظ کریں
+      this.init().then((db) => {
+        if (!db) return;
+        try {
+          const tx = db.transaction(this.storeName, "readwrite");
+          tx.objectStore(this.storeName).put(jsonStr, key);
+        } catch (e) {}
+      });
+    },
+
+    async load(key) {
+      // 1. پہلے Android Native SharedPreferences سے چیک کریں (یہ آن لائن اور آف لائن دونوں میں مشترکہ ہوتا ہے!)
+      try {
+        let nativeVal = null;
+        if (window.AndroidUsb && typeof window.AndroidUsb.loadData === "function") {
+          nativeVal = window.AndroidUsb.loadData(key);
+        } else if (window.AndroidStorage && typeof window.AndroidStorage.loadData === "function") {
+          nativeVal = window.AndroidStorage.loadData(key);
+        }
+        if (nativeVal && nativeVal !== "null" && nativeVal !== "") {
+          return JSON.parse(nativeVal);
+        }
+      } catch (e) {}
+
+      // 2. پھر localStorage چیک کریں
+      try {
+        const lsVal = localStorage.getItem(key);
+        if (lsVal) return JSON.parse(lsVal);
+      } catch (e) {}
+
+      // 3. آخر میں IndexedDB چیک کریں
+      const db = await this.init();
+      if (!db) return null;
+      return new Promise((resolve) => {
+        try {
+          const tx = db.transaction(this.storeName, "readonly");
+          const req = tx.objectStore(this.storeName).get(key);
+          req.onsuccess = () => {
+            if (req.result) {
+              try { resolve(JSON.parse(req.result)); } catch (e) { resolve(null); }
+            } else { resolve(null); }
+          };
+          req.onerror = () => resolve(null);
+        } catch (e) { resolve(null); }
+      });
+    }
+  };
+
   // ==================== 1. پاسورڈ لاک سسٹم (PIN: 3122) ====================
   const CORRECT_PIN = '3122';
   const SESSION_UNLOCK_KEY = 'natural1_app_unlocked';
@@ -1101,7 +1181,7 @@
     }
   });
 
-  // ==================== 2. دونوں ایپس کے درمیان سوئچنگ (آن لائن + آف لائن 100% ورکنگ) ====================
+  // ==================== 2. دونوں ایپس کے درمیان سوئچنگ ====================
   function switchToBabar12NozzleApp() {
     document.getElementById('sensor3AppContainer').style.display = 'none';
     document.getElementById('babarAppContainer').style.display = 'block';
@@ -1118,7 +1198,7 @@
     window.scrollTo(0, 0);
   }
 
-  // ==================== 3. ایپ 1: 3 فلو سینسر کا مکمل لاجک ====================
+  // ==================== 3. ایپ 1: 3 فلو سینسر لاجک ====================
   function openSensorPage(pageId) {
     document.getElementById('homeMenuPage').style.display = 'none';
     document.getElementById('homeBottomButtons').style.display = 'none';
@@ -1157,7 +1237,8 @@
       mL: 0, mP: 0, mPPL: 450,
       l19L: 0, l19P: 0, l19PPL: 450,
       wL: 0, wP: 0, wPPL: 450,
-      rate: 1.5
+      rate: 1.5,
+      savedAtStr: ""
     },
     daily24h: {
       dayId: "", dateStr: "",
@@ -1173,23 +1254,8 @@
     batches19List: []
   };
 
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) {
-      const parsed = JSON.parse(raw);
-      appState = {
-        ...appState, ...parsed,
-        lastKnown: { ...appState.lastKnown, ...(parsed.lastKnown || {}) },
-        daily24h: { ...appState.daily24h, ...(parsed.daily24h || {}) },
-        history24h: { ...appState.history24h, ...(parsed.history24h || {}) },
-        batch19: { ...appState.batch19, ...(parsed.batch19 || {}) },
-        batches19List: Array.isArray(parsed.batches19List) ? parsed.batches19List : []
-      };
-    }
-  } catch (e) {}
-
   function saveStateToLocal() {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) {}
+    OfflineVault.save(STORAGE_KEY, appState);
   }
 
   function getDayInfo(now = new Date()) {
@@ -1238,14 +1304,12 @@
     const dayInfo = getDayInfo(now);
     const remTxt = formatDuration(dayInfo.remMs);
 
-    // ایپ 1 گھڑی
     document.getElementById("liveClock").innerText = "🕒 " + timeStr;
     document.getElementById("liveDate").innerText = "📅 " + dayInfo.dateStr;
     document.getElementById("cd19").innerText = remTxt;
     document.getElementById("cdMain").innerText = remTxt;
     document.getElementById("cdWash").innerText = remTxt;
 
-    // ایپ 2 گھڑی
     document.getElementById("babarLiveTime").innerText = timeStr;
     document.getElementById("babarLiveDate").innerText = dayInfo.dateStr;
     document.getElementById("currentDayLabel").innerText = dayInfo.dateStr;
@@ -1407,7 +1471,7 @@
 
   function updateModeBadge(usbActive, onlineActive) {
     const pill = document.getElementById("usbStatusPill");
-    pill.classList.remove("usb-live", "cloud-live");
+    pill.classList.remove("usb-live", "cloud-live", "offline-saved");
     if (usbActive) {
       pill.classList.add("usb-live");
       pill.innerText = "🔌 USB لائیو";
@@ -1415,7 +1479,8 @@
       pill.classList.add("cloud-live");
       pill.innerText = "☁️ آن لائن";
     } else {
-      pill.innerText = "🔌 USB منقطع";
+      pill.classList.add("offline-saved");
+      pill.innerText = "💾 آف لائن محفوظ";
     }
   }
 
@@ -1440,6 +1505,15 @@
     d24.todayWashL = Math.max(0, wL - d24.baseWashL);
 
     process19LBatchTracking(l19L, l19P, rate);
+
+    if (sourceLabel) {
+      const nowTime = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      lk.savedAtStr = `${sourceLabel}: ${nowTime}`;
+    }
+    if (lk.savedAtStr) {
+      document.getElementById("lastCloudSyncLabel").innerText = lk.savedAtStr;
+    }
+
     saveStateToLocal();
 
     document.getElementById("mLitersVal").innerText   = mL.toFixed(2) + " L";
@@ -1471,11 +1545,6 @@
     document.getElementById("wAmountVal2").innerText   = "Rs. " + (wL * rate).toFixed(2);
     document.getElementById("dWashLiters").innerText   = d24.todayWashL.toFixed(2) + " L";
     document.getElementById("dWashAmount").innerText   = "Rs. " + (d24.todayWashL * rate).toFixed(2);
-
-    if (sourceLabel) {
-      const nowTime = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-      document.getElementById("lastCloudSyncLabel").innerText = `${sourceLabel}: ${nowTime}`;
-    }
   }
 
   function renderAllLists() {
@@ -1627,7 +1696,7 @@
         document.getElementById("liveMsg").innerText = "USB کنکشن ایرر: " + err.message;
       }
     } else {
-      document.getElementById("liveMsg").innerText = "USB OTG کیبل لگانے پر خودکار جڑ جائے گا، یا انٹرنیٹ سے اپڈیٹ ملے گی۔";
+      document.getElementById("liveMsg").innerText = "USB OTG کیبل لگانے پر خودکار جڑ جائے گا، یا آف لائن محفوظ ڈیٹا نظر آئے گا۔";
     }
   }
 
@@ -1668,7 +1737,7 @@
         if (isManual) {
           const msgEl = document.getElementById("liveMsg");
           msgEl.style.color = "#15803d";
-          msgEl.innerText = "✅ آن لائن کلاؤڈ سے تازہ ترین ڈیٹا لوڈ ہو گیا!";
+          msgEl.innerText = "✅ آن لائن کلاؤڈ سے تازہ ترین ڈیٹا لوڈ اور محفوظ ہو گیا!";
         }
       } else if (isUsbConnected) {
         updateUIWithData({ rate: rateVal });
@@ -1704,6 +1773,13 @@
     const msgEl = document.getElementById("liveMsg");
 
     if (!isUsbConnected) {
+      if (!navigator.onLine) {
+        if (!isAutoTimer) {
+          msgEl.style.color = "#b45309";
+          msgEl.innerText = "💾 انٹرنیٹ بند ہے — پچھلا محفوظ شدہ آف لائن ڈیٹا دکھایا جا رہا ہے۔";
+        }
+        return;
+      }
       if (!isAutoTimer) {
         msgEl.style.color = "#0369a1";
         msgEl.innerText = "☁️ آن لائن سرور سے تازہ ڈیٹا چیک کیا جا رہا ہے...";
@@ -1758,8 +1834,8 @@
     }
   }
 
-  // ==================== 4. ایپ 2: مینیجر بابر ایپ 12 نوزل واٹر (آف لائن کیشے + آن لائن Firebase) ====================
-  const BABAR_STORAGE_KEY = "babar_12nozzle_offline_cache_v1";
+  // ==================== 4. ایپ 2: مینیجر بابر ایپ 12 نوزل واٹر ====================
+  const BABAR_STORAGE_KEY = "babar_12nozzle_offline_cache_v2";
   const BOTTLE_PATH = '/afuma_water/machine_01/bottles_48h_log';
   const BOTTLE_RATE_PATH = '/afuma_water/settings/ratePerLiter';
   const CLOSE_REQ_PATH = '/waterSystem/closeRequest';
@@ -1775,28 +1851,56 @@
     liveBatch1500: 0,
     cumState: null,
     dailyState: null,
-    historyItems: []
+    historyItems: [],
+    lastBatchTimeStr: "تازہ بیچ"
   };
 
-  try {
-    const rawBabar = localStorage.getItem(BABAR_STORAGE_KEY);
-    if (rawBabar) {
-      const parsedBabar = JSON.parse(rawBabar);
-      babarState = { ...babarState, ...parsedBabar };
-    }
-  } catch (e) {}
-
   function saveBabarCacheToLocal() {
-    try {
-      localStorage.setItem(BABAR_STORAGE_KEY, JSON.stringify(babarState));
-    } catch (e) {}
+    OfflineVault.save(BABAR_STORAGE_KEY, babarState);
   }
 
   let db = null;
   let dbConnected = false;
   let isProcessingRollover = false;
 
-  // اگر انٹرنیٹ بند ہو اور Firebase SDK لوڈ نہ بھی ہو تو ایپ کریش نہ ہو
+  // آن لائن ہونے پر REST API سے بھی بابر ایپ کا ڈیٹا کھینچنے کا بیک اپ (تاکہ اگر SDK سلو ہو تب بھی ڈیٹا فوراً محفوظ ہو)
+  async function fetchBabarFromRestBackup() {
+    if (!navigator.onLine) return;
+    try {
+      const res = await fetch("https://natural1-pure-life-default-rtdb.firebaseio.com/afuma_water.json?t=" + Date.now());
+      const afuma = await res.json();
+      if (!afuma) return;
+
+      if (afuma.settings && afuma.settings.ratePerLiter !== undefined) {
+        babarState.savedBottleRate = parseFloat(afuma.settings.ratePerLiter) || 0;
+      }
+      const m01 = afuma.machine_01 || {};
+      if (m01.bottles_48h_log) {
+        const bLog = m01.bottles_48h_log;
+        babarState.t500 = bLog.total_500ml ? Number(bLog.total_500ml) : 0;
+        babarState.t1500 = bLog.total_1500ml ? Number(bLog.total_1500ml) : 0;
+        babarState.liveBatch500 = bLog.transferred_500ml !== undefined ? Number(bLog.transferred_500ml) : 0;
+        babarState.liveBatch1500 = bLog.transferred_1500ml !== undefined ? Number(bLog.transferred_1500ml) : 0;
+      }
+      if (m01.cumulative_24h_totals) {
+        babarState.cumState = m01.cumulative_24h_totals;
+      }
+      if (m01.current_24h_tracker) {
+        babarState.dailyState = m01.current_24h_tracker;
+      }
+      if (m01.history_24h) {
+        const hObj = m01.history_24h;
+        const arr = Object.keys(hObj).map(k => ({ id: k, ...hObj[k] }));
+        arr.sort((a, b) => (b.closedTimestamp || 0) - (a.closedTimestamp || 0));
+        babarState.historyItems = arr;
+      }
+
+      saveBabarCacheToLocal();
+      updateBabarAllDisplays();
+      renderBabarHistoryList();
+    } catch (e) {}
+  }
+
   try {
     if (typeof firebase !== "undefined") {
       const firebaseConfig = {
@@ -1820,14 +1924,15 @@
 
       db.ref(BOTTLE_PATH).on('value', (snap) => {
         const data = snap.val();
-        babarState.t500 = data && data.total_500ml ? Number(data.total_500ml) : 0;
-        babarState.t1500 = data && data.total_1500ml ? Number(data.total_1500ml) : 0;
-        babarState.liveBatch500 = data && data.transferred_500ml !== undefined ? Number(data.transferred_500ml) : 0;
-        babarState.liveBatch1500 = data && data.transferred_1500ml !== undefined ? Number(data.transferred_1500ml) : 0;
+        if (!data) return;
+        babarState.t500 = data.total_500ml ? Number(data.total_500ml) : 0;
+        babarState.t1500 = data.total_1500ml ? Number(data.total_1500ml) : 0;
+        babarState.liveBatch500 = data.transferred_500ml !== undefined ? Number(data.transferred_500ml) : 0;
+        babarState.liveBatch1500 = data.transferred_1500ml !== undefined ? Number(data.transferred_1500ml) : 0;
 
-        if (data && (babarState.liveBatch500 > 0 || babarState.liveBatch1500 > 0)) {
+        if (babarState.liveBatch500 > 0 || babarState.liveBatch1500 > 0) {
           const nowTime = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
-          document.getElementById('liveLastSyncTime').innerText = `اپڈیٹ: ${nowTime}`;
+          babarState.lastBatchTimeStr = `اپڈیٹ: ${nowTime}`;
         }
         saveBabarCacheToLocal();
         updateBabarAllDisplays();
@@ -1835,38 +1940,41 @@
       });
 
       db.ref(CUMULATIVE_PATH).on('value', (snap) => {
-        babarState.cumState = snap.val() || null;
-        saveBabarCacheToLocal();
-        updateBabarAllDisplays();
-        syncCumulativeAnd24hDay();
+        if (snap.val()) {
+          babarState.cumState = snap.val();
+          saveBabarCacheToLocal();
+          updateBabarAllDisplays();
+          syncCumulativeAnd24hDay();
+        }
       });
 
       db.ref(DAILY_TRACKER_PATH).on('value', (snap) => {
-        babarState.dailyState = snap.val() || null;
-        saveBabarCacheToLocal();
-        updateBabarAllDisplays();
-        syncCumulativeAnd24hDay();
+        if (snap.val()) {
+          babarState.dailyState = snap.val();
+          saveBabarCacheToLocal();
+          updateBabarAllDisplays();
+          syncCumulativeAnd24hDay();
+        }
       });
 
       db.ref(HISTORY_24H_PATH).on('value', (snap) => {
         const val = snap.val();
-        babarState.historyItems = [];
         if (val) {
-          Object.keys(val).forEach((key) => {
-            babarState.historyItems.push({ id: key, ...val[key] });
-          });
+          babarState.historyItems = Object.keys(val).map(key => ({ id: key, ...val[key] }));
           babarState.historyItems.sort((a, b) => (b.closedTimestamp || 0) - (a.closedTimestamp || 0));
+          saveBabarCacheToLocal();
+          document.getElementById('historyCountBadge').innerText = babarState.historyItems.length;
+          renderBabarHistoryList();
         }
-        saveBabarCacheToLocal();
-        document.getElementById('historyCountBadge').innerText = babarState.historyItems.length;
-        renderBabarHistoryList();
       });
 
       db.ref(BOTTLE_RATE_PATH).on('value', (snap) => {
         const val = snap.val();
-        babarState.savedBottleRate = val !== null ? parseFloat(val) : 0;
-        saveBabarCacheToLocal();
-        updateBabarAllDisplays();
+        if (val !== null) {
+          babarState.savedBottleRate = parseFloat(val);
+          saveBabarCacheToLocal();
+          updateBabarAllDisplays();
+        }
       });
 
       db.ref(CLOSE_REQ_PATH).on('value', (snap) => {
@@ -1901,7 +2009,7 @@
       text.innerText = 'آن لائن';
     } else {
       badge.className = 'status-badge offline';
-      text.innerText = 'آف لائن';
+      text.innerText = 'آف لائن محفوظ';
     }
   }
   setInterval(updateBabarConnectionBadge, 2000);
@@ -1990,7 +2098,7 @@
   }
 
   function updateBabarAllDisplays() {
-    const { cumState, dailyState, t500, t1500, liveBatch500, liveBatch1500, savedBottleRate, historyItems } = babarState;
+    const { cumState, dailyState, t500, t1500, liveBatch500, liveBatch1500, savedBottleRate, historyItems, lastBatchTimeStr } = babarState;
 
     const c500 = cumState ? Number(cumState.total500 || 0) : 0;
     const c1500 = cumState ? Number(cumState.total1500 || 0) : 0;
@@ -2024,6 +2132,7 @@
     document.getElementById('liveBatch1500').innerText = liveBatch1500;
     document.getElementById('liveBatchLit500').innerText = fmtL(liveBatch500 * 0.5);
     document.getElementById('liveBatchLit1500').innerText = fmtL(liveBatch1500 * 1.5);
+    document.getElementById('liveLastSyncTime').innerText = lastBatchTimeStr || "تازہ بیچ";
 
     document.getElementById('reqCount500').innerText = t500;
     document.getElementById('reqLiters500').innerText = fmtL(liters500);
@@ -2145,16 +2254,42 @@
     });
   }
 
-  // ابتدائی لوڈنگ (آف لائن اور آن لائن دونوں کے لیے)
-  recoverUnfinishedPowerCutBatch();
-  updateUIWithData(appState.lastKnown);
-  renderAllLists();
-  updateBabarAllDisplays();
-  renderBabarHistoryList();
-  updateClockAndTimers();
-  setInterval(() => fetchLiveFromCloud(false), 5000);
-  fetchLiveFromCloud(false);
-  setInterval(() => syncDataNow(true), 600000);
+  // ==================== 5. ایپ شروع ہوتے ہی آف لائن میموری سے تمام پچھلا ڈیٹا لوڈ کریں ====================
+  (async function bootstrapOfflineAndOnlineData() {
+    const savedApp1 = await OfflineVault.load(STORAGE_KEY);
+    if (savedApp1) {
+      appState = {
+        ...appState, ...savedApp1,
+        lastKnown: { ...appState.lastKnown, ...(savedApp1.lastKnown || {}) },
+        daily24h: { ...appState.daily24h, ...(savedApp1.daily24h || {}) },
+        history24h: { ...appState.history24h, ...(savedApp1.history24h || {}) },
+        batch19: { ...appState.batch19, ...(savedApp1.batch19 || {}) },
+        batches19List: Array.isArray(savedApp1.batches19List) ? savedApp1.batches19List : []
+      };
+    }
+
+    const savedApp2 = await OfflineVault.load(BABAR_STORAGE_KEY);
+    if (savedApp2) {
+      babarState = { ...babarState, ...savedApp2 };
+    }
+
+    recoverUnfinishedPowerCutBatch();
+    updateUIWithData(appState.lastKnown);
+    renderAllLists();
+    updateBabarAllDisplays();
+    renderBabarHistoryList();
+    updateClockAndTimers();
+    updateModeBadge(isUsbConnected, navigator.onLine);
+    updateBabarConnectionBadge();
+
+    fetchLiveFromCloud(false);
+    fetchBabarFromRestBackup();
+    setInterval(() => {
+      fetchLiveFromCloud(false);
+      fetchBabarFromRestBackup();
+    }, 5000);
+    setInterval(() => syncDataNow(true), 600000);
+  })();
 </script>
 </body>
 </html>
