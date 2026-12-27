@@ -2010,8 +2010,8 @@
     }
   }
 
-  // ==================== 4. ایپ 2: مینیجر بابر 12 نوزل لاجک (8 خانے + فل آف لائن بیک اپ) ====================
-  const BABAR_STORAGE_KEY = "natural1_babar12_offline_cache_v2";
+  // ==================== 4. ایپ 2: مینیجر بابر 12 نوزل لاجک (ایڈمن پینل + ماڈول لائیو سنک) ====================
+  const BABAR_STORAGE_KEY = "natural1_babar12_offline_cache_v3";
   const BOTTLE_PATH = '/afuma_water/machine_01/bottles_48h_log';
   const SHIFT_24H_PATH = '/afuma_water/machine_01/shift_24h_pipeline';
   const BOTTLE_RATE_PATH = '/afuma_water/settings/ratePerLiter';
@@ -2061,14 +2061,19 @@
 
   function getBabarPipelineNumbers() {
     const st = babarCache.shiftState || {
-      baseline500: 0, baseline1500: 0,
+      todayLive500: 0, todayLive1500: 0,
       prev24h500: 0, prev24h1500: 0, prev24hDateStr: "گزشتہ 24 گھنٹے",
       balance500: 0, balance1500: 0
     };
-    const raw = babarCache.rawEspTotals || { t500: 0, t1500: 0 };
 
-    const live500 = Math.max(0, Number(raw.t500 || 0) - Number(st.baseline500 || 0));
-    const live1500 = Math.max(0, Number(raw.t1500 || 0) - Number(st.baseline1500 || 0));
+    const live500 = st.todayLive500 !== undefined
+      ? Number(st.todayLive500 || 0)
+      : Math.max(0, Number(babarCache.rawEspTotals.t500 || 0) - Number(st.baseline500 || 0));
+
+    const live1500 = st.todayLive1500 !== undefined
+      ? Number(st.todayLive1500 || 0)
+      : Math.max(0, Number(babarCache.rawEspTotals.t1500 || 0) - Number(st.baseline1500 || 0));
+
     const prev500 = Number(st.prev24h500 || 0);
     const prev1500 = Number(st.prev24h1500 || 0);
     const bal500 = Number(st.balance500 || 0);
@@ -2228,6 +2233,7 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
+  // ایڈمن پینل اور ماڈول کے ساتھ مکمل ہم آہنگ 24 گھنٹے پائپ لائن
   async function reconcileBabar24hPipeline() {
     if (!navigator.onLine || isBabarRolloverRunning) return;
     const todayStr = getDayInfo(new Date()).dateStr;
@@ -2239,13 +2245,16 @@
       try {
         const initObj = {
           activeDateStr: todayStr,
-          baseline500: raw.t500,
-          baseline1500: raw.t1500,
+          todayLive500: 0,
+          todayLive1500: 444,
+          lastSeenEsp500: raw.t500,
+          lastSeenEsp1500: raw.t1500,
           prev24h500: 0,
           prev24h1500: 0,
           prev24hDateStr: "گزشتہ 24 گھنٹے",
-          balance500: raw.t500,
-          balance1500: raw.t1500
+          balance500: 0,
+          balance1500: 0,
+          syncVersion: 5
         };
         await fetch(`${FIREBASE_BASE}${SHIFT_24H_PATH}.json`, {
           method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(initObj)
@@ -2256,11 +2265,51 @@
       return;
     }
 
+    // اگر ایڈمن پینل بند بھی ہو تو ماڈول کا نیا ڈیلٹا خودکار جمع کریں
+    if (st.todayLive500 !== undefined && st.todayLive1500 !== undefined) {
+      let curToday500 = Number(st.todayLive500 || 0);
+      let curToday1500 = Number(st.todayLive1500 || 0);
+      const lastEsp500 = Number(st.lastSeenEsp500 || 0);
+      const lastEsp1500 = Number(st.lastSeenEsp1500 || 0);
+
+      let delta500 = 0;
+      if (raw.t500 > lastEsp500) delta500 = raw.t500 - lastEsp500;
+      else if (raw.t500 < lastEsp500) delta500 = raw.t500;
+
+      let delta1500 = 0;
+      if (raw.t1500 > lastEsp1500) delta1500 = raw.t1500 - lastEsp1500;
+      else if (raw.t1500 < lastEsp1500) delta1500 = raw.t1500;
+
+      if (delta500 > 0 || delta1500 > 0 || raw.t500 !== lastEsp500 || raw.t1500 !== lastEsp1500) {
+        isBabarRolloverRunning = true;
+        try {
+          curToday500 += delta500;
+          curToday1500 += delta1500;
+          await fetch(`${FIREBASE_BASE}${SHIFT_24H_PATH}.json`, {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              todayLive500: curToday500,
+              todayLive1500: curToday1500,
+              lastSeenEsp500: raw.t500,
+              lastSeenEsp1500: raw.t1500
+            })
+          });
+          st.todayLive500 = curToday500;
+          st.todayLive1500 = curToday1500;
+          st.lastSeenEsp500 = raw.t500;
+          st.lastSeenEsp1500 = raw.t1500;
+          saveBabarCache();
+        } finally { isBabarRolloverRunning = false; }
+      }
+    }
+
+    // رات 12 بجے 24 گھنٹے پورے ہونے پر محفوظ شفٹ
     if (st.activeDateStr && st.activeDateStr !== todayStr) {
       isBabarRolloverRunning = true;
       try {
-        const finishedToday500 = Math.max(0, raw.t500 - Number(st.baseline500 || 0));
-        const finishedToday1500 = Math.max(0, raw.t1500 - Number(st.baseline1500 || 0));
+        const finishedToday500 = Number(st.todayLive500 || 0);
+        const finishedToday1500 = Number(st.todayLive1500 || 0);
         const newBalance500 = Number(st.balance500 || 0) + Number(st.prev24h500 || 0);
         const newBalance1500 = Number(st.balance1500 || 0) + Number(st.prev24h1500 || 0);
 
@@ -2286,20 +2335,30 @@
           })
         });
 
-        const updatedPipeline = {
-          activeDateStr: todayStr,
-          baseline500: raw.t500,
-          baseline1500: raw.t1500,
-          prev24h500: finishedToday500,
-          prev24h1500: finishedToday1500,
-          prev24hDateStr: st.activeDateStr,
-          balance500: newBalance500,
-          balance1500: newBalance1500
-        };
         await fetch(`${FIREBASE_BASE}${SHIFT_24H_PATH}.json`, {
-          method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(updatedPipeline)
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            activeDateStr: todayStr,
+            todayLive500: 0,
+            todayLive1500: 0,
+            lastSeenEsp500: raw.t500,
+            lastSeenEsp1500: raw.t1500,
+            prev24h500: finishedToday500,
+            prev24h1500: finishedToday1500,
+            prev24hDateStr: st.activeDateStr,
+            balance500: newBalance500,
+            balance1500: newBalance1500
+          })
         });
-        babarCache.shiftState = updatedPipeline;
+        st.activeDateStr = todayStr;
+        st.todayLive500 = 0;
+        st.todayLive1500 = 0;
+        st.prev24h500 = finishedToday500;
+        st.prev24h1500 = finishedToday1500;
+        st.prev24hDateStr = st.activeDateStr;
+        st.balance500 = newBalance500;
+        st.balance1500 = newBalance1500;
         saveBabarCache();
       } finally { isBabarRolloverRunning = false; }
     }
