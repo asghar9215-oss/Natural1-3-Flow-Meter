@@ -1,4 +1,4 @@
-name: Build Natural1 Pure Life USB APK
+name: Build Manager Babar 12 Bottle APK
 
 on:
   push:
@@ -52,22 +52,20 @@ jobs:
               resized = square_img.resize((px, px), Image.Resampling.LANCZOS)
               resized.save(f"{out_dir}/ic_launcher.png")
               resized.save(f"{out_dir}/ic_launcher_round.png")
-          print("Custom Natural1 Pure Life logo applied successfully!")
+          print("Logo icons generated successfully!")
           '
 
-      - name: Create Android USB WebView Project (One-Time APK + Auto Live & Offline Sync)
+      - name: Create Android Auto-Updating WebView Project
         env:
           REPO_FULL: ${{ github.repository }}
-          BRANCH_NAME: ${{ github.ref_name }}
         run: |
           OWNER=$(echo "$REPO_FULL" | cut -d'/' -f1)
           REPO=$(echo "$REPO_FULL" | cut -d'/' -f2)
           LIVE_PAGE_URL="https://${OWNER}.github.io/${REPO}/index.html"
           echo "Configured Live Auto-Update URL: $LIVE_PAGE_URL"
 
-          mkdir -p app/src/main/java/com/natural1/flowmeter
+          mkdir -p app/src/main/java/com/natural1/managerbabar
           mkdir -p app/src/main/assets
-          mkdir -p app/src/main/res/xml
           mkdir -p app/src/main/res/values
 
           cp index.html app/src/main/assets/index.html
@@ -79,7 +77,7 @@ jobs:
           EOF
 
           cat << 'EOF' > settings.gradle
-          rootProject.name = "Natural1FlowMeter"
+          rootProject.name = "ManagerBabar12Bottle"
           include ':app'
           EOF
 
@@ -97,7 +95,6 @@ jobs:
               repositories {
                   google()
                   mavenCentral()
-                  maven { url 'https://jitpack.io' }
               }
           }
           EOF
@@ -107,14 +104,14 @@ jobs:
               id 'com.android.application'
           }
           android {
-              namespace 'com.natural1.flowmeter'
+              namespace 'com.natural1.managerbabar'
               compileSdk 34
               defaultConfig {
-                  applicationId "com.natural1.flowmeter"
+                  applicationId "com.natural1.managerbabar"
                   minSdk 23
                   targetSdk 34
-                  versionCode 4
-                  versionName "2.0"
+                  versionCode 1
+                  versionName "1.0"
               }
               buildTypes {
                   release {
@@ -128,23 +125,12 @@ jobs:
           }
           dependencies {
               implementation 'androidx.appcompat:appcompat:1.6.1'
-              implementation 'com.github.mik3y:usb-serial-for-android:3.8.0'
           }
           EOF
 
           cat << 'EOF' > app/src/main/res/values/strings.xml
           <resources>
-              <string name="app_name">Natural1 Flow Meter</string>
-          </resources>
-          EOF
-
-          cat << 'EOF' > app/src/main/res/xml/device_filter.xml
-          <?xml version="1.0" encoding="utf-8"?>
-          <resources>
-              <usb-device vendor-id="6790" />
-              <usb-device vendor-id="4292" />
-              <usb-device vendor-id="1027" />
-              <usb-device vendor-id="9025" />
+              <string name="app_name">مینیجر بابر 12 بوتل</string>
           </resources>
           EOF
 
@@ -153,7 +139,6 @@ jobs:
           <manifest xmlns:android="http://schemas.android.com/apk/res/android">
               <uses-permission android:name="android.permission.INTERNET" />
               <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-              <uses-feature android:name="android.hardware.usb.host" android:required="false" />
               <application
                   android:label="@string/app_name"
                   android:icon="@mipmap/ic_launcher"
@@ -163,40 +148,27 @@ jobs:
                   <activity
                       android:name=".MainActivity"
                       android:exported="true"
-                      android:screenOrientation="fullSensor"
+                      android:screenOrientation="portrait"
                       android:configChanges="orientation|screenSize|screenLayout|keyboardHidden">
                       <intent-filter>
                           <action android:name="android.intent.action.MAIN" />
                           <category android:name="android.intent.category.LAUNCHER" />
                       </intent-filter>
-                      <intent-filter>
-                          <action android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED" />
-                      </intent-filter>
-                      <meta-data
-                          android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED"
-                          android:resource="@xml/device_filter" />
                   </activity>
               </application>
           </manifest>
           EOF
 
-          cat << EOF > app/src/main/java/com/natural1/flowmeter/MainActivity.java
-          package com.natural1.flowmeter;
+          cat << EOF > app/src/main/java/com/natural1/managerbabar/MainActivity.java
+          package com.natural1.managerbabar;
 
-          import android.app.PendingIntent;
-          import android.content.BroadcastReceiver;
           import android.content.Context;
-          import android.content.Intent;
-          import android.content.IntentFilter;
-          import android.content.SharedPreferences;
-          import android.content.pm.ActivityInfo;
-          import android.hardware.usb.UsbDevice;
-          import android.hardware.usb.UsbDeviceConnection;
-          import android.hardware.usb.UsbManager;
           import android.net.ConnectivityManager;
           import android.net.NetworkInfo;
-          import android.os.Build;
           import android.os.Bundle;
+          import android.print.PrintAttributes;
+          import android.print.PrintDocumentAdapter;
+          import android.print.PrintManager;
           import android.webkit.JavascriptInterface;
           import android.webkit.WebResourceError;
           import android.webkit.WebResourceRequest;
@@ -204,10 +176,6 @@ jobs:
           import android.webkit.WebView;
           import android.webkit.WebViewClient;
           import androidx.appcompat.app.AppCompatActivity;
-          import com.hoho.android.usbserial.driver.UsbSerialDriver;
-          import com.hoho.android.usbserial.driver.UsbSerialPort;
-          import com.hoho.android.usbserial.driver.UsbSerialProber;
-          import com.hoho.android.usbserial.util.SerialInputOutputManager;
           import java.io.BufferedReader;
           import java.io.File;
           import java.io.FileOutputStream;
@@ -215,47 +183,14 @@ jobs:
           import java.net.HttpURLConnection;
           import java.net.URL;
           import java.nio.charset.StandardCharsets;
-          import java.util.List;
           import java.util.concurrent.Executors;
 
-          public class MainActivity extends AppCompatActivity implements SerialInputOutputManager.Listener {
-              private static final String ACTION_USB_PERMISSION = "com.natural1.flowmeter.USB_PERMISSION";
+          public class MainActivity extends AppCompatActivity {
               private static final String REMOTE_URL = "${LIVE_PAGE_URL}";
               private static final String LOCAL_ASSET_URL = "file:///android_asset/index.html";
-              private static final String PREFS_NAME = "Natural1OfflinePrefs";
 
               private WebView webView;
-              private UsbSerialPort serialPort;
-              private SerialInputOutputManager ioManager;
-              private StringBuilder lineBuffer = new StringBuilder();
-              private boolean isLandscape = false;
               private boolean fallbackLoaded = false;
-
-              private final BroadcastReceiver usbReceiver = new BroadcastReceiver() {
-                  @Override
-                  public void onReceive(Context context, Intent intent) {
-                      try {
-                          String action = intent.getAction();
-                          if (ACTION_USB_PERMISSION.equals(action)) {
-                              synchronized (this) {
-                                  UsbDevice device = null;
-                                  if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                                      device = intent.getParcelableExtra(UsbManager.EXTRA_DEVICE, UsbDevice.class);
-                                  } else {
-                                      device = intent.getParcelableExtra(UsbManager.EXTRA_DEVICE);
-                                  }
-                                  if (intent.getBooleanExtra(UsbManager.EXTRA_PERMISSION_GRANTED, false) && device != null) {
-                                      openUsbPort();
-                                  }
-                              }
-                          } else if (UsbManager.ACTION_USB_DEVICE_ATTACHED.equals(action)) {
-                              connectUsb();
-                          }
-                      } catch (Throwable e) {
-                          e.printStackTrace();
-                      }
-                  }
-              };
 
               private boolean isOnline() {
                   try {
@@ -307,207 +242,75 @@ jobs:
               @Override
               protected void onCreate(Bundle savedInstanceState) {
                   super.onCreate(savedInstanceState);
-                  try {
-                      webView = new WebView(this);
-                      setContentView(webView);
+                  webView = new WebView(this);
+                  setContentView(webView);
 
-                      WebSettings ws = webView.getSettings();
-                      ws.setJavaScriptEnabled(true);
-                      ws.setDomStorageEnabled(true);
-                      ws.setDatabaseEnabled(true);
-                      ws.setAllowFileAccess(true);
-                      ws.setAllowFileAccessFromFileURLs(true);
-                      ws.setAllowUniversalAccessFromFileURLs(true);
-                      ws.setCacheMode(isOnline() ? WebSettings.LOAD_NO_CACHE : WebSettings.LOAD_CACHE_ELSE_NETWORK);
+                  WebSettings ws = webView.getSettings();
+                  ws.setJavaScriptEnabled(true);
+                  ws.setDomStorageEnabled(true);
+                  ws.setDatabaseEnabled(true);
+                  ws.setAllowFileAccess(true);
+                  ws.setAllowFileAccessFromFileURLs(true);
+                  ws.setAllowUniversalAccessFromFileURLs(true);
+                  ws.setCacheMode(isOnline() ? WebSettings.LOAD_NO_CACHE : WebSettings.LOAD_CACHE_ELSE_NETWORK);
 
-                      webView.setWebViewClient(new WebViewClient() {
-                          @Override
-                          public void onPageFinished(WebView view, String url) {
-                              super.onPageFinished(view, url);
-                              if (url != null && url.startsWith("https://")) {
-                                  downloadLatestHtmlForOffline();
-                              }
+                  webView.setWebViewClient(new WebViewClient() {
+                      @Override
+                      public void onPageFinished(WebView view, String url) {
+                          super.onPageFinished(view, url);
+                          if (url != null && url.startsWith("https://")) {
+                              downloadLatestHtmlForOffline();
                           }
-
-                          @Override
-                          public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error) {
-                              if (request.isForMainFrame() && !fallbackLoaded) {
-                                  fallbackLoaded = true;
-                                  view.loadUrl(getOfflineUrl());
-                              }
-                          }
-
-                          @Override
-                          public void onReceivedError(WebView view, int errorCode, String description, String failingUrl) {
-                              if (!fallbackLoaded) {
-                                  fallbackLoaded = true;
-                                  view.loadUrl(getOfflineUrl());
-                              }
-                          }
-                      });
-
-                      UsbJsBridge bridge = new UsbJsBridge();
-                      webView.addJavascriptInterface(bridge, "AndroidUsb");
-                      webView.addJavascriptInterface(bridge, "AndroidStorage");
-
-                      if (isOnline()) {
-                          webView.clearCache(true);
-                          webView.loadUrl(REMOTE_URL + "?v=" + System.currentTimeMillis());
-                      } else {
-                          fallbackLoaded = true;
-                          webView.loadUrl(getOfflineUrl());
                       }
 
-                      IntentFilter filter = new IntentFilter(ACTION_USB_PERMISSION);
-                      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                          registerReceiver(usbReceiver, filter, Context.RECEIVER_NOT_EXPORTED);
-                      } else {
-                          registerReceiver(usbReceiver, filter);
+                      @Override
+                      public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error) {
+                          if (request.isForMainFrame() && !fallbackLoaded) {
+                              fallbackLoaded = true;
+                              view.loadUrl(getOfflineUrl());
+                          }
                       }
-                      connectUsb();
-                  } catch (Throwable e) {
-                      e.printStackTrace();
+
+                      @Override
+                      public void onReceivedError(WebView view, int errorCode, String description, String failingUrl) {
+                          if (!fallbackLoaded) {
+                              fallbackLoaded = true;
+                              view.loadUrl(getOfflineUrl());
+                          }
+                      }
+                  });
+
+                  webView.addJavascriptInterface(new AppBridge(), "AndroidApp");
+
+                  if (isOnline()) {
+                      webView.clearCache(true);
+                      webView.loadUrl(REMOTE_URL + "?v=" + System.currentTimeMillis());
+                  } else {
+                      fallbackLoaded = true;
+                      webView.loadUrl(getOfflineUrl());
                   }
               }
 
-              private void connectUsb() {
-                  try {
-                      UsbManager manager = (UsbManager) getSystemService(Context.USB_SERVICE);
-                      if (manager == null) return;
-                      List<UsbSerialDriver> drivers = UsbSerialProber.getDefaultProber().findAllDrivers(manager);
-                      if (drivers.isEmpty()) return;
-
-                      UsbDevice device = drivers.get(0).getDevice();
-                      if (!manager.hasPermission(device)) {
-                          int flags = PendingIntent.FLAG_UPDATE_CURRENT;
-                          if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                              flags |= PendingIntent.FLAG_MUTABLE;
-                          }
-                          Intent permissionIntent = new Intent(ACTION_USB_PERMISSION);
-                          permissionIntent.setPackage(getPackageName());
-                          PendingIntent pi = PendingIntent.getBroadcast(this, 0, permissionIntent, flags);
-                          manager.requestPermission(device, pi);
-                      } else {
-                          openUsbPort();
-                      }
-                  } catch (Throwable e) {
-                      e.printStackTrace();
-                  }
-              }
-
-              private void openUsbPort() {
-                  try {
-                      UsbManager manager = (UsbManager) getSystemService(Context.USB_SERVICE);
-                      if (manager == null) return;
-                      List<UsbSerialDriver> drivers = UsbSerialProber.getDefaultProber().findAllDrivers(manager);
-                      if (drivers.isEmpty()) return;
-                      UsbSerialDriver driver = drivers.get(0);
-                      UsbDeviceConnection connection = manager.openDevice(driver.getDevice());
-                      if (connection == null) return;
-
-                      serialPort = driver.getPorts().get(0);
-                      serialPort.open(connection);
-                      serialPort.setParameters(115200, 8, UsbSerialPort.STOPBITS_1, UsbSerialPort.PARITY_NONE);
-                      serialPort.setDTR(true);
-                      serialPort.setRTS(true);
-
-                      ioManager = new SerialInputOutputManager(serialPort, this);
-                      Executors.newSingleThreadExecutor().submit(ioManager);
-                  } catch (Throwable e) {
-                      e.printStackTrace();
-                  }
-              }
-
-              @Override
-              public void onNewData(byte[] data) {
-                  try {
-                      String chunk = new String(data, StandardCharsets.UTF_8);
-                      lineBuffer.append(chunk);
-                      int idx;
-                      while ((idx = lineBuffer.indexOf("\n")) != -1) {
-                          final String line = lineBuffer.substring(0, idx).trim();
-                          lineBuffer.delete(0, idx + 1);
-                          if (!line.isEmpty()) {
-                              runOnUiThread(() -> {
-                                  String escaped = line.replace("\\\\", "\\\\\\\\").replace("'", "\\\\'");
-                                  webView.evaluateJavascript("if(window.onUsbDataReceived) window.onUsbDataReceived('" + escaped + "');", null);
-                              });
-                          }
-                      }
-                  } catch (Throwable e) {
-                      e.printStackTrace();
-                  }
-              }
-
-              @Override
-              public void onRunError(Exception e) {}
-
-              public class UsbJsBridge {
+              public class AppBridge {
                   @JavascriptInterface
-                  public void saveData(String key, String value) {
-                      try {
-                          SharedPreferences sp = getSharedPreferences(PREFS_NAME, MODE_PRIVATE);
-                          sp.edit().putString(key, value).apply();
-                      } catch (Throwable ignored) {}
-                  }
-
-                  @JavascriptInterface
-                  public String loadData(String key) {
-                      try {
-                          SharedPreferences sp = getSharedPreferences(PREFS_NAME, MODE_PRIVATE);
-                          return sp.getString(key, "");
-                      } catch (Throwable ignored) {
-                          return "";
-                      }
-                  }
-
-                  @JavascriptInterface
-                  public void connect() {
-                      runOnUiThread(() -> connectUsb());
-                  }
-
-                  @JavascriptInterface
-                  public void send(String cmd) {
-                      try {
-                          if (serialPort != null && serialPort.isOpen()) {
-                              serialPort.write(cmd.getBytes(StandardCharsets.UTF_8), 500);
-                          }
-                      } catch (Throwable e) {
-                          e.printStackTrace();
-                      }
-                  }
-
-                  @JavascriptInterface
-                  public void toggleOrientation() {
+                  public void printPage() {
                       runOnUiThread(() -> {
-                          if (!isLandscape) {
-                              setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE);
-                              isLandscape = true;
-                          } else {
-                              setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED);
-                              isLandscape = false;
-                          }
-                      });
-                  }
-
-                  @JavascriptInterface
-                  public void reloadLatest() {
-                      runOnUiThread(() -> {
-                          if (isOnline()) {
-                              fallbackLoaded = false;
-                              webView.clearCache(true);
-                              webView.loadUrl(REMOTE_URL + "?v=" + System.currentTimeMillis());
+                          PrintManager printManager = (PrintManager) getSystemService(Context.PRINT_SERVICE);
+                          if (printManager != null && webView != null) {
+                              PrintDocumentAdapter adapter = webView.createPrintDocumentAdapter("ManagerBabar_Receipt");
+                              printManager.print("ManagerBabar_Receipt", adapter, new PrintAttributes.Builder().build());
                           }
                       });
                   }
               }
 
               @Override
-              protected void onDestroy() {
-                  super.onDestroy();
-                  try { unregisterReceiver(usbReceiver); } catch (Exception ignored) {}
-                  try { if (ioManager != null) ioManager.stop(); } catch (Exception ignored) {}
-                  try { if (serialPort != null) serialPort.close(); } catch (Exception ignored) {}
+              public void onBackPressed() {
+                  if (webView != null && webView.canGoBack()) {
+                      webView.goBack();
+                  } else {
+                      super.onBackPressed();
+                  }
               }
           }
           EOF
@@ -521,5 +324,5 @@ jobs:
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Natural1-FlowMeter-APK
+          name: Manager-Babar-12-Bottle-APK
           path: app/build/outputs/apk/debug/app-debug.apk
